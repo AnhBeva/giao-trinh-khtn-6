@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ tay Nhà khoa học nhí · KHTN 6 – Kết nối tri thức</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --gold:#f2b705; --gold-deep:#e08e0b;
+    --shadow:0 10px 30px rgba(43,43,58,.12);
+    --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',sans-serif; color:var(--ink);
+    background:
+      linear-gradient(rgba(255,253,247,.92),rgba(255,253,247,.92)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper);
+    min-height:100vh; line-height:1.55;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+
+  /* HERO */
+  .hero{text-align:center;padding:34px 16px 10px;position:relative}
+  .badge{display:inline-block;font-family:'Baloo 2';font-weight:700;font-size:.82rem;
+    letter-spacing:.5px;color:var(--gold-deep);background:#fff6df;
+    border:2px dashed var(--gold);border-radius:999px;padding:5px 16px;margin-bottom:14px}
+  .hero h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(2rem,6vw,3.4rem);
+    line-height:1.05;letter-spacing:-.5px}
+  .hero h1 .em{color:var(--gold-deep)}
+  .hero p{color:var(--ink-soft);max-width:620px;margin:14px auto 0;font-size:1.05rem}
+  .feyn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px auto 0;max-width:760px}
+  .feyn span{font-family:'Baloo 2';font-weight:600;font-size:.86rem;background:#fff;
+    border:2px solid var(--line);border-radius:14px;padding:7px 13px;box-shadow:0 3px 0 var(--line)}
+  .feyn span b{color:var(--gold-deep)}
+
+  /* PROGRESS */
+  .pcard{background:#fff;border:2px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:18px 22px;margin:30px auto;max-width:640px;
+    display:flex;align-items:center;gap:18px}
+  .pcard .ring{flex:0 0 auto}
+  .pcard .txt{flex:1}
+  .pcard .txt b{font-family:'Baloo 2';font-size:1.15rem}
+  .pbar{height:12px;background:#f0eddf;border-radius:99px;overflow:hidden;margin-top:8px}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-deep));width:0;transition:width .8s cubic-bezier(.2,.9,.3,1)}
+  .reset{background:none;border:none;color:var(--ink-soft);font-size:.8rem;cursor:pointer;text-decoration:underline;margin-top:6px}
+
+  /* SECTION TITLE */
+  .sec-t{font-family:'Baloo 2';font-weight:800;font-size:1.5rem;text-align:center;margin:44px 0 6px}
+  .sec-s{text-align:center;color:var(--ink-soft);margin-bottom:26px}
+
+  /* JOURNEY MAP */
+  .map{position:relative}
+  .path{position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);
+    background:repeating-linear-gradient(180deg,var(--gold) 0 14px,transparent 14px 28px);opacity:.5;z-index:0}
+  .stop{position:relative;z-index:1;display:flex;align-items:stretch;gap:0;margin:14px 0}
+  .stop:nth-child(even){flex-direction:row-reverse}
+  .stop .num{flex:0 0 64px;display:flex;align-items:center;justify-content:center}
+  .stop .num b{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid var(--c,var(--gold));
+    display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;
+    font-size:1.15rem;color:var(--c,var(--gold-deep));box-shadow:0 4px 0 rgba(0,0,0,.06)}
+  .stop .sp{flex:1}
+  .chap{flex:1;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);
+    border-left:8px solid var(--c,var(--gold));border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);
+    display:block;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+  .chap:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(43,43,58,.16)}
+  .chap .emo{font-size:1.7rem;line-height:1}
+  .chap h3{font-family:'Baloo 2';font-weight:700;font-size:1.12rem;margin:4px 0 2px}
+  .chap .meta{font-size:.82rem;color:var(--ink-soft)}
+  .chap .ready{display:inline-block;font-size:.72rem;font-weight:600;color:#fff;background:var(--c,var(--gold));
+    padding:2px 9px;border-radius:99px;margin-top:8px}
+  .chap.soon{opacity:.72}
+  .chap.soon .ready{background:#c9c3b2}
+  .chap .chk{position:absolute;top:12px;right:14px;font-size:1.2rem;opacity:0;transition:.3s}
+  .chap.done .chk{opacity:1}
+  .chap.done{background:#fbfff4;border-left-color:#5ba83f}
+
+  footer{text-align:center;color:var(--ink-soft);font-size:.82rem;margin-top:50px}
+  @media(max-width:640px){
+    .stop,.stop:nth-child(even){flex-direction:row}
+    .path{left:32px}
+    .stop .num{flex:0 0 64px}
+    .stop .sp{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="badge">✦ Học theo phương pháp FEYNMAN ✦</span>
+    <h1>Sổ tay <span class="em">Nhà khoa học nhí</span></h1>
+    <p>Ôn trọn bộ <b>Khoa học tự nhiên lớp 6</b> – Kết nối tri thức. Hiểu tận gốc bản chất, giải thích lại bằng lời của chính em, và tự tay làm thí nghiệm ngay tại nhà.</p>
+    <div class="feyn">
+      <span><b>1.</b> Hiểu bản chất</span>
+      <span><b>2.</b> Kể lại như cho em bé</span>
+      <span><b>3.</b> Tìm chỗ mình chưa rõ</span>
+      <span><b>4.</b> So sánh & luyện tập</span>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="ring">
+      <svg width="76" height="76" viewBox="0 0 76 76">
+        <circle cx="38" cy="38" r="32" fill="none" stroke="#f0eddf" stroke-width="9"/>
+        <circle id="ringp" cx="38" cy="38" r="32" fill="none" stroke="#e08e0b" stroke-width="9"
+          stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="201"
+          transform="rotate(-90 38 38)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.9,.3,1)"/>
+        <text id="ringt" x="38" y="44" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#e08e0b">0%</text>
+      </svg>
+    </div>
+    <div class="txt">
+      <b>Hành trình của em</b>
+      <div class="pbar"><i id="pbar"></i></div>
+      <div id="ptext" style="font-size:.85rem;color:var(--ink-soft);margin-top:6px">Bắt đầu chương đầu tiên nào!</div>
+      <button class="reset" onclick="resetAll()">Đặt lại tiến độ</button>
+    </div>
+  </div>
+
+  <h2 class="sec-t">🗺️ Bản đồ 10 chặng phiêu lưu</h2>
+  <p class="sec-s">Đi lần lượt từ chặng 1. Mỗi chặng học xong sẽ được đánh dấu ✅</p>
+
+  <div class="map" id="map">
+    <div class="path"></div>
+    <!-- stops injected -->
+  </div>
+
+  <a href="tong-on.html" style="display:block;text-decoration:none;margin-top:26px;background:linear-gradient(135deg,#fff3d6,#ffe0ec,#e9e8fa);border:3px solid #e0972a;border-radius:18px;padding:18px;text-align:center;color:var(--ink)">
+    <div style="font-size:38px">🎓</div>
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:1.1rem;color:#b3730f">Tổng ôn & Lễ tốt nghiệp</div>
+    <div style="font-size:.9rem;color:var(--ink-soft);margin-top:2px">Xem giấy khen, ôn nhanh 10 chặng và thử thách 10 câu tổng hợp!</div>
+  </a>
+
+  <footer>
+    Sổ tay Nhà khoa học nhí · Biên soạn theo SGK KHTN 6 – Kết nối tri thức với cuộc sống<br>
+    Tiến độ được lưu ngay trên trình duyệt của em.
+  </footer>
+</div>
+
+<script>
+const CHAPTERS=[
+  {n:1,emo:"🔬",t:"Mở đầu về Khoa học tự nhiên",meta:"8 bài · Đo lường & dụng cụ",c:"#2aa6a0",file:"chuong-01.html",ready:true},
+  {n:2,emo:"💧",t:"Chất quanh ta",meta:"3 bài · Thể của chất, oxygen",c:"#3b82c4",file:"chuong-02.html",ready:true},
+  {n:3,emo:"🧱",t:"Vật liệu, nhiên liệu, thực phẩm",meta:"4 bài",c:"#c2683b",file:"chuong-03.html",ready:true},
+  {n:4,emo:"⚗️",t:"Hỗn hợp & tách chất",meta:"2 bài",c:"#8e5bc4",file:"chuong-04.html",ready:true},
+  {n:5,emo:"🧬",t:"Tế bào",meta:"4 bài · Đơn vị của sự sống",c:"#4aa63f",file:"chuong-05.html",ready:true},
+  {n:6,emo:"🌱",t:"Từ tế bào đến cơ thể",meta:"3 bài",c:"#5ba83f",file:"chuong-06.html",ready:true},
+  {n:7,emo:"🐘",t:"Đa dạng thế giới sống",meta:"15 bài · gồm Phần A + B · Chặng lớn nhất!",c:"#3f8f6a",file:"chuong-07a.html",ready:true},
+  {n:8,emo:"🧲",t:"Lực trong đời sống",meta:"6 bài",c:"#c43b6e",file:"chuong-08.html",ready:true},
+  {n:9,emo:"⚡",t:"Năng lượng",meta:"6 bài",c:"#e08e0b",file:"chuong-09.html",ready:true},
+  {n:10,emo:"🌌",t:"Trái Đất và bầu trời",meta:"4 bài",c:"#5b54c4",file:"chuong-10.html",ready:true},
+];
+const TOTAL_LESSONS=55;
+const COUNT=[0,8,3,4,2,4,3,15,6,6,4]; // bài mỗi chương (index=chương)
+
+function readProgress(){
+  try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return {}}
+}
+function doneLessons(){
+  const p=readProgress();let d=0;
+  for(const k in p){if(p[k]&&p[k].done)d++;}
+  return d;
+}
+function chapDone(n){
+  const p=readProgress();let c=0;
+  for(let i=1;i<=COUNT[n];i++){if(p['c'+n+'b'+i]&&p['c'+n+'b'+i].done)c++;}
+  return c>=COUNT[n]&&COUNT[n]>0;
+}
+
+function render(){
+  const map=document.getElementById('map');
+  map.querySelectorAll('.stop').forEach(e=>e.remove());
+  CHAPTERS.forEach(ch=>{
+    const done=chapDone(ch.n);
+    const stop=document.createElement('div');
+    stop.className='stop';stop.style.setProperty('--c',ch.c);
+    stop.innerHTML=`
+      <div class="num"><b>${ch.n}</b></div>
+      <a class="chap ${ch.ready?'':'soon'} ${done?'done':''}" href="${ch.ready?ch.file:'#'}" ${ch.ready?'':'onclick="alert(\'Chặng này đang được biên soạn, sẽ có ở đợt tiếp theo nhé!\');return false;"'}>
+        <span class="chk">✅</span>
+        <div class="emo">${ch.emo}</div>
+        <h3>Chặng ${ch.n}: ${ch.t}</h3>
+        <div class="meta">${ch.meta}</div>
+        <span class="ready">${ch.ready?'▶ Vào học':'Sắp ra mắt'}</span>
+      </a>
+      <div class="sp"></div>`;
+    map.appendChild(stop);
+  });
+  const d=doneLessons();
+  const pct=Math.round(d/TOTAL_LESSONS*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('ringt').textContent=pct+'%';
+  document.getElementById('ringp').style.strokeDashoffset=201-(201*pct/100);
+  document.getElementById('ptext').textContent=
+    d===0?'Bắt đầu chương đầu tiên nào!':`Đã hoàn thành ${d}/${TOTAL_LESSONS} bài học. Cố lên! 💪`;
+}
+function resetAll(){
+  if(confirm('Đặt lại toàn bộ tiến độ học tập?')){localStorage.removeItem('khtn6_progress');render();}
+}
+render();
+window.addEventListener('pageshow',render);
+</script>
+</body>
+</html>

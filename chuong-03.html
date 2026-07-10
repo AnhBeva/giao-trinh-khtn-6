@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 3: Vật liệu, nhiên liệu, thực phẩm · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#c2683b; --c-deep:#9e5230; --c-soft:#f7ebe3;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/4 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<!-- ============ BÀI 12 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">🧱</div>
+    <div class="eyebrow">CHẶNG 3 · BÀI 12</div>
+    <h1>Một số vật liệu</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Vì sao xoong nồi làm bằng kim loại, còn cán cầm lại bọc nhựa hoặc gỗ?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vì kim loại <b>dẫn nhiệt tốt</b> nên đáy nồi mau nóng để nấu; còn nhựa/gỗ <b>không dẫn nhiệt</b> nên cầm cán không bị bỏng. Người ta chọn vật liệu dựa vào <b>tính chất</b> của nó!</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Vật liệu là gì?</h2>
+    <p><span class="term">Vật liệu</span> là chất hoặc hỗn hợp các chất được con người <b>dùng để tạo ra các vật thể, đồ vật</b>.</p>
+    <p>Một số vật liệu phổ biến và tính chất:</p>
+    <ul>
+      <li>⛓️ <b>Kim loại</b> (sắt, nhôm, đồng): bền, cứng, <b>dẫn điện và nhiệt tốt</b>; nhưng một số bị <b>gỉ</b> (sắt).</li>
+      <li>🧴 <b>Nhựa</b>: nhẹ, bền, <b>không dẫn điện</b>, không thấm nước; nhưng <b>khó phân hủy</b>, gây ô nhiễm.</li>
+      <li>🛞 <b>Cao su</b>: <b>đàn hồi</b>, không thấm nước, không dẫn điện.</li>
+      <li>🥃 <b>Thủy tinh</b>: <b>trong suốt</b>, không thấm nước, nhưng <b>giòn, dễ vỡ</b>.</li>
+      <li>🍶 <b>Gốm, sứ</b>: cứng, <b>chịu nhiệt</b>, cách điện; nhưng giòn.</li>
+      <li>🪵 <b>Gỗ</b>: nhẹ, dễ tạo hình, cách điện; nhưng <b>dễ cháy, dễ mối mọt</b>.</li>
+    </ul>
+    <p><b>Sử dụng thông minh:</b> chọn vật liệu đúng với công dụng, dùng an toàn, tiết kiệm và <b>tái chế</b> (đặc biệt rác nhựa) để bảo vệ môi trường.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Chọn vật liệu giống như <b>chọn cầu thủ cho đúng vị trí</b>: người chạy nhanh cho tiền đạo, người cao to cho thủ môn. Kim loại "vào sân" khi cần dẫn nhiệt, nhựa "ra sân" khi cần cách điện. Mỗi vật liệu có sở trường riêng.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Ghép vật liệu với lí do sử dụng</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem vì sao chọn vật liệu đó.</p>
+    <div id="g12" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🔌 Lõi dây điện → Đồng",e:"Đồng dẫn điện rất tốt."},
+        {t:"🪟 Cửa sổ → Thủy tinh",e:"Trong suốt, cho ánh sáng qua."},
+        {t:"🛞 Lốp xe → Cao su",e:"Đàn hồi, bám đường, không thấm nước."},
+        {t:"🍳 Đáy chảo → Kim loại",e:"Dẫn nhiệt tốt, mau nóng."},
+        {t:"🧯 Vỏ ổ cắm → Nhựa",e:"Không dẫn điện → an toàn."},
+        {t:"🍵 Ấm trà → Gốm sứ",e:"Chịu nhiệt, giữ nóng, không gỉ."}
+      ];
+      const box=document.getElementById('g12');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br><small style="font-weight:400">'+x.e+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Áo mưa làm bằng <b>nhựa/nilon</b> vì không thấm nước.</li>
+      <li>Nồi, chảo <b>kim loại</b> dẫn nhiệt để nấu; tay cầm nhựa để không bỏng.</li>
+      <li>Cốc <b>thủy tinh</b> trong suốt để nhìn thấy đồ uống bên trong.</li>
+      <li>Túi nilon <b>khó phân hủy</b> — nên hạn chế, dùng túi vải tái sử dụng.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: Vật liệu nào dẫn nhiệt?</h3>
+    <p class="need">Cần: 1 cốc nước ấm, 1 thìa kim loại, 1 thìa nhựa, 1 đũa gỗ.</p>
+    <ol>
+      <li>Nhúng cả ba vào cốc nước ấm, để 1 phút.</li>
+      <li>Sờ phần cán mỗi cái: <b>thìa kim loại nóng</b> lên rõ, thìa nhựa và đũa gỗ hầu như không.</li>
+      <li>Kết luận: kim loại dẫn nhiệt tốt hơn nhựa và gỗ. Đó là lí do cán nồi hay bọc nhựa/gỗ.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Vật liệu nào cũng dùng được cho mọi việc."</div>
+      <div class="right"><b>Đúng:</b> Phải chọn theo <b>tính chất</b>: không ai làm chảo bằng nhựa (chảy) hay dây điện bằng gỗ (không dẫn điện).</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nhựa tiện lợi nên cứ dùng thoải mái."</div>
+      <div class="right"><b>Đúng:</b> Nhựa <b>khó phân hủy</b>, gây ô nhiễm lâu dài. Nên hạn chế, tái sử dụng và tái chế.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vật liệu là gì?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Là các vì sao trên trời</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chất/hỗn hợp dùng để tạo ra vật thể, đồ vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Là một loại năng lượng</button>
+      <div class="exp-a">Vật liệu là thứ con người dùng để chế tạo đồ vật.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Vì sao lõi dây điện thường làm bằng đồng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đồng dẫn điện tốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đồng nhẹ nhất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đồng trong suốt</button>
+      <div class="exp-a">Kim loại như đồng dẫn điện tốt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Vật liệu nào trong suốt, cho ánh sáng đi qua?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Gỗ</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thủy tinh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cao su</button>
+      <div class="exp-a">Thủy tinh trong suốt, dùng làm cửa sổ, cốc.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Nhược điểm lớn của nhựa với môi trường là?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Quá nặng</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Khó phân hủy, gây ô nhiễm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Dẫn điện gây giật</button>
+      <div class="exp-a">Nhựa tồn tại rất lâu ngoài môi trường.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vì sao tay cầm nồi thường bọc nhựa hoặc gỗ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì nhựa, gỗ không dẫn nhiệt nên không bị bỏng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì nhựa dẫn nhiệt tốt hơn kim loại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì cho đẹp</button>
+      <div class="exp-a">Nhựa và gỗ cách nhiệt, cầm không nóng tay.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao con người dùng nhiều loại vật liệu khác nhau chứ không dùng một loại?"</b></p>
+    <textarea placeholder="Mỗi vật liệu có tính chất riêng nên..."></textarea>
+    <label class="chk"><input type="checkbox">Kể được 3 vật liệu và 1 tính chất mỗi loại</label>
+    <label class="chk"><input type="checkbox">Giải thích chọn vật liệu theo tính chất</label>
+    <label class="chk"><input type="checkbox">Nêu 1 cách dùng vật liệu thân thiện môi trường</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mỗi vật liệu giỏi một việc: kim loại dẫn nhiệt và điện tốt nên làm nồi, dây điện; nhựa nhẹ và cách điện nên làm vỏ ổ cắm; thủy tinh trong suốt nên làm cửa sổ. Nếu chỉ dùng một loại thì không đáp ứng hết được. Và vì nhựa khó phân hủy, mình nên tái chế, dùng túi vải thay túi nilon."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">VẬT LIỆU</div>
+    <div class="branches">
+      <div class="br"><b>⛓️ Kim loại</b><br>Bền, dẫn điện/nhiệt</div>
+      <div class="br"><b>🧴 Nhựa/cao su</b><br>Nhẹ, cách điện, đàn hồi</div>
+      <div class="br"><b>🥃 Thủy tinh/gốm</b><br>Trong/chịu nhiệt, giòn</div>
+      <div class="br"><b>♻️ Sử dụng</b><br>Đúng tính chất, tái chế</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 12</button>
+  <div class="navbtns"><button disabled>← Bài trước</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 13 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">⛏️</div>
+    <div class="eyebrow">CHẶNG 3 · BÀI 13</div>
+    <h1>Một số nguyên liệu</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Xi măng xây nhà, phấn viết bảng và vôi quét tường — cả ba đều bắt đầu từ cùng một thứ trong tự nhiên. Đó là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Đá vôi</b>! Đá vôi là một <b>nguyên liệu</b> — vật chất tự nhiên được đem chế biến thành nhiều sản phẩm khác nhau như vôi, xi măng, phấn.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Nguyên liệu là gì?</h2>
+    <p><span class="term">Nguyên liệu</span> là vật chất (thường lấy từ tự nhiên) được dùng làm <b>đầu vào để sản xuất, chế biến</b> ra vật liệu hoặc sản phẩm.</p>
+    <p><b>Phân biệt nhanh:</b> nguyên liệu là "thứ thô ban đầu" → qua chế biến → thành vật liệu/sản phẩm. Ví dụ: <b>quặng sắt</b> (nguyên liệu) → luyện thành <b>sắt, thép</b> (vật liệu) → làm ra <b>cầu, xe</b> (sản phẩm).</p>
+    <p>Một số nguyên liệu quan trọng:</p>
+    <ul>
+      <li>🪨 <b>Đá vôi:</b> sản xuất vôi, xi măng, phấn viết.</li>
+      <li>⛓️ <b>Quặng</b> (quặng sắt, bô-xít...): luyện ra kim loại (sắt, nhôm).</li>
+      <li>🛢️ <b>Dầu mỏ:</b> chế ra xăng, dầu, nhựa, nhiều hóa chất.</li>
+      <li>🌾 Nông sản như <b>mía</b> (làm đường), <b>gỗ</b> (làm giấy).</li>
+    </ul>
+    <p>⚠️ Nhiều nguyên liệu tự nhiên <b>có hạn, không tái tạo nhanh</b> (quặng, dầu mỏ). Cần <b>khai thác hợp lí, tiết kiệm</b> để tránh cạn kiệt và bảo vệ môi trường.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Nguyên liệu giống như <b>bột mì và trứng trong bếp</b>: bản thân chưa ăn được ngay, nhưng qua "chế biến" (nướng) sẽ thành bánh. Đá vôi, quặng cũng vậy — là "nguyên liệu thô" chờ được biến thành sản phẩm hữu ích.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Nguyên liệu → Sản phẩm</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem nguyên liệu này làm ra gì.</p>
+    <div id="g13" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🪨 Đá vôi",e:"→ Vôi, xi măng, phấn viết bảng."},
+        {t:"⛓️ Quặng sắt",e:"→ Sắt, thép (làm cầu, xe, dao)."},
+        {t:"🛢️ Dầu mỏ",e:"→ Xăng, dầu, nhựa, hóa chất."},
+        {t:"🌿 Mía",e:"→ Đường ăn."},
+        {t:"🪵 Gỗ",e:"→ Giấy, đồ nội thất."},
+        {t:"🏔️ Bô-xít",e:"→ Nhôm (làm xoong, khung cửa)."}
+      ];
+      const box=document.getElementById('g13');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='150px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> '+x.e;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Ngôi nhà em ở xây từ <b>xi măng, cát, đá</b> — đều từ nguyên liệu tự nhiên.</li>
+      <li>Viên <b>phấn</b> cô giáo viết bảng có nguồn gốc từ đá vôi.</li>
+      <li>Xăng đổ vào xe máy được chế từ <b>dầu mỏ</b>.</li>
+      <li>Việt Nam có nhiều mỏ <b>đá vôi</b> (Ninh Bình, Thanh Hóa) để làm xi măng.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: Nhận biết đá vôi</h3>
+    <p class="need">Cần: 1 mẩu phấn viết (hoặc vỏ trứng, vỏ sò), ít giấm ăn.</p>
+    <ol>
+      <li>Nhỏ vài giọt giấm lên mẩu phấn/vỏ trứng.</li>
+      <li>Quan sát: có <b>bọt khí sủi lên</b>.</li>
+      <li>Đó là do đá vôi phản ứng với giấm sinh ra khí CO₂. Vỏ trứng, vỏ sò, phấn đều chứa thành phần giống đá vôi!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nguyên liệu và vật liệu là một."</div>
+      <div class="right"><b>Đúng:</b> Nguyên liệu là <b>đầu vào thô</b> (quặng sắt); qua chế biến mới thành <b>vật liệu</b> (thép). Vật liệu rồi mới làm ra đồ vật.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nguyên liệu tự nhiên là vô tận."</div>
+      <div class="right"><b>Đúng:</b> Dầu mỏ, quặng <b>có hạn</b>, khai thác mãi sẽ cạn. Phải dùng tiết kiệm và hợp lí.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Nguyên liệu là gì?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vật chất dùng làm đầu vào để sản xuất, chế biến ra sản phẩm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sản phẩm cuối cùng đã hoàn thiện</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một loại năng lượng</button>
+      <div class="exp-a">Nguyên liệu là "đầu vào thô" để chế biến.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Đá vôi dùng để sản xuất?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Xăng, dầu</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vôi, xi măng, phấn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đường ăn</button>
+      <div class="exp-a">Đá vôi → vôi, xi măng, phấn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Từ quặng sắt, người ta luyện ra?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Nhựa</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Sắt, thép</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thủy tinh</button>
+      <div class="exp-a">Quặng sắt là nguyên liệu luyện ra sắt, thép.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vì sao phải khai thác nguyên liệu hợp lí?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì nhiều nguyên liệu có hạn, dễ cạn kiệt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì chúng vô tận</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì càng khai thác càng nhiều lên</button>
+      <div class="exp-a">Tài nguyên có hạn nên cần tiết kiệm, tránh cạn kiệt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Xăng, dầu, nhựa được chế biến chủ yếu từ?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Đá vôi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mía</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Dầu mỏ</button>
+      <div class="exp-a">Dầu mỏ là nguyên liệu cho xăng, dầu, nhựa.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Nguyên liệu khác vật liệu thế nào?"</b> (dùng ví dụ quặng sắt → thép → cây cầu).</p>
+    <textarea placeholder="Nguyên liệu là thứ thô ban đầu, ví dụ..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu được nguyên liệu là đầu vào chế biến</label>
+    <label class="chk"><input type="checkbox">Cho được 1 chuỗi nguyên liệu → sản phẩm</label>
+    <label class="chk"><input type="checkbox">Nói được vì sao cần khai thác hợp lí</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Nguyên liệu là thứ thô lấy từ tự nhiên, ví dụ quặng sắt. Đem luyện thì thành thép — đó là vật liệu. Rồi dùng thép làm ra cây cầu — đó là sản phẩm. Vì quặng và dầu mỏ có hạn, khai thác mãi sẽ hết, nên mình phải dùng tiết kiệm."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NGUYÊN LIỆU</div>
+    <div class="branches">
+      <div class="br"><b>📥 Là gì</b><br>Đầu vào để chế biến</div>
+      <div class="br"><b>🪨 Đá vôi</b><br>Vôi, xi măng, phấn</div>
+      <div class="br"><b>⛓️🛢️ Quặng, dầu mỏ</b><br>Kim loại, xăng, nhựa</div>
+      <div class="br"><b>♻️ Khai thác</b><br>Hợp lí, tiết kiệm</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 13</button>
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button onclick="show(3)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 14 ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lhead">
+    <div class="big-emo">🔥</div>
+    <div class="eyebrow">CHẶNG 3 · BÀI 14</div>
+    <h1>Một số nhiên liệu</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Củi, xăng, gas — ba thứ khác nhau, nhưng đều làm được một việc giống nhau. Việc gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Cả ba đều <b>cháy được và tỏa ra nhiệt</b> để đun nấu, chạy máy. Chúng là <b>nhiên liệu</b> — thứ ta "đốt" để lấy năng lượng.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Nhiên liệu là gì?</h2>
+    <p><span class="term">Nhiên liệu</span> là những chất <b>cháy được</b>, khi cháy <b>tỏa ra nhiệt và ánh sáng</b>, cung cấp năng lượng cho đời sống và sản xuất.</p>
+    <p>Phân loại theo thể:</p>
+    <ul>
+      <li>🪵 <b>Nhiên liệu rắn:</b> củi, than đá, than củi.</li>
+      <li>⛽ <b>Nhiên liệu lỏng:</b> xăng, dầu hỏa, dầu diesel, cồn.</li>
+      <li>🔵 <b>Nhiên liệu khí:</b> khí gas (bình gas nấu ăn), khí thiên nhiên, biogas.</li>
+    </ul>
+    <p><b>Muốn nhiên liệu cháy</b> cần có <b>oxygen</b> (nhớ bài Oxygen!) và <b>nhiệt độ đủ cao để bắt lửa</b>. Muốn cháy tốt hơn: chẻ nhỏ củi, quạt thêm gió (thêm oxygen).</p>
+    <p>⚠️ Phần lớn nhiên liệu ta dùng là <b>nhiên liệu hóa thạch</b> (than, dầu, khí) — <b>có hạn</b> và khi cháy thải khí gây <b>ô nhiễm</b>. Xu hướng: dùng tiết kiệm và chuyển sang <b>năng lượng tái tạo</b> (mặt trời, gió).</p>
+    <p>🧯 <b>An toàn:</b> để nhiên liệu xa nguồn nhiệt, khóa van gas sau khi dùng, không đốt lửa nơi kín.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Nhiên liệu giống như <b>đồ ăn của máy móc</b>: cơ thể em ăn cơm để có sức chạy nhảy; chiếc xe máy "ăn" xăng để chạy; bếp "ăn" gas để nấu. "Ăn" xong đều sinh ra năng lượng để hoạt động.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Phân loại nhiên liệu: rắn – lỏng – khí</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem nó thuộc thể nào.</p>
+    <div id="g14" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🪵 Củi",v:"Rắn"},{t:"⛽ Xăng",v:"Lỏng"},{t:"🔵 Gas nấu ăn",v:"Khí"},
+        {t:"⚫ Than đá",v:"Rắn"},{t:"🛢️ Dầu hỏa",v:"Lỏng"},{t:"💨 Biogas",v:"Khí"}
+      ];
+      const box=document.getElementById('g14');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 30%';c.style.minWidth='120px';c.style.textAlign='center';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br>Nhiên liệu '+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Bếp <b>gas</b> ở nhà dùng khí gas để nấu ăn.</li>
+      <li>Xe máy, ô tô chạy bằng <b>xăng, dầu</b>.</li>
+      <li>Ở nông thôn, bà con nấu bằng <b>củi, rơm</b>; nhiều nhà dùng hầm <b>biogas</b> từ chất thải chăn nuôi.</li>
+      <li>Nhà máy nhiệt điện đốt <b>than</b> để phát điện.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát an toàn: Ngọn lửa cần oxygen</h3>
+    <p class="need">Cần: 1 cây nến, 2 cốc thủy tinh to–nhỏ (nhờ người lớn thực hiện phần lửa).</p>
+    <ol>
+      <li>Thắp nến, úp cốc <b>nhỏ</b> lên: nến tắt <b>nhanh</b>.</li>
+      <li>Làm lại, úp cốc <b>to</b> lên: nến cháy <b>lâu hơn</b> mới tắt.</li>
+      <li>Vì cốc to chứa <b>nhiều oxygen</b> hơn. Kết luận: cháy cần oxygen — càng nhiều oxygen, cháy càng lâu.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nhiên liệu tự cháy được mà không cần gì thêm."</div>
+      <div class="right"><b>Đúng:</b> Cháy cần đủ 3 yếu tố: <b>nhiên liệu + oxygen + nhiệt độ bắt lửa</b>. Thiếu một là không cháy (đây cũng là cách dập lửa).</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Than, dầu dùng bao nhiêu cũng được."</div>
+      <div class="right"><b>Đúng:</b> Nhiên liệu hóa thạch <b>có hạn</b> và gây ô nhiễm. Nên tiết kiệm và dùng năng lượng sạch.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Nhiên liệu là chất?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cháy được, khi cháy tỏa nhiệt và ánh sáng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không bao giờ cháy</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ tồn tại ở thể rắn</button>
+      <div class="exp-a">Nhiên liệu cháy được và tỏa năng lượng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Xăng thuộc loại nhiên liệu?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Rắn</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Lỏng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Khí</button>
+      <div class="exp-a">Xăng, dầu là nhiên liệu lỏng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Để một chất cháy được, cần có?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ cần chất đó</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhiên liệu + oxygen + nhiệt độ bắt lửa</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ cần nước</button>
+      <div class="exp-a">Cháy cần đủ nhiên liệu, oxygen và nhiệt độ.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Làm cách nào để củi cháy tốt hơn?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Đổ nước lên</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chẻ nhỏ và quạt thêm gió (thêm oxygen)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đậy kín không cho không khí vào</button>
+      <div class="exp-a">Thêm oxygen và tăng diện tích tiếp xúc giúp cháy tốt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vì sao nên chuyển dần sang năng lượng tái tạo?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì nhiên liệu hóa thạch có hạn và gây ô nhiễm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì than, dầu quá rẻ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì năng lượng tái tạo không dùng được</button>
+      <div class="exp-a">Mặt trời, gió sạch và không cạn kiệt.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Nhiên liệu là gì và một ngọn lửa cần gì để cháy?"</b></p>
+    <textarea placeholder="Nhiên liệu là chất cháy được... Để cháy cần..."></textarea>
+    <label class="chk"><input type="checkbox">Định nghĩa được nhiên liệu</label>
+    <label class="chk"><input type="checkbox">Kể được 3 thể nhiên liệu kèm ví dụ</label>
+    <label class="chk"><input type="checkbox">Nêu được 3 yếu tố để cháy</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Nhiên liệu là chất cháy được, khi cháy tỏa ra nhiệt và ánh sáng. Có nhiên liệu rắn (củi, than), lỏng (xăng, dầu), khí (gas). Muốn cháy phải có đủ ba thứ: nhiên liệu, oxygen trong không khí, và đủ nóng để bắt lửa. Thiếu một trong ba thì lửa tắt — đó cũng là cách người ta dập lửa."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NHIÊN LIỆU</div>
+    <div class="branches">
+      <div class="br"><b>🔥 Là gì</b><br>Cháy → tỏa nhiệt, ánh sáng</div>
+      <div class="br"><b>🪵⛽🔵 Thể</b><br>Rắn · lỏng · khí</div>
+      <div class="br"><b>🔺 Cháy cần</b><br>Nhiên liệu+oxygen+nhiệt</div>
+      <div class="br"><b>☀️ Xu hướng</b><br>Tiết kiệm, năng lượng tái tạo</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="3" onclick="setDone(3)">✔ Đánh dấu hoàn thành Bài 14</button>
+  <div class="navbtns"><button onclick="show(2)">← Bài trước</button><button onclick="show(4)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 15 ============ -->
+<section class="lesson" id="lesson-4">
+  <div class="lhead">
+    <div class="big-emo">🍚</div>
+    <div class="eyebrow">CHẶNG 3 · BÀI 15</div>
+    <h1>Một số lương thực – thực phẩm</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Vì sao chỉ ăn cơm trắng thôi thì chưa đủ khỏe, mà phải ăn thêm cả thịt, cá, rau?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vì cơm cho <b>tinh bột</b> (năng lượng) nhưng thiếu chất khác. Cơ thể cần nhiều <b>nhóm chất dinh dưỡng</b>: đạm, béo, vitamin, khoáng... Mỗi loại thức ăn cung cấp thứ khác nhau, nên phải ăn <b>đa dạng và cân đối</b>.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Lương thực & thực phẩm</h2>
+    <p><span class="term">Lương thực</span> là nhóm chủ yếu cung cấp <b>tinh bột (năng lượng)</b>: gạo, ngô, khoai, sắn, lúa mì.</p>
+    <p><span class="term">Thực phẩm</span> là các thức ăn nói chung: thịt, cá, trứng, sữa, rau, củ, quả, dầu mỡ...</p>
+    <p>Thức ăn cung cấp các <b>nhóm chất dinh dưỡng</b> chính:</p>
+    <ul>
+      <li>🍚 <b>Carbohydrate (tinh bột, đường):</b> cho <b>năng lượng</b> — gạo, khoai, bánh mì.</li>
+      <li>🍗 <b>Protein (chất đạm):</b> <b>xây dựng cơ thể</b>, giúp lớn lên — thịt, cá, trứng, đậu.</li>
+      <li>🥑 <b>Lipid (chất béo):</b> dự trữ năng lượng, giữ ấm — dầu, mỡ, bơ, lạc.</li>
+      <li>🥦 <b>Vitamin & chất khoáng:</b> giúp cơ thể khỏe, phòng bệnh — rau xanh, trái cây.</li>
+      <li>💧 <b>Nước:</b> chiếm phần lớn cơ thể, rất cần cho sự sống.</li>
+    </ul>
+    <p><b>Bảo quản thực phẩm:</b> để tủ lạnh, phơi khô, ướp muối, đóng hộp... tránh ôi thiu. Nên <b>ăn chín, uống sôi, ăn cân đối</b> nhiều nhóm chất.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Ăn uống giống như <b>lắp ráp và tiếp nhiên liệu cho một cỗ máy</b>: tinh bột là xăng cho máy chạy, đạm là phụ tùng để "xây" và sửa máy, vitamin–khoáng là dầu bôi trơn cho máy trơn tru. Thiếu bất kỳ thứ nào máy đều trục trặc.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Xếp món ăn vào nhóm dinh dưỡng chính</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi món để xem nó giàu chất gì nhất.</p>
+    <div id="g15" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🍚 Cơm",v:"Tinh bột → năng lượng"},
+        {t:"🍗 Thịt gà",v:"Chất đạm → xây cơ thể"},
+        {t:"🥑 Bơ / dầu",v:"Chất béo → dự trữ năng lượng"},
+        {t:"🥦 Rau cải",v:"Vitamin & khoáng"},
+        {t:"🍊 Cam",v:"Vitamin C"},
+        {t:"🥚 Trứng",v:"Chất đạm"}
+      ];
+      const box=document.getElementById('g15');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='150px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Bữa cơm Việt cân đối: <b>cơm</b> (tinh bột) + <b>thịt/cá</b> (đạm) + <b>rau</b> (vitamin) + <b>canh</b> (nước).</li>
+      <li>Mẹ để thịt cá trong <b>tủ lạnh</b> cho khỏi ôi.</li>
+      <li>Cá khô, tôm khô được <b>phơi/ướp muối</b> để bảo quản lâu.</li>
+      <li>Việt Nam là nước xuất khẩu <b>gạo</b> hàng đầu thế giới — lương thực chủ lực.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: Tìm tinh bột bằng i-ốt</h3>
+    <p class="need">Cần: vài giọt dung dịch i-ốt (thuốc sát trùng povidine loãng), ít cơm/khoai, 1 lát táo.</p>
+    <ol>
+      <li>Nhỏ i-ốt lên hạt cơm hoặc lát khoai.</li>
+      <li>Quan sát: chỗ có cơm/khoai chuyển <b>màu xanh tím</b> → chứng tỏ có <b>tinh bột</b>.</li>
+      <li>Nhỏ lên lát táo: đổi màu ít hơn (táo ít tinh bột hơn). Đây là cách nhận biết tinh bột thật của nhà khoa học!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Ăn thật nhiều cơm/thịt là khỏe nhất."</div>
+      <div class="right"><b>Đúng:</b> Khỏe cần <b>ăn cân đối đủ nhóm chất</b>, kèm rau quả và nước. Thừa một nhóm, thiếu nhóm khác đều không tốt.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Thức ăn để ngoài lâu vẫn ăn được nếu nhìn còn ổn."</div>
+      <div class="right"><b>Đúng:</b> Thực phẩm dễ <b>ôi thiu do vi khuẩn</b>, có khi chưa nhìn rõ. Cần bảo quản lạnh và ăn chín uống sôi.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Nhóm lương thực (gạo, ngô, khoai) cung cấp chủ yếu?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tinh bột (năng lượng)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chất đạm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vitamin C</button>
+      <div class="exp-a">Lương thực giàu tinh bột, cho năng lượng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Chất đạm (protein) có nhiều trong?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Cơm, khoai</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thịt, cá, trứng, đậu</button>
+      <button class="opt" onclick="answer(this,this,'0')">Dầu ăn</button>
+      <div class="exp-a">Thịt, cá, trứng, đậu giàu đạm giúp cơ thể lớn lên.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Vitamin và chất khoáng có nhiều trong?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Rau xanh và trái cây</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mỡ động vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đường trắng</button>
+      <div class="exp-a">Rau quả giàu vitamin và khoáng chất.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Để bảo quản thịt cá lâu hỏng, nên?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Để ngoài trời nắng</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Để trong tủ lạnh, hoặc phơi khô/ướp muối</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để trong túi kín ở nhiệt độ phòng nhiều ngày</button>
+      <div class="exp-a">Lạnh, khô, mặn giúp ngăn vi khuẩn làm hỏng thức ăn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Bữa ăn khỏe mạnh nên?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ ăn một món yêu thích</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cân đối nhiều nhóm chất: tinh bột, đạm, béo, rau quả</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ ăn thật nhiều thịt</button>
+      <div class="exp-a">Ăn đa dạng, cân đối mới đủ dưỡng chất.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao phải ăn nhiều loại thức ăn khác nhau?"</b></p>
+    <textarea placeholder="Vì mỗi loại thức ăn cho một chất khác nhau..."></textarea>
+    <label class="chk"><input type="checkbox">Kể được ít nhất 3 nhóm chất dinh dưỡng</label>
+    <label class="chk"><input type="checkbox">Gắn mỗi nhóm với 1 loại thức ăn</label>
+    <label class="chk"><input type="checkbox">Nói được vì sao cần ăn cân đối</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mỗi loại thức ăn cho một chất khác nhau: cơm cho tinh bột để có năng lượng, thịt cá cho chất đạm để lớn lên, dầu mỡ cho chất béo, rau quả cho vitamin và khoáng. Nếu chỉ ăn một loại thì thiếu chất khác nên không khỏe. Vì thế bữa ăn phải đủ và cân đối nhiều nhóm."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">LƯƠNG THỰC – THỰC PHẨM</div>
+    <div class="branches">
+      <div class="br"><b>🍚 Tinh bột</b><br>Năng lượng — gạo, khoai</div>
+      <div class="br"><b>🍗 Đạm</b><br>Xây cơ thể — thịt, cá, đậu</div>
+      <div class="br"><b>🥑 Béo</b><br>Dự trữ — dầu, mỡ</div>
+      <div class="br"><b>🥦 Vitamin–khoáng–nước</b><br>Khỏe mạnh — rau, quả</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="4" onclick="setDone(4)">✔ Đánh dấu hoàn thành Bài 15</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">🎉 Hoàn thành Chặng 3!</h2>
+    <p>Em đã phân biệt được <b>vật liệu</b> (làm ra đồ vật), <b>nguyên liệu</b> (đầu vào chế biến), <b>nhiên liệu</b> (đốt lấy năng lượng) và <b>lương thực–thực phẩm</b> (nuôi cơ thể). Điểm chung: đều chọn/dùng dựa trên <b>tính chất</b> và cần <b>tiết kiệm, an toàn</b>.</p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">← Về bản đồ chọn chặng tiếp theo</a>
+  </div>
+
+  <div class="navbtns"><button onclick="show(3)">← Bài trước</button><button disabled>Bài tiếp →</button></div>
+</section>
+</div>
+
+<script>
+const CH=3, NB=4;
+const titles=["Bài 12","Bài 13","Bài 14","Bài 15"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+function key(b){return 'c'+CH+'b'+b}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>

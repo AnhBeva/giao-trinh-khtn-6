@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 9: Năng lượng · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#e08e0b; --c-deep:#b3700a; --c-soft:#fdf1dc;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/6 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<!-- ============ BÀI 46 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">⚡</div>
+    <div class="eyebrow">CHẶNG 9 · BÀI 46</div>
+    <h1>Năng lượng và sự truyền năng lượng</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Muốn chạy, em cần ăn. Muốn quạt quay, cần điện. Muốn xe đi, cần xăng. Thứ chung mà mọi hoạt động đều cần là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Năng lượng</b>! Không có năng lượng thì không có hoạt động nào xảy ra. Thức ăn, điện, xăng... đều là những cách cung cấp năng lượng. Và năng lượng có thể <b>truyền</b> từ vật này sang vật khác.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Năng lượng là gì?</h2>
+    <p><span class="term">Năng lượng</span> là thứ cần thiết để <b>gây ra các biến đổi</b>: làm vật chuyển động, nóng lên, phát sáng, phát ra âm thanh... <b>Mọi hoạt động, mọi biến đổi đều cần năng lượng.</b></p>
+    <p>Năng lượng đặc trưng cho <b>khả năng tác dụng lực</b> và gây biến đổi. Vật có nhiều năng lượng thì có thể gây biến đổi lớn (gió mạnh làm đổ cây, gió nhẹ chỉ lay lá).</p>
+    <p><span class="term">Sự truyền năng lượng:</span> năng lượng có thể <b>truyền từ vật này sang vật khác</b>. Ví dụ: bếp truyền năng lượng (nhiệt) cho nồi nước; tay em truyền năng lượng cho quả bóng khi ném.</p>
+    <p><b>Đơn vị năng lượng:</b> jun, kí hiệu <b>J</b>.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Năng lượng giống như <b>tiền để "mua" hành động</b>: muốn làm bất cứ việc gì cũng phải "chi" năng lượng. Và cũng như tiền có thể chuyển từ ví này sang ví khác, năng lượng có thể truyền từ vật này sang vật khác.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Hoạt động này lấy năng lượng từ đâu?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem nguồn năng lượng.</p>
+    <div id="g46" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🏃 Em chạy bộ",v:"Từ thức ăn (hóa năng)"},
+        {t:"🌀 Quạt điện quay",v:"Từ điện (điện năng)"},
+        {t:"🚗 Ô tô chạy",v:"Từ xăng/dầu (nhiên liệu)"},
+        {t:"⛵ Thuyền buồm đi",v:"Từ gió (năng lượng gió)"},
+        {t:"🌱 Cây quang hợp",v:"Từ ánh sáng Mặt Trời"},
+        {t:"🔦 Đèn pin sáng",v:"Từ pin (hóa năng → điện)"}
+      ];
+      const box=document.getElementById('g46');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br><small style="font-weight:400">'+x.v+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Em ăn sáng để <b>có năng lượng</b> học và chơi cả buổi.</li>
+      <li>Sạc điện thoại là <b>nạp năng lượng</b> vào pin.</li>
+      <li>Bếp gas truyền <b>nhiệt năng</b> cho nồi để nấu chín thức ăn.</li>
+      <li>Mặt Trời truyền năng lượng cho cây, cây thành thức ăn cho ta.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thí nghiệm tại nhà: Truyền năng lượng qua va chạm</h3>
+    <p class="need">Cần: vài viên bi giống nhau, một rãnh thẳng (thước kẻ có rãnh).</p>
+    <ol>
+      <li>Đặt vài viên bi sát nhau trên rãnh.</li>
+      <li>Búng một viên bi khác đập vào hàng bi.</li>
+      <li>Quan sát: viên ở <b>đầu kia bật ra</b> — năng lượng đã <b>truyền</b> qua các viên bi từ đầu này sang đầu kia!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Năng lượng là một chất nhìn thấy được."</div>
+      <div class="right"><b>Đúng:</b> Năng lượng không phải chất; nó là <b>khả năng gây biến đổi</b>. Ta nhận biết qua kết quả nó tạo ra.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Chỉ máy móc mới cần năng lượng."</div>
+      <div class="right"><b>Đúng:</b> <b>Mọi hoạt động</b> đều cần năng lượng — kể cả cơ thể em, cây cối.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Năng lượng cần cho?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Mọi hoạt động và biến đổi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ vài loại máy đặc biệt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không cần cho gì cả</button>
+      <div class="exp-a">Mọi biến đổi đều cần năng lượng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Cơ thể em lấy năng lượng chủ yếu từ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thức ăn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không khí lạnh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ánh trăng</button>
+      <div class="exp-a">Thức ăn cung cấp năng lượng cho cơ thể.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Bếp gas truyền cho nồi nước loại năng lượng nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhiệt năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Âm thanh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ánh sáng lạnh</button>
+      <div class="exp-a">Bếp truyền nhiệt cho nồi nước.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Đơn vị của năng lượng là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Jun (J)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Niutơn (N)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Kilôgam (kg)</button>
+      <div class="exp-a">Năng lượng đo bằng jun (J).</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Năng lượng có thể?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Truyền từ vật này sang vật khác</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không bao giờ di chuyển</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ nằm yên một chỗ</button>
+      <div class="exp-a">Năng lượng truyền được giữa các vật.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao nói mọi hoạt động đều cần năng lượng?"</b></p>
+    <textarea placeholder="Năng lượng là thứ cần để gây ra biến đổi..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được năng lượng gây biến đổi</label>
+    <label class="chk"><input type="checkbox">Cho ví dụ nguồn năng lượng</label>
+    <label class="chk"><input type="checkbox">Nêu năng lượng truyền được</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Năng lượng là thứ cần thiết để gây ra các biến đổi như làm vật chuyển động, nóng lên hay phát sáng. Vì bất cứ hoạt động nào cũng là một biến đổi, nên đều cần năng lượng: em chạy nhờ năng lượng từ thức ăn, quạt quay nhờ điện, xe chạy nhờ xăng. Năng lượng còn truyền được từ vật này sang vật khác, ví dụ bếp truyền nhiệt cho nồi nước."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NĂNG LƯỢNG</div>
+    <div class="branches">
+      <div class="br"><b>💡 Là gì</b><br>Thứ cần để gây biến đổi</div>
+      <div class="br"><b>🔁 Truyền được</b><br>Từ vật này sang vật khác</div>
+      <div class="br"><b>🍚⚡⛽ Nguồn</b><br>Thức ăn, điện, nhiên liệu, Mặt Trời</div>
+      <div class="br"><b>📏 Đơn vị</b><br>Jun (J)</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 46</button>
+  <div class="navbtns"><button disabled>← Bài trước</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 47 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">🌈</div>
+    <div class="eyebrow">CHẶNG 9 · BÀI 47</div>
+    <h1>Một số dạng năng lượng</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Ánh sáng, tiếng động, hòn đá trên vách núi, cục pin, nồi nước sôi — chúng có điểm chung gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Tất cả đều <b>chứa năng lượng</b>, nhưng ở những <b>dạng khác nhau</b>! Ánh sáng là quang năng, tiếng động là năng lượng âm, hòn đá trên cao có thế năng, pin có hóa năng, nước sôi có nhiệt năng. Năng lượng có rất nhiều "gương mặt".</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Các dạng năng lượng</h2>
+    <p>Năng lượng tồn tại ở nhiều dạng:</p>
+    <ul>
+      <li>🏃 <b>Động năng:</b> năng lượng của vật đang <b>chuyển động</b> (xe chạy, gió thổi).</li>
+      <li>⛰️ <b>Thế năng hấp dẫn:</b> năng lượng của vật ở <b>trên cao</b> (nước trên đập, quả táo trên cây).</li>
+      <li>🪀 <b>Thế năng đàn hồi:</b> ở vật <b>bị biến dạng đàn hồi</b> (lò xo nén, dây cung kéo căng).</li>
+      <li>🔥 <b>Nhiệt năng:</b> ở vật <b>nóng</b> (nước sôi, lửa).</li>
+      <li>💡 <b>Quang năng:</b> năng lượng <b>ánh sáng</b> (Mặt Trời, đèn).</li>
+      <li>⚡ <b>Điện năng:</b> năng lượng của <b>dòng điện</b>.</li>
+      <li>🔋 <b>Hóa năng:</b> dự trữ trong <b>thức ăn, pin, nhiên liệu</b>.</li>
+      <li>🔊 <b>Năng lượng âm:</b> do <b>âm thanh</b> mang theo.</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Các dạng năng lượng giống như <b>cùng một khoản tiền nhưng ở nhiều loại tiền tệ</b>: tiền mặt, tiền trong thẻ, tiền tiết kiệm... Giá trị là năng lượng, còn "loại tiền" là dạng của nó — động năng, nhiệt năng, điện năng...</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Ghép ví dụ với dạng năng lượng</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem dạng năng lượng chính.</p>
+    <div id="g47" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🚗 Ô tô đang chạy",v:"Động năng"},
+        {t:"💧 Nước trên đập cao",v:"Thế năng hấp dẫn"},
+        {t:"🏹 Dây cung kéo căng",v:"Thế năng đàn hồi"},
+        {t:"🔥 Ngọn lửa",v:"Nhiệt năng"},
+        {t:"☀️ Ánh nắng Mặt Trời",v:"Quang năng"},
+        {t:"🍌 Quả chuối (thức ăn)",v:"Hóa năng"},
+        {t:"🔊 Tiếng trống",v:"Năng lượng âm"},
+        {t:"🔌 Dòng điện trong dây",v:"Điện năng"}
+      ];
+      const box=document.getElementById('g47');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='150px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Tấm <b>pin Mặt Trời</b> trên mái nhà biến quang năng thành điện năng.</li>
+      <li>Cục <b>pin</b> điều khiển TV chứa hóa năng.</li>
+      <li>Thác nước có <b>thế năng</b> lớn — dùng để làm thủy điện.</li>
+      <li>Cây đàn phát ra <b>năng lượng âm</b> khi gảy dây.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thí nghiệm tại nhà: Thế năng thành động năng</h3>
+    <p class="need">Cần: 1 quả bóng nhỏ.</p>
+    <ol>
+      <li>Giơ quả bóng lên cao — lúc này bóng có <b>thế năng</b> (do ở trên cao).</li>
+      <li>Thả tay: bóng rơi, càng xuống càng nhanh — thế năng biến thành <b>động năng</b>.</li>
+      <li>Giơ càng cao (thế năng lớn hơn), bóng chạm đất càng mạnh. Năng lượng đổi dạng ngay trước mắt em!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Chỉ vật chuyển động mới có năng lượng."</div>
+      <div class="right"><b>Đúng:</b> Vật đứng yên <b>trên cao</b> hay <b>bị nén</b> cũng có năng lượng (thế năng).</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Thức ăn không phải năng lượng."</div>
+      <div class="right"><b>Đúng:</b> Thức ăn chứa <b>hóa năng</b> — cơ thể chuyển thành năng lượng để hoạt động.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vật đang chuyển động có?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Động năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Quang năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Năng lượng âm</button>
+      <div class="exp-a">Chuyển động → động năng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nước trên đập cao dự trữ dạng năng lượng nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thế năng hấp dẫn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Điện năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhiệt năng</button>
+      <div class="exp-a">Ở trên cao → thế năng hấp dẫn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Thức ăn và pin chứa dạng năng lượng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hóa năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Quang năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thế năng đàn hồi</button>
+      <div class="exp-a">Thức ăn, pin, nhiên liệu chứa hóa năng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Ánh sáng Mặt Trời là dạng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quang năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhiệt năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Động năng</button>
+      <div class="exp-a">Ánh sáng → quang năng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Lò xo bị nén dự trữ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thế năng đàn hồi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Điện năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Năng lượng âm</button>
+      <div class="exp-a">Vật biến dạng đàn hồi → thế năng đàn hồi.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể tên và cho ví dụ: <b>"Có những dạng năng lượng nào?"</b></p>
+    <textarea placeholder="Có động năng ở vật chuyển động, thế năng ở vật trên cao..."></textarea>
+    <label class="chk"><input type="checkbox">Kể được ít nhất 4 dạng năng lượng</label>
+    <label class="chk"><input type="checkbox">Cho ví dụ cho mỗi dạng</label>
+    <label class="chk"><input type="checkbox">Phân biệt động năng và thế năng</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Năng lượng có nhiều dạng. Động năng ở vật đang chuyển động như ô tô. Thế năng hấp dẫn ở vật trên cao như nước trên đập; thế năng đàn hồi ở lò xo nén. Nhiệt năng ở vật nóng như lửa. Quang năng là ánh sáng. Điện năng ở dòng điện. Hóa năng dự trữ trong thức ăn, pin, xăng. Còn năng lượng âm do âm thanh mang theo."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">CÁC DẠNG NĂNG LƯỢNG</div>
+    <div class="branches">
+      <div class="br"><b>🏃 Động năng</b><br>Vật chuyển động</div>
+      <div class="br"><b>⛰️🪀 Thế năng</b><br>Trên cao / biến dạng</div>
+      <div class="br"><b>🔥💡⚡ Nhiệt·quang·điện</b><br>Nóng · sáng · dòng điện</div>
+      <div class="br"><b>🔋🔊 Hóa·âm</b><br>Thức ăn, pin · âm thanh</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 47</button>
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button onclick="show(3)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 48 ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lhead">
+    <div class="big-emo">🔄</div>
+    <div class="eyebrow">CHẶNG 9 · BÀI 48</div>
+    <h1>Sự chuyển hóa năng lượng</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Cục pin không sáng, nhưng lắp vào đèn pin thì bừng sáng. Năng lượng trong pin đã "biến" thành gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Thành <b>ánh sáng</b> (và một chút nhiệt)! Hóa năng trong pin <b>chuyển hóa</b> thành điện năng, rồi thành quang năng. Năng lượng không mất đi — nó chỉ <b>đổi từ dạng này sang dạng khác</b>.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Chuyển hóa & bảo toàn</h2>
+    <p><span class="term">Sự chuyển hóa năng lượng</span> là quá trình năng lượng <b>đổi từ dạng này sang dạng khác</b>, hoặc truyền từ vật này sang vật khác.</p>
+    <p><b>Định luật bảo toàn năng lượng:</b> Năng lượng <b>không tự sinh ra</b> và <b>không tự mất đi</b>, nó chỉ <b>chuyển hóa</b> từ dạng này sang dạng khác hoặc <b>truyền</b> từ vật này sang vật khác. Tổng năng lượng luôn được giữ nguyên.</p>
+    <p><b>Ví dụ chuỗi chuyển hóa:</b></p>
+    <ul>
+      <li>🔦 Đèn pin: hóa năng (pin) → điện năng → quang năng + nhiệt năng.</li>
+      <li>🍚 Cơ thể: hóa năng (thức ăn) → động năng (vận động) + nhiệt năng.</li>
+      <li>💧 Thủy điện: thế năng (nước) → động năng → điện năng.</li>
+      <li>🌱 Cây: quang năng (Mặt Trời) → hóa năng (trong thức ăn cây tạo ra).</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Chuyển hóa năng lượng giống như <b>đổi tiền qua nhiều loại</b>: em có 100 nghìn tiền mặt, đổi sang thẻ, rồi mua đồ — hình thức đổi nhưng <b>tổng giá trị không đổi</b>. Năng lượng cũng vậy: đổi dạng nhưng tổng luôn được bảo toàn.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Lần theo chuỗi chuyển hóa</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Chọn một thiết bị để xem năng lượng đổi dạng thế nào.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div id="c48btns"></div>
+      <div class="readout" id="c48out" style="margin-top:12px;min-height:26px">👆 Chọn một thiết bị phía trên</div>
+    </div>
+    <script>
+    (function(){
+      const dev={
+        '🔦 Đèn pin':'🔋 Hóa năng (pin) → ⚡ Điện năng → 💡 Quang năng (+ 🔥 nhiệt)',
+        '🌀 Quạt điện':'⚡ Điện năng → 🏃 Động năng (cánh quạt quay) (+ 🔥 nhiệt)',
+        '🍚 Cơ thể người':'🔋 Hóa năng (thức ăn) → 🏃 Động năng (+ 🔥 nhiệt giữ ấm)',
+        '💧 Nhà máy thủy điện':'⛰️ Thế năng (nước cao) → 🏃 Động năng → ⚡ Điện năng',
+        '🌱 Cây xanh':'☀️ Quang năng → 🔋 Hóa năng (dự trữ trong lá, quả)'
+      };
+      const box=document.getElementById('c48btns'),out=document.getElementById('c48out');
+      Object.keys(dev).forEach(k=>{const b=document.createElement('button');b.textContent=k;
+        b.style.cssText="font-family:'Baloo 2';font-weight:700;background:#fff;color:var(--c-deep);border:2px solid var(--c);padding:8px 14px;border-radius:12px;cursor:pointer;margin:4px";
+        b.onclick=()=>{out.innerHTML=dev[k];};box.appendChild(b);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li><b>Bàn là, ấm siêu tốc:</b> điện năng → nhiệt năng.</li>
+      <li><b>Loa:</b> điện năng → năng lượng âm.</li>
+      <li><b>Xe đạp xuống dốc:</b> thế năng → động năng (không cần đạp vẫn nhanh).</li>
+      <li><b>Sạc pin:</b> điện năng → hóa năng dự trữ trong pin.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thí nghiệm tại nhà: Xoa tay tạo nhiệt</h3>
+    <p class="need">Cần: chính hai bàn tay em.</p>
+    <ol>
+      <li>Xoa hai lòng bàn tay vào nhau thật nhanh trong 10 giây.</li>
+      <li>Cảm nhận: tay <b>ấm lên</b>.</li>
+      <li>Động năng (tay chuyển động) đã chuyển thành <b>nhiệt năng</b> nhờ ma sát. Đó là chuyển hóa năng lượng!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Năng lượng dùng xong thì biến mất."</div>
+      <div class="right"><b>Đúng:</b> Năng lượng <b>không mất đi</b>, chỉ <b>chuyển sang dạng khác</b> (thường có phần thành nhiệt).</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Có thể tự tạo ra năng lượng từ hư không."</div>
+      <div class="right"><b>Đúng:</b> Không thể. Năng lượng <b>không tự sinh ra</b>; muốn có phải lấy từ nguồn nào đó.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Định luật bảo toàn năng lượng nói rằng năng lượng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Không tự sinh ra, không tự mất đi, chỉ chuyển hóa</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có thể tự sinh ra từ hư không</button>
+      <button class="opt" onclick="answer(this,this,'0')">Biến mất hoàn toàn khi dùng</button>
+      <div class="exp-a">Năng lượng chỉ chuyển hóa, tổng được bảo toàn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Đèn pin chuyển hóa năng lượng theo chuỗi?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hóa năng → điện năng → quang năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Âm năng → thế năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không chuyển hóa gì</button>
+      <div class="exp-a">Pin (hóa) → điện → ánh sáng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Quạt điện biến điện năng thành chủ yếu?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Động năng (cánh quạt quay)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Quang năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thế năng đàn hồi</button>
+      <div class="exp-a">Điện năng → động năng làm quạt quay.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Xoa hai tay thấy nóng là chuyển hóa?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Động năng → nhiệt năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhiệt năng → điện năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Quang năng → âm năng</button>
+      <div class="exp-a">Chuyển động (ma sát) sinh nhiệt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Cây xanh chuyển hóa năng lượng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quang năng → hóa năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Điện năng → quang năng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Âm năng → nhiệt năng</button>
+      <div class="exp-a">Cây quang hợp: ánh sáng → hóa năng.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Năng lượng đi đâu khi ta dùng đèn pin?"</b> (dùng định luật bảo toàn).</p>
+    <textarea placeholder="Năng lượng không mất đi mà chuyển hóa. Trong pin có hóa năng..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được năng lượng chuyển hóa, không mất đi</label>
+    <label class="chk"><input type="checkbox">Mô tả một chuỗi chuyển hóa</label>
+    <label class="chk"><input type="checkbox">Nêu định luật bảo toàn</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Năng lượng không mất đi mà chuyển hóa sang dạng khác. Trong pin có hóa năng; khi bật đèn, hóa năng chuyển thành điện năng, rồi điện năng thành quang năng làm đèn sáng, kèm một chút nhiệt tỏa ra. Tổng năng lượng vẫn được giữ nguyên — đó là định luật bảo toàn năng lượng: năng lượng không tự sinh ra hay tự mất đi, chỉ chuyển hóa hoặc truyền đi."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">CHUYỂN HÓA NĂNG LƯỢNG</div>
+    <div class="branches">
+      <div class="br"><b>🔄 Chuyển hóa</b><br>Đổi dạng / truyền đi</div>
+      <div class="br"><b>⚖️ Bảo toàn</b><br>Không tự sinh, không tự mất</div>
+      <div class="br"><b>🔦 Ví dụ</b><br>Hóa → điện → quang</div>
+      <div class="br"><b>💧 Thủy điện</b><br>Thế → động → điện</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="3" onclick="setDone(3)">✔ Đánh dấu hoàn thành Bài 48</button>
+  <div class="navbtns"><button onclick="show(2)">← Bài trước</button><button onclick="show(4)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 49 ============ -->
+<section class="lesson" id="lesson-4">
+  <div class="lhead">
+    <div class="big-emo">♨️</div>
+    <div class="eyebrow">CHẶNG 9 · BÀI 49</div>
+    <h1>Năng lượng hao phí</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Bóng đèn dây tóc dùng để chiếu sáng, nhưng sờ vào lại thấy rất nóng. Phần "nóng" đó là gì — có phải mục đích của bóng đèn không?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Đó là <b>năng lượng hao phí</b>! Ta muốn đèn cho ánh sáng, nhưng một phần điện lại biến thành nhiệt vô ích. Mọi thiết bị khi hoạt động đều có phần năng lượng <b>hao phí</b> — thường là nhiệt.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Có ích và hao phí</h2>
+    <p>Khi năng lượng chuyển hóa, nó chia thành hai phần:</p>
+    <ul>
+      <li>✅ <span class="term">Năng lượng có ích:</span> phần <b>đúng mục đích</b> ta mong muốn (ánh sáng của đèn, chuyển động của xe).</li>
+      <li>♨️ <span class="term">Năng lượng hao phí:</span> phần <b>không mong muốn</b>, thường chuyển thành <b>nhiệt</b> tỏa ra môi trường.</li>
+    </ul>
+    <p><b>Luôn có năng lượng hao phí</b> — không thiết bị nào biến 100% năng lượng thành phần có ích. Thiết bị nào ít hao phí thì <b>hiệu quả cao</b>, tiết kiệm hơn.</p>
+    <p><b>Ví dụ:</b> đèn LED cho nhiều ánh sáng, ít nóng → ít hao phí; đèn sợi đốt rất nóng → hao phí nhiều. Ma sát ở máy móc cũng sinh nhiệt hao phí.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Dùng năng lượng giống như <b>rót nước từ bình vào cốc</b>: phần vào cốc là "có ích", phần đổ ra ngoài là "hao phí". Người khéo (thiết bị tốt) làm đổ ra ít; người vụng (thiết bị kém) làm tràn nhiều.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 So sánh đèn: phần có ích và hao phí</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Chọn loại đèn để xem tỉ lệ năng lượng.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div>
+        <button onclick="e49('led')" style="font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:8px 18px;border-radius:12px;cursor:pointer;margin:4px">💡 Đèn LED</button>
+        <button onclick="e49('soi')" style="font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:8px 18px;border-radius:12px;cursor:pointer;margin:4px">🔆 Đèn sợi đốt</button>
+      </div>
+      <div style="max-width:320px;margin:16px auto 0;height:34px;border-radius:8px;overflow:hidden;display:flex;border:2px solid var(--c-deep)">
+        <div id="use49" style="background:#3fae57;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;width:50%">có ích</div>
+        <div id="waste49" style="background:#e07b39;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem;width:50%">hao phí</div>
+      </div>
+      <div class="readout" id="txt49" style="margin-top:10px;min-height:22px">Chọn một loại đèn</div>
+    </div>
+    <script>
+    (function(){
+      const use=document.getElementById('use49'),waste=document.getElementById('waste49'),tx=document.getElementById('txt49');
+      window.e49=function(t){let u,w,msg;
+        if(t==='led'){u=90;w=10;msg='💡 Đèn LED: ~90% thành ánh sáng, chỉ ~10% hao phí (ít nóng) → rất tiết kiệm!';}
+        else{u=10;w=90;msg='🔆 Đèn sợi đốt: chỉ ~10% thành ánh sáng, ~90% thành nhiệt hao phí → tốn điện!';}
+        use.style.width=u+'%';waste.style.width=w+'%';
+        use.textContent=u+'% có ích';waste.textContent=w+'% hao phí';tx.innerHTML=msg;};
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Thay <b>đèn sợi đốt</b> bằng <b>đèn LED</b> giúp gia đình tiết kiệm điện.</li>
+      <li>Máy tính, điện thoại dùng lâu bị <b>nóng</b> — đó là năng lượng hao phí.</li>
+      <li><b>Tra dầu</b> vào máy giảm ma sát → giảm nhiệt hao phí.</li>
+      <li>Xe cũ hao xăng hơn xe mới vì <b>hao phí nhiều</b> hơn.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Tìm "nhiệt hao phí"</h3>
+    <p class="need">Cần: các thiết bị điện trong nhà (khi có người lớn).</p>
+    <ol>
+      <li>Nhờ người lớn, cẩn thận sờ nhẹ vỏ bộ sạc điện thoại đang cắm, vỏ máy tính đang chạy.</li>
+      <li>Cảm nhận chúng <b>ấm/nóng</b> lên.</li>
+      <li>Hơi nóng đó chính là <b>năng lượng hao phí</b> — điện năng biến một phần thành nhiệt không mong muốn.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Có thể chế tạo thiết bị biến 100% năng lượng thành phần có ích."</div>
+      <div class="right"><b>Đúng:</b> <b>Luôn có hao phí</b>. Ta chỉ có thể làm giảm chứ không loại bỏ hoàn toàn.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Năng lượng hao phí biến mất."</div>
+      <div class="right"><b>Đúng:</b> Nó <b>không mất</b>, chỉ chuyển thành dạng không mong muốn (thường là nhiệt tỏa ra).</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Năng lượng hao phí thường xuất hiện dưới dạng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhiệt tỏa ra môi trường</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ánh sáng có ích</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có dạng nào</button>
+      <div class="exp-a">Hao phí thường thành nhiệt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Đèn nào ít hao phí hơn?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đèn LED</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đèn sợi đốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cả hai như nhau</button>
+      <div class="exp-a">LED ít nóng → ít hao phí.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Năng lượng có ích là phần?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đúng mục đích ta mong muốn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bị tỏa ra vô ích</button>
+      <button class="opt" onclick="answer(this,this,'0')">Luôn bằng 0</button>
+      <div class="exp-a">Có ích = phần đạt mục đích.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vì sao máy móc hoạt động lâu bị nóng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Một phần năng lượng hao phí thành nhiệt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì máy tự sinh ra năng lượng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì không dùng điện</button>
+      <div class="exp-a">Nhiệt tỏa ra là năng lượng hao phí.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Có thể loại bỏ hoàn toàn năng lượng hao phí không?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Không, chỉ có thể giảm bớt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có, dễ dàng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hao phí không tồn tại</button>
+      <div class="exp-a">Luôn có hao phí, chỉ giảm được.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao dùng đèn LED tiết kiệm hơn đèn sợi đốt?"</b></p>
+    <textarea placeholder="Khi thiết bị hoạt động, năng lượng chia thành phần có ích và hao phí..."></textarea>
+    <label class="chk"><input type="checkbox">Phân biệt năng lượng có ích và hao phí</label>
+    <label class="chk"><input type="checkbox">Nói được hao phí thường là nhiệt</label>
+    <label class="chk"><input type="checkbox">Giải thích LED ít hao phí hơn</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Khi một thiết bị hoạt động, năng lượng chia thành phần có ích (đúng mục đích) và phần hao phí (không mong muốn, thường tỏa nhiệt). Đèn sợi đốt biến phần lớn điện thành nhiệt, chỉ một ít thành ánh sáng nên rất tốn. Đèn LED biến hầu hết điện thành ánh sáng, ít nóng, nên phần hao phí nhỏ và tiết kiệm điện hơn nhiều. Không thiết bị nào hết sạch hao phí, ta chỉ giảm được thôi."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NĂNG LƯỢNG HAO PHÍ</div>
+    <div class="branches">
+      <div class="br"><b>✅ Có ích</b><br>Đúng mục đích mong muốn</div>
+      <div class="br"><b>♨️ Hao phí</b><br>Không mong muốn, thường là nhiệt</div>
+      <div class="br"><b>♾️ Luôn có</b><br>Không thể triệt tiêu hết</div>
+      <div class="br"><b>💡 Giảm hao phí</b><br>Dùng LED, tra dầu, máy tốt</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="4" onclick="setDone(4)">✔ Đánh dấu hoàn thành Bài 49</button>
+  <div class="navbtns"><button onclick="show(3)">← Bài trước</button><button onclick="show(5)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 50 ============ -->
+<section class="lesson" id="lesson-5">
+  <div class="lhead">
+    <div class="big-emo">☀️</div>
+    <div class="eyebrow">CHẶNG 9 · BÀI 50</div>
+    <h1>Năng lượng tái tạo</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Than đá đào mãi rồi cũng hết, nhưng ánh nắng và gió thì dùng bao nhiêu vẫn còn. Sự khác biệt này quan trọng thế nào cho tương lai?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Rất quan trọng! Nguồn <b>gần như vô hạn</b> như Mặt Trời, gió, nước gọi là <b>năng lượng tái tạo</b> — sạch và không lo cạn. Còn than, dầu là <b>không tái tạo</b> — có hạn và gây ô nhiễm. Tương lai cần dựa vào nguồn tái tạo.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Tái tạo & không tái tạo</h2>
+    <p><span class="term">Năng lượng tái tạo</span> là nguồn năng lượng <b>gần như vô hạn</b>, có thể bổ sung liên tục trong thời gian ngắn và thường <b>ít gây ô nhiễm</b>:</p>
+    <ul>
+      <li>☀️ <b>Mặt Trời</b> (pin mặt trời), 💨 <b>gió</b> (tua bin gió)</li>
+      <li>💧 <b>Nước</b> (thủy điện), 🌿 <b>sinh khối</b> (củi, rơm, khí sinh học)</li>
+      <li>🌋 <b>Địa nhiệt</b> (nhiệt trong lòng đất), 🌊 sóng biển</li>
+    </ul>
+    <p><span class="term">Năng lượng không tái tạo</span> là nguồn <b>có hạn</b>, cần rất nhiều triệu năm mới tạo lại, dùng hết là cạn, và thường <b>gây ô nhiễm</b>:</p>
+    <ul>
+      <li>⛏️ <b>Than đá</b>, 🛢️ <b>dầu mỏ</b>, 🔥 <b>khí đốt tự nhiên</b> (gọi chung là nhiên liệu hóa thạch).</li>
+    </ul>
+    <p><b>Xu hướng:</b> thế giới đang chuyển sang dùng nhiều <b>năng lượng tái tạo</b> để bảo vệ môi trường và tránh cạn kiệt tài nguyên.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Năng lượng tái tạo giống như <b>tiền lương hằng tháng</b> — cứ đều đặn có lại; còn năng lượng không tái tạo giống như <b>tiền tiết kiệm trong heo đất</b> — tiêu dần sẽ hết. Sống dựa vào "lương" (tái tạo) thì bền vững hơn.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Nguồn này tái tạo hay không tái tạo?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để phân loại.</p>
+    <div id="g50" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"☀️ Ánh sáng Mặt Trời",v:"♻️ Tái tạo (vô hạn, sạch)"},
+        {t:"💨 Gió",v:"♻️ Tái tạo"},
+        {t:"💧 Nước (thủy điện)",v:"♻️ Tái tạo"},
+        {t:"⛏️ Than đá",v:"🚫 Không tái tạo (có hạn, ô nhiễm)"},
+        {t:"🛢️ Dầu mỏ",v:"🚫 Không tái tạo"},
+        {t:"🌿 Sinh khối (rơm, củi)",v:"♻️ Tái tạo"},
+        {t:"🔥 Khí đốt tự nhiên",v:"🚫 Không tái tạo"},
+        {t:"🌋 Địa nhiệt",v:"♻️ Tái tạo"}
+      ];
+      const box=document.getElementById('g50');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br><small style="font-weight:400">'+x.v+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống · Việt Nam</h2>
+    <ul>
+      <li>Việt Nam có nhiều <b>điện mặt trời</b> ở Ninh Thuận, Bình Thuận (nắng nhiều).</li>
+      <li><b>Điện gió</b> ở Bạc Liêu, Tây Nguyên với những cánh quạt khổng lồ.</li>
+      <li><b>Thủy điện</b> Hòa Bình, Sơn La cung cấp điện cho cả nước.</li>
+      <li>Nhiều gia đình nông thôn dùng <b>hầm biogas</b> (khí sinh học) để đun nấu.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Sức mạnh của Mặt Trời</h3>
+    <p class="need">Cần: 2 cốc nước, 1 tờ giấy đen, nơi có nắng.</p>
+    <ol>
+      <li>Đặt 2 cốc nước như nhau: một cốc trong bóng râm, một cốc ngoài nắng (bọc giấy đen).</li>
+      <li>Sau 1–2 giờ, sờ thử: cốc ngoài nắng <b>ấm hơn</b> hẳn.</li>
+      <li>Mặt Trời đã truyền năng lượng làm nóng nước — nguồn năng lượng tái tạo khổng lồ và miễn phí!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Than, dầu là vô tận vì đào mãi vẫn còn."</div>
+      <div class="right"><b>Đúng:</b> Chúng <b>có hạn</b>, hình thành qua hàng triệu năm; dùng nhanh sẽ <b>cạn kiệt</b>.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Năng lượng tái tạo không có ích lợi gì hơn."</div>
+      <div class="right"><b>Đúng:</b> Nó vừa <b>gần như vô hạn</b> vừa <b>ít gây ô nhiễm</b> — tốt cho môi trường.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Năng lượng tái tạo là nguồn?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Gần như vô hạn, ít gây ô nhiễm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có hạn, gây ô nhiễm nhiều</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không dùng được</button>
+      <div class="exp-a">Tái tạo: vô hạn và sạch.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nguồn nào là năng lượng tái tạo?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Mặt Trời, gió, nước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Than đá, dầu mỏ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Khí đốt tự nhiên</button>
+      <div class="exp-a">Mặt Trời, gió, nước là tái tạo.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Nhiên liệu hóa thạch gồm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Than, dầu mỏ, khí đốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Gió và nắng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sóng biển</button>
+      <div class="exp-a">Than, dầu, khí là hóa thạch (không tái tạo).</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vì sao nên tăng dùng năng lượng tái tạo?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tránh cạn kiệt tài nguyên và giảm ô nhiễm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì nó gây ô nhiễm nhiều hơn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì nó sắp hết</button>
+      <div class="exp-a">Tái tạo bền vững và sạch hơn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Tua bin gió sản xuất điện từ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Năng lượng gió (tái tạo)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Than đá</button>
+      <button class="opt" onclick="answer(this,this,'0')">Dầu mỏ</button>
+      <div class="exp-a">Điện gió dùng năng lượng tái tạo.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao thế giới nên dùng nhiều năng lượng tái tạo hơn?"</b></p>
+    <textarea placeholder="Năng lượng tái tạo như Mặt Trời, gió gần như vô hạn..."></textarea>
+    <label class="chk"><input type="checkbox">Phân biệt tái tạo và không tái tạo</label>
+    <label class="chk"><input type="checkbox">Cho ví dụ mỗi loại</label>
+    <label class="chk"><input type="checkbox">Nêu lợi ích của năng lượng tái tạo</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Năng lượng tái tạo như Mặt Trời, gió, nước, sinh khối gần như vô hạn và ít gây ô nhiễm. Ngược lại, than đá, dầu mỏ, khí đốt là năng lượng không tái tạo, có hạn và mất hàng triệu năm mới tạo lại, khi đốt còn gây ô nhiễm. Vì thế thế giới nên dùng nhiều năng lượng tái tạo hơn để không lo cạn kiệt tài nguyên và bảo vệ môi trường."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NĂNG LƯỢNG TÁI TẠO</div>
+    <div class="branches">
+      <div class="br"><b>♻️ Tái tạo</b><br>Mặt Trời, gió, nước, sinh khối</div>
+      <div class="br"><b>🚫 Không tái tạo</b><br>Than, dầu, khí (hóa thạch)</div>
+      <div class="br"><b>🌱 Lợi ích</b><br>Vô hạn, ít ô nhiễm</div>
+      <div class="br"><b>🇻🇳 Ở Việt Nam</b><br>Điện mặt trời, gió, thủy điện</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="5" onclick="setDone(5)">✔ Đánh dấu hoàn thành Bài 50</button>
+  <div class="navbtns"><button onclick="show(4)">← Bài trước</button><button onclick="show(6)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 51 ============ -->
+<section class="lesson" id="lesson-6">
+  <div class="lhead">
+    <div class="big-emo">💚</div>
+    <div class="eyebrow">CHẶNG 9 · BÀI 51</div>
+    <h1>Tiết kiệm năng lượng</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Chỉ cần tắt một bóng đèn khi ra khỏi phòng — hành động bé xíu ấy có thực sự thay đổi được điều gì lớn không?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Có chứ! Một bóng đèn thì nhỏ, nhưng <b>hàng triệu người</b> cùng tắt đèn thì tiết kiệm được lượng điện khổng lồ, giảm đốt nhiên liệu, giảm ô nhiễm. Tiết kiệm năng lượng là việc nhỏ mà ý nghĩa lớn.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Vì sao và làm sao tiết kiệm?</h2>
+    <p><b>Vì sao phải tiết kiệm năng lượng?</b></p>
+    <ul>
+      <li>⛏️ Nhiều nguồn (than, dầu) <b>có hạn</b>, dùng phí sẽ mau cạn.</li>
+      <li>🌫️ Sản xuất năng lượng thường <b>gây ô nhiễm</b> — tiết kiệm giúp bảo vệ môi trường.</li>
+      <li>💰 Tiết kiệm năng lượng cũng là <b>tiết kiệm tiền</b> cho gia đình.</li>
+    </ul>
+    <p><b>Cách tiết kiệm năng lượng:</b></p>
+    <ul>
+      <li>💡 <b>Tắt</b> đèn, quạt, TV khi không dùng.</li>
+      <li>🔆 Dùng <b>đèn LED</b> và thiết bị tiết kiệm điện.</li>
+      <li>🪟 <b>Tận dụng ánh sáng và gió tự nhiên</b>, mở cửa sổ thay vì bật đèn/điều hòa.</li>
+      <li>🚶 <b>Đi bộ, đi xe đạp</b> quãng gần thay vì xe máy.</li>
+      <li>🚪 Đóng kín cửa khi bật điều hòa; rút phích cắm thiết bị không dùng.</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Tiết kiệm năng lượng giống như <b>tiết kiệm nước trong mùa khô</b>: mỗi giọt tưởng chẳng đáng gì, nhưng gộp lại của cả làng thì đủ dùng qua mùa hạn. Mỗi hành động nhỏ của em cộng với mọi người thành một sức mạnh lớn.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Hành động này tiết kiệm hay lãng phí?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra.</p>
+    <div id="g51" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"💡 Tắt đèn khi ra khỏi phòng",v:"✅ Tiết kiệm"},
+        {t:"📺 Để TV bật cả ngày dù không xem",v:"❌ Lãng phí"},
+        {t:"🪟 Mở cửa đón nắng thay vì bật đèn",v:"✅ Tiết kiệm"},
+        {t:"❄️ Bật điều hòa nhưng mở toang cửa",v:"❌ Lãng phí"},
+        {t:"🚲 Đi xe đạp tới trường gần",v:"✅ Tiết kiệm"},
+        {t:"🔌 Rút sạc khi đã đầy pin",v:"✅ Tiết kiệm"}
+      ];
+      const box=document.getElementById('g51');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='170px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br>'+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Giờ Trái Đất (Earth Hour): cả thế giới <b>tắt đèn 1 giờ</b> để nhắc nhau tiết kiệm.</li>
+      <li>Nhà em dùng đèn LED, tắt thiết bị khi ngủ → hóa đơn điện giảm.</li>
+      <li>Trường học nhắc học sinh <b>tắt đèn, quạt</b> khi ra chơi.</li>
+      <li>Đi chung xe, đi xe buýt cũng là cách tiết kiệm năng lượng.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Nhiệm vụ tại nhà: Thám tử tiết kiệm điện</h3>
+    <p class="need">Cần: sổ ghi, đi một vòng quanh nhà.</p>
+    <ol>
+      <li>Đi khắp nhà, ghi lại những thiết bị đang bật mà <b>không ai dùng</b>.</li>
+      <li>Tắt chúng đi (đèn phòng trống, quạt không người...).</li>
+      <li>Dán một tờ nhắc "Tắt đèn khi ra ngoài" ở công tắc. Em vừa trở thành <b>thám tử tiết kiệm năng lượng</b> của gia đình!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Một mình tiết kiệm chẳng thay đổi được gì."</div>
+      <div class="right"><b>Đúng:</b> Nhiều hành động nhỏ <b>cộng lại</b> tạo tác động lớn; và em cũng làm gương cho người khác.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Thiết bị tắt bằng điều khiển (chờ) là đã ngắt hẳn."</div>
+      <div class="right"><b>Đúng:</b> Ở chế độ chờ vẫn <b>tốn điện</b>; nên rút phích hoặc tắt công tắc nguồn.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vì sao cần tiết kiệm năng lượng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nguồn có hạn, giảm ô nhiễm, tiết kiệm tiền</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì năng lượng là vô hạn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có lí do gì</button>
+      <div class="exp-a">Tiết kiệm để bền vững và bảo vệ môi trường.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Hành động nào tiết kiệm năng lượng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tắt đèn khi ra khỏi phòng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bật hết đèn cả nhà cả ngày</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mở cửa khi chạy điều hòa</button>
+      <div class="exp-a">Tắt thiết bị khi không dùng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Nên dùng loại đèn nào để tiết kiệm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đèn LED</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đèn sợi đốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Càng nhiều đèn càng tốt</button>
+      <div class="exp-a">LED tiết kiệm điện hơn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Tận dụng ánh sáng tự nhiên nghĩa là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Mở cửa đón nắng thay vì bật đèn ban ngày</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đóng kín cửa, bật đèn cả ngày</button>
+      <button class="opt" onclick="answer(this,this,'0')">Che hết cửa sổ</button>
+      <div class="exp-a">Dùng nắng trời giúp đỡ tốn điện.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vì sao hành động nhỏ của mỗi người lại quan trọng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì nhiều người cùng làm sẽ tạo tác động lớn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì nó chẳng có tác dụng gì</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì chỉ người lớn mới làm được</button>
+      <div class="exp-a">Nhiều hành động nhỏ cộng lại rất lớn.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Em sẽ tiết kiệm năng lượng ở nhà bằng những cách nào và vì sao?"</b></p>
+    <textarea placeholder="Cần tiết kiệm vì nguồn có hạn và gây ô nhiễm. Em sẽ..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu được lí do phải tiết kiệm</label>
+    <label class="chk"><input type="checkbox">Kể ít nhất 3 cách tiết kiệm</label>
+    <label class="chk"><input type="checkbox">Hiểu ý nghĩa của hành động tập thể</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Cần tiết kiệm năng lượng vì nhiều nguồn như than, dầu có hạn, và việc sản xuất năng lượng gây ô nhiễm, lại tốn tiền. Ở nhà em sẽ tắt đèn quạt khi ra khỏi phòng, dùng đèn LED, mở cửa đón nắng và gió thay vì bật đèn điều hòa, và đi bộ hay xe đạp cho quãng gần. Một mình em tiết kiệm không nhiều, nhưng khi nhiều người cùng làm thì tạo ra tác động rất lớn cho môi trường."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">TIẾT KIỆM NĂNG LƯỢNG</div>
+    <div class="branches">
+      <div class="br"><b>❓ Vì sao</b><br>Nguồn có hạn, giảm ô nhiễm, đỡ tốn tiền</div>
+      <div class="br"><b>💡 Tắt khi không dùng</b><br>Đèn, quạt, TV</div>
+      <div class="br"><b>🔆 Thiết bị tốt</b><br>Dùng đèn LED</div>
+      <div class="br"><b>🌤️ Tận dụng tự nhiên</b><br>Ánh sáng, gió trời</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="6" onclick="setDone(6)">✔ Đánh dấu hoàn thành Bài 51</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">🎉 Hoàn thành Chặng 9!</h2>
+    <p>Em đã hiểu về <b>năng lượng</b>: năng lượng là gì và truyền như thế nào, các dạng năng lượng, sự chuyển hóa & bảo toàn, năng lượng hao phí, năng lượng tái tạo và cách tiết kiệm năng lượng.</p>
+    <p style="font-weight:700;color:var(--c-deep);margin-top:10px">Em đã đi được 51/55 bài! Chỉ còn 1 chặng cuối cùng thôi! 🚀</p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">← Về bản đồ chọn chặng cuối</a>
+  </div>
+
+  <div class="navbtns"><button onclick="show(5)">← Bài trước</button><button disabled>Bài tiếp →</button></div>
+</section>
+
+</div>
+
+<script>
+const CH=9, NB=6;
+const titles=["Bài 46","Bài 47","Bài 48","Bài 49","Bài 50","Bài 51"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+function key(b){return 'c'+CH+'b'+b}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>

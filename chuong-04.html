@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 4: Hỗn hợp & tách chất · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#8e5bc4; --c-deep:#6f42a0; --c-soft:#efe8f9;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/2 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<!-- ============ BÀI 16 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">🥤</div>
+    <div class="eyebrow">CHẶNG 4 · BÀI 16</div>
+    <h1>Hỗn hợp các chất</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Cốc nước đường và cốc nước có cát — cùng là "nước pha thêm thứ gì đó", nhưng khác nhau ở điểm rất quan trọng. Đó là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Nước đường thì đường <b>tan</b> mất, nhìn trong suốt, không thấy đường đâu. Nước cát thì cát <b>không tan</b>, nhìn rõ hai phần. Một cái là hỗn hợp <b>đồng nhất</b>, một cái <b>không đồng nhất</b>!</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Chất tinh khiết và hỗn hợp</h2>
+    <p><span class="term">Chất tinh khiết</span> chỉ gồm <b>một chất duy nhất</b> (nước cất, đường tinh). <span class="term">Hỗn hợp</span> gồm <b>hai hay nhiều chất trộn lẫn</b> (nước muối, không khí, nước ngọt).</p>
+    <p>Hỗn hợp có hai kiểu:</p>
+    <ul>
+      <li>✨ <b>Hỗn hợp đồng nhất:</b> các chất trộn đều, <b>không phân biệt được</b> từng phần — nước đường, nước muối, giấm.</li>
+      <li>🌫️ <b>Hỗn hợp không đồng nhất:</b> vẫn <b>nhìn thấy các phần riêng</b> — nước + cát, dầu + nước, xà lách trộn.</li>
+    </ul>
+    <p>Một số khái niệm liên quan:</p>
+    <ul>
+      <li>💧 <span class="term">Dung dịch</span> = hỗn hợp đồng nhất của <b>chất tan</b> trong <b>dung môi</b>. Ví dụ nước đường: đường là chất tan, nước là dung môi.</li>
+      <li>🌊 <span class="term">Huyền phù:</span> chất rắn <b>lơ lửng</b> trong chất lỏng, để lâu sẽ lắng — nước phù sa, nước bột sắn.</li>
+      <li>🥛 <span class="term">Nhũ tương:</span> các giọt chất lỏng <b>phân tán</b> trong chất lỏng khác — sữa, hỗn hợp dầu–giấm lắc đều.</li>
+    </ul>
+    <p><b>Khả năng hòa tan:</b> mỗi chất tan nhiều hay ít khác nhau; thường <b>nước nóng hòa tan nhanh và nhiều hơn</b> nước lạnh.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Hỗn hợp đồng nhất giống như <b>hòa màu nước</b>: pha xanh với vàng ra một màu lục đều tăm tắp, không còn thấy xanh–vàng riêng. Hỗn hợp không đồng nhất giống như <b>bát cơm rang thập cẩm</b>: vẫn nhặt ra được hạt đậu, miếng cà rốt riêng.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Đồng nhất hay không đồng nhất?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi hỗn hợp để kiểm tra.</p>
+    <div id="g16" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🧂 Nước muối",v:"Đồng nhất",e:"Muối tan hết, nhìn trong suốt."},
+        {t:"🏖️ Nước + cát",v:"Không đồng nhất",e:"Cát không tan, thấy rõ 2 phần."},
+        {t:"🍯 Nước đường",v:"Đồng nhất",e:"Đường tan đều thành dung dịch."},
+        {t:"🫒 Dầu + nước",v:"Không đồng nhất",e:"Dầu nổi trên, tách lớp."},
+        {t:"🌫️ Nước phù sa",v:"Không đồng nhất",e:"Hạt đất lơ lửng → huyền phù."},
+        {t:"🥛 Sữa tươi",v:"Không đồng nhất",e:"Giọt béo phân tán → nhũ tương."}
+      ];
+      const box=document.getElementById('g16');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.v+'<br><small style="font-weight:400">'+x.e+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li><b>Nước chanh đường</b> em uống là một dung dịch (hỗn hợp đồng nhất).</li>
+      <li>Ly <b>bột sắn dây</b> pha nước lạnh là huyền phù — để lâu bột lắng xuống.</li>
+      <li><b>Sữa</b> là nhũ tương; lắc chai <b>dầu giấm</b> để trộn salad cũng tạo nhũ tương.</li>
+      <li>Nước sông mùa lũ đỏ ngầu vì <b>phù sa</b> lơ lửng.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: Ba cốc – ba kiểu hỗn hợp</h3>
+    <p class="need">Cần: 3 cốc nước, đường, một ít bột (bột sắn/bột mì), 1 thìa dầu ăn.</p>
+    <ol>
+      <li>Cốc 1: khuấy đường → tan hết, trong suốt = <b>dung dịch</b>.</li>
+      <li>Cốc 2: khuấy bột → đục, để lát bột lắng xuống = <b>huyền phù</b>.</li>
+      <li>Cốc 3: nhỏ dầu ăn, khuấy mạnh → các giọt dầu li ti = <b>nhũ tương</b> (để yên dầu lại nổi lên).</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Đường tan trong nước nghĩa là đường biến mất."</div>
+      <div class="right"><b>Đúng:</b> Đường <b>vẫn còn</b> (nước vẫn ngọt!), chỉ là các hạt đường quá nhỏ nên không nhìn thấy. Cô cạn nước sẽ thu lại đường.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nước ngọt trong chai là chất tinh khiết vì nhìn trong."</div>
+      <div class="right"><b>Đúng:</b> Nhìn trong chưa chắc tinh khiết. Nước ngọt là <b>hỗn hợp</b> của nước, đường, khí CO₂, hương liệu...</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Hỗn hợp là gì?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ gồm một chất duy nhất</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Gồm hai hay nhiều chất trộn lẫn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Là một loại năng lượng</button>
+      <div class="exp-a">Hỗn hợp = nhiều chất trộn với nhau.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nước muối là hỗn hợp?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đồng nhất (muối tan đều)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không đồng nhất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chất tinh khiết</button>
+      <div class="exp-a">Muối tan đều, không phân biệt được → đồng nhất.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Trong dung dịch nước đường, đâu là dung môi?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Đường</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cả hai đều là chất tan</button>
+      <div class="exp-a">Nước là dung môi, đường là chất tan.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Chất rắn lơ lửng trong chất lỏng, để lâu lắng xuống gọi là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Huyền phù</button>
+      <button class="opt" onclick="answer(this,this,'0')">Dung dịch</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chất tinh khiết</button>
+      <div class="exp-a">Nước phù sa, nước bột là huyền phù.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Đường tan trong nước nóng so với nước lạnh thì?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tan nhanh và nhiều hơn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tan chậm hơn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không tan được</button>
+      <div class="exp-a">Nước nóng thường hòa tan nhanh và nhiều hơn.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Hỗn hợp đồng nhất khác không đồng nhất thế nào?"</b> (kèm ví dụ).</p>
+    <textarea placeholder="Hỗn hợp đồng nhất là khi các chất trộn đều đến mức..."></textarea>
+    <label class="chk"><input type="checkbox">Phân biệt được chất tinh khiết và hỗn hợp</label>
+    <label class="chk"><input type="checkbox">Cho ví dụ đồng nhất & không đồng nhất</label>
+    <label class="chk"><input type="checkbox">Nói được dung dịch = chất tan + dung môi</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Hỗn hợp đồng nhất là khi các chất trộn đều tới mức mình không phân biệt được từng phần, như nước đường nhìn trong suốt. Hỗn hợp không đồng nhất thì vẫn thấy các phần riêng, như nước với cát hay dầu nổi trên nước. Dung dịch là hỗn hợp đồng nhất gồm chất tan (đường) hòa trong dung môi (nước)."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">HỖN HỢP</div>
+    <div class="branches">
+      <div class="br"><b>💠 Tinh khiết vs hỗn hợp</b><br>1 chất / nhiều chất</div>
+      <div class="br"><b>✨ Đồng nhất</b><br>Dung dịch: chất tan+dung môi</div>
+      <div class="br"><b>🌫️ Không đồng nhất</b><br>Huyền phù, nhũ tương</div>
+      <div class="br"><b>🌡️ Hòa tan</b><br>Nóng → tan nhiều hơn</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 16</button>
+  <div class="navbtns"><button disabled>← Bài trước</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 17 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">⚗️</div>
+    <div class="eyebrow">CHẶNG 4 · BÀI 17</div>
+    <h1>Tách chất khỏi hỗn hợp</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Làm sao người dân vùng biển lấy được những hạt muối trắng tinh từ nước biển mặn chát?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Họ dẫn nước biển vào ruộng muối, phơi nắng cho <b>nước bay hơi hết</b>, còn lại muối kết tinh. Đó là phương pháp <b>cô cạn</b> — một trong các cách <b>tách chất khỏi hỗn hợp</b>.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Vì sao tách được?</h2>
+    <p>Ta tách được các chất trong hỗn hợp vì chúng có <b>tính chất khác nhau</b> (tan hay không tan, nặng hay nhẹ, bay hơi hay không...). Dựa vào khác biệt đó mà chọn cách tách phù hợp.</p>
+    <p>Ba phương pháp cơ bản:</p>
+    <ul>
+      <li>🧻 <span class="term">Lọc</span>: tách <b>chất rắn không tan</b> ra khỏi chất lỏng. Ví dụ lọc cát/cặn khỏi nước bằng giấy lọc, vải. (Chất rắn giữ lại, nước chảy qua.)</li>
+      <li>☀️ <span class="term">Cô cạn</span>: tách <b>chất rắn tan</b> ra khỏi dung dịch bằng cách <b>đun/phơi cho chất lỏng bay hơi</b>. Ví dụ lấy muối từ nước muối.</li>
+      <li>🧪 <span class="term">Chiết</span>: tách <b>hai chất lỏng không tan vào nhau</b> (tách lớp). Ví dụ tách dầu ra khỏi nước bằng phễu chiết — mở khóa cho lớp dưới (nước) chảy ra trước.</li>
+    </ul>
+    <p><b>Mẹo chọn cách tách:</b> hỏi "chất cần tách <b>tan hay không tan</b>?", "<b>rắn hay lỏng</b>?", rồi chọn lọc / cô cạn / chiết.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Tách chất giống như <b>phân loại rác</b>: mỗi thứ có "đặc điểm" riêng nên bỏ vào thùng riêng. Cái rây bột giữ lại cục vón (lọc); phơi khô cá để bỏ nước (cô cạn); gạn lớp váng mỡ nổi trên nước phở (chiết). Ta luôn dựa vào điểm khác nhau để chia tách.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Chọn cách tách phù hợp</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi hỗn hợp để xem nên dùng phương pháp nào.</p>
+    <div id="g17" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🏖️ Cát lẫn trong nước",m:"LỌC",e:"Cát không tan → dùng giấy/vải lọc giữ cát lại."},
+        {t:"🧂 Muối tan trong nước",m:"CÔ CẠN",e:"Muối tan → phơi/đun cho nước bay hơi, còn muối."},
+        {t:"🫒 Dầu ăn và nước",m:"CHIẾT",e:"Hai lỏng không tan, tách lớp → dùng phễu chiết."},
+        {t:"🍵 Bã chè trong nước chè",m:"LỌC",e:"Bã rắn không tan → lọc qua rây."},
+        {t:"🍬 Đường tan trong nước",m:"CÔ CẠN",e:"Đun bay hơi nước sẽ thu lại đường."},
+        {t:"⛽ Xăng nổi trên nước",m:"CHIẾT",e:"Không tan vào nhau, tách lớp → chiết."}
+      ];
+      const box=document.getElementById('g17');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.m+'<br><small style="font-weight:400">'+x.e+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Diêm dân ở <b>Ninh Thuận, Nam Định</b> phơi nước biển làm muối (cô cạn).</li>
+      <li>Pha <b>cà phê phin</b>: giấy/lưới giữ bã, nước cà phê chảy xuống (lọc).</li>
+      <li>Máy <b>lọc nước</b> gia đình giữ cặn bẩn, cho nước sạch qua.</li>
+      <li>Gạn lớp <b>váng mỡ</b> nổi trên bát canh (chiết đơn giản).</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: Lọc nước bẩn & làm muối tí hon</h3>
+    <p class="need">Cần: nước pha ít đất/cát, phễu + giấy ăn, 1 cốc nước muối, 1 đĩa sẫm màu.</p>
+    <ol>
+      <li><b>Lọc:</b> đặt giấy ăn vào phễu, rót nước bẩn qua → nước chảy xuống trong hơn, đất giữ lại trên giấy.</li>
+      <li><b>Cô cạn:</b> đổ một lớp mỏng nước muối ra đĩa, đặt nơi nắng/ấm vài giờ.</li>
+      <li>Nước bay hơi hết, trên đĩa còn lại <b>tinh thể muối trắng</b>. Em vừa làm ra muối như diêm dân!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Dùng giấy lọc là tách được muối ra khỏi nước muối."</div>
+      <div class="right"><b>Đúng:</b> Muối <b>đã tan</b>, hạt quá nhỏ nên lọt qua giấy lọc. Muốn lấy muối phải <b>cô cạn</b>, không phải lọc.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cách tách nào cũng dùng được cho mọi hỗn hợp."</div>
+      <div class="right"><b>Đúng:</b> Phải chọn theo tính chất: <b>không tan → lọc</b>, <b>tan (rắn) → cô cạn</b>, <b>hai lỏng tách lớp → chiết</b>.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Ta tách được các chất trong hỗn hợp là nhờ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chúng có tính chất khác nhau</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chúng hoàn toàn giống nhau</button>
+      <button class="opt" onclick="answer(this,this,'0')">May mắn ngẫu nhiên</button>
+      <div class="exp-a">Khác biệt về tính chất là cơ sở để tách.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Để tách cát ra khỏi nước, dùng cách?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Lọc</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cô cạn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chiết</button>
+      <div class="exp-a">Cát không tan → lọc giữ cát lại.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Để lấy muối từ nước muối, dùng cách?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Lọc</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cô cạn (cho nước bay hơi)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chiết</button>
+      <div class="exp-a">Muối tan → cô cạn để nước bay hơi, thu muối.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Để tách dầu ăn ra khỏi nước, dùng cách?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Cô cạn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Lọc</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chiết (tách lớp)</button>
+      <div class="exp-a">Dầu và nước không tan vào nhau, tách lớp → chiết.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vì sao không thể lọc để lấy muối từ nước muối?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Muối đã tan, hạt quá nhỏ nên lọt qua giấy lọc</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì muối nặng hơn nước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì giấy lọc hút hết muối</button>
+      <div class="exp-a">Chất đã tan không giữ lại được bằng lọc.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Khi nào dùng lọc, khi nào cô cạn, khi nào chiết?"</b></p>
+    <textarea placeholder="Nếu chất rắn không tan thì mình dùng... còn nếu chất tan thì..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu đúng công dụng của lọc</label>
+    <label class="chk"><input type="checkbox">Nêu đúng công dụng của cô cạn</label>
+    <label class="chk"><input type="checkbox">Nêu đúng công dụng của chiết</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mình chọn cách tách dựa vào tính chất. Nếu là chất rắn không tan lẫn trong nước (như cát) thì lọc — giấy lọc giữ cát, nước chảy qua. Nếu chất rắn đã tan (như muối, đường) thì cô cạn — đun hoặc phơi cho nước bay hơi, còn lại chất rắn. Nếu là hai chất lỏng không tan vào nhau và tách lớp (dầu và nước) thì chiết."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">TÁCH CHẤT</div>
+    <div class="branches">
+      <div class="br"><b>🧻 Lọc</b><br>Rắn KHÔNG tan khỏi lỏng</div>
+      <div class="br"><b>☀️ Cô cạn</b><br>Rắn TAN khỏi dung dịch</div>
+      <div class="br"><b>🧪 Chiết</b><br>Hai lỏng tách lớp</div>
+      <div class="br"><b>🔑 Nguyên tắc</b><br>Dựa vào tính chất khác nhau</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 17</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">🎉 Hoàn thành Chặng 4!</h2>
+    <p>Em đã biết phân biệt <b>chất tinh khiết và hỗn hợp</b> (đồng nhất / không đồng nhất, dung dịch, huyền phù, nhũ tương), và <b>3 cách tách chất</b> dựa vào tính chất khác nhau: <b>lọc, cô cạn, chiết</b>.</p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">← Về bản đồ chọn chặng tiếp theo</a>
+  </div>
+
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button disabled>Bài tiếp →</button></div>
+</section>
+</div>
+
+<script>
+const CH=4, NB=2;
+const titles=["Bài 16","Bài 17"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+function key(b){return 'c'+CH+'b'+b}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>

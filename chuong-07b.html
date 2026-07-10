@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 7B: Đa dạng thế giới sống · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#3f8f6a; --c-deep:#2f6b50; --c-soft:#e6f2ec;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/7 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<div style="max-width:820px;margin:2px auto 10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+  <a href="chuong-07a.html" style="font-family:'Baloo 2';font-weight:700;font-size:.9rem;text-decoration:none;padding:8px 16px;border-radius:12px;background:#fff;color:#2f6b50;border:2px solid #3f8f6a">📗 Phần A · Bài 25–32</a>
+  <a href="chuong-07b.html" style="font-family:'Baloo 2';font-weight:700;font-size:.9rem;text-decoration:none;padding:8px 16px;border-radius:12px;background:#3f8f6a;color:#fff">📘 Phần B · Bài 33–39</a>
+</div>
+<!-- ============ BÀI 33 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">🍄</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 33</div>
+    <h1>Thực hành: Quan sát các loại nấm</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Cây nấm rơm có "mũ", có "cuống" — nhưng bộ phận nào mới là nơi chứa "hạt giống" của nấm?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Ở <b>mặt dưới mũ nấm</b>! Nơi đó có các phiến chứa vô số <b>bào tử</b> tí hon — "hạt giống" của nấm. Gió mang bào tử đi, gặp nơi ẩm là mọc thành nấm mới.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & mẫu vật</h2>
+    <p><b>Mục tiêu:</b> quan sát và nhận biết cấu tạo <b>nấm mũ</b>, thấy được <b>nấm mốc</b> dạng sợi và <b>nấm men</b>.</p>
+    <p><b>Mẫu vật:</b> nấm rơm/nấm sò (nấm mũ), bánh mì mốc (nấm mốc), men làm bánh (nấm men). <b>Dụng cụ:</b> kính lúp, kính hiển vi, dao (nhờ người lớn).</p>
+    <p><b>Cấu tạo nấm mũ gồm:</b> <b>mũ nấm</b> (phía trên, mặt dưới có phiến chứa bào tử), <b>cuống nấm</b> (nâng mũ), và <b>sợi nấm</b> (phần ăn sâu vào giá thể để hút chất).</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Cây nấm mũ giống như một <b>chiếc ô nhỏ</b>: phần "vải ô" là mũ nấm, "cán ô" là cuống. Nhưng khác ô ở chỗ mặt dưới "vải" rắc đầy <b>bụi bào tử</b> — chính là hạt giống bay theo gió.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Bấm vào từng bộ phận của nấm mũ</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm các phần để xem tên và chức năng.</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px">
+      <svg viewBox="0 0 180 200" style="width:170px">
+        <path d="M20,70 Q90,10 160,70 Q90,88 20,70 Z" fill="#c86b4a" stroke="#9e4e33" stroke-width="3" style="cursor:pointer" onclick="n33('mu')"/>
+        <path d="M35,72 Q90,84 145,72 Q90,96 35,72 Z" fill="#e8b58f" stroke="#c88a5f" stroke-width="2" style="cursor:pointer" onclick="n33('phien')"/>
+        <rect x="78" y="80" width="24" height="80" rx="8" fill="#f0e2c8" stroke="#c9b48a" stroke-width="2" style="cursor:pointer" onclick="n33('cuong')"/>
+        <path d="M70,160 Q60,185 50,190 M90,162 Q90,188 90,192 M110,160 Q120,185 130,190" stroke="#b9a67a" stroke-width="2" fill="none" style="cursor:pointer" onclick="n33('soi')"/>
+      </svg>
+      <div id="n33info" style="min-width:200px;font-weight:600;color:var(--c-deep)">👆 Bấm một bộ phận của nấm</div>
+    </div>
+    <script>
+    (function(){
+      const info={
+        mu:['🎩 Mũ nấm','Phần trên cùng, che chở và mang các phiến bào tử ở mặt dưới.'],
+        phien:['📄 Phiến (mặt dưới mũ)','Chứa vô số bào tử — "hạt giống" của nấm, phát tán theo gió.'],
+        cuong:['🦴 Cuống nấm','Nâng đỡ mũ nấm lên cao để bào tử dễ phát tán.'],
+        soi:['🕸️ Sợi nấm','Ăn sâu vào giá thể (rơm, gỗ mục) để hút chất dinh dưỡng.']
+      };
+      window.n33=function(k){const d=info[k];document.getElementById('n33info').innerHTML='<b>'+d[0]+'</b><br><span style="font-weight:400;color:var(--ink)">'+d[1]+'</span>';};
+    })();
+    </script>
+  </div>
+
+  <div class="card">
+    <h2>📋 Các bước quan sát</h2>
+    <ol>
+      <li><b>Nấm mũ:</b> quan sát bằng mắt và kính lúp; lật mặt dưới mũ xem các <b>phiến chứa bào tử</b>.</li>
+      <li><b>Nấm mốc:</b> dùng kính lúp/hiển vi soi mốc trên bánh mì → thấy các <b>sợi mốc</b> có túi bào tử ở đầu.</li>
+      <li><b>Nấm men:</b> hòa men với nước ấm + ít đường, để vài phút rồi soi hiển vi → thấy các <b>tế bào men tròn</b>, có khi đang nảy chồi.</li>
+      <li>Vẽ lại và so sánh ba loại nấm.</li>
+    </ol>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Đặt mũ nấm (mặt dưới) lên tờ giấy trắng vài giờ sẽ thấy <b>vết bào tử</b> in xuống.</li>
+      <li>Men nở bột bánh bao, bánh mì chính là <b>nấm men</b> đang hoạt động.</li>
+      <li>⚠️ Luôn <b>rửa tay</b> sau khi chạm mẫu nấm mốc; không nếm thử.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lưu ý khi thực hành</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Ngửi trực tiếp hoặc nếm nấm mốc.</div>
+      <div class="right"><b>Đúng:</b> Chỉ quan sát; bào tử mốc có thể gây hại nếu hít nhiều. Rửa tay sau khi làm.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Nghĩ mọi nấm mũ đều ăn được.</div>
+      <div class="right"><b>Đúng:</b> Chỉ dùng nấm thực phẩm rõ nguồn gốc; đây là bài <b>quan sát</b>, không phải nếm.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Bào tử của nấm mũ nằm ở đâu?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Mặt dưới mũ nấm (các phiến)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Trong cuống nấm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ở rễ dưới đất</button>
+      <div class="exp-a">Phiến ở mặt dưới mũ chứa bào tử.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nấm mốc khi soi kính có dạng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Các sợi có túi bào tử ở đầu</button>
+      <button class="opt" onclick="answer(this,this,'0')">Khối đặc trong suốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hình ngôi sao</button>
+      <div class="exp-a">Nấm mốc là dạng sợi mang bào tử.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Nấm men là loại nấm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đơn bào, tế bào tròn, có khi nảy chồi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nấm mũ to</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một loài cá</button>
+      <div class="exp-a">Nấm men đơn bào, sinh sản bằng nảy chồi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Bộ phận nào giúp nấm hút chất dinh dưỡng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Sợi nấm ăn sâu vào giá thể</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mũ nấm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bào tử</button>
+      <div class="exp-a">Sợi nấm hút chất từ rơm, gỗ mục.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Khi quan sát nấm mốc cần?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Không ngửi/nếm, rửa tay sau khi làm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nếm thử cho biết vị</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hít thật sâu bào tử</button>
+      <div class="exp-a">An toàn: chỉ quan sát, rửa tay sau đó.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Cây nấm mũ gồm những bộ phận nào và bào tử nằm ở đâu?"</b></p>
+    <textarea placeholder="Nấm mũ có mũ ở trên, cuống ở dưới, và..."></textarea>
+    <label class="chk"><input type="checkbox">Kể được các bộ phận nấm mũ</label>
+    <label class="chk"><input type="checkbox">Biết bào tử ở mặt dưới mũ</label>
+    <label class="chk"><input type="checkbox">Phân biệt nấm mũ, mốc, men</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Cây nấm mũ gồm mũ nấm ở trên, cuống nấm nâng đỡ, và sợi nấm ăn sâu vào rơm hay gỗ mục để hút chất. Bào tử — hạt giống của nấm — nằm ở các phiến mặt dưới mũ, gió thổi mang chúng đi mọc thành nấm mới. Nấm mốc thì là dạng sợi có túi bào tử, còn nấm men là các tế bào tròn nhỏ đơn bào."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">QUAN SÁT NẤM</div>
+    <div class="branches">
+      <div class="br"><b>🎩 Nấm mũ</b><br>Mũ, cuống, sợi; bào tử ở phiến</div>
+      <div class="br"><b>🍃 Nấm mốc</b><br>Sợi mang túi bào tử</div>
+      <div class="br"><b>🍞 Nấm men</b><br>Đơn bào, nảy chồi</div>
+      <div class="br"><b>🧼 An toàn</b><br>Không nếm, rửa tay</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 33</button>
+  <div class="navbtns"><button onclick="location.href='chuong-07a.html'">← Phần A</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 34 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">🌿</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 34</div>
+    <h1>Thực vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Rêu bám tường, dương xỉ, cây thông, cây xoài — đều là thực vật. Nhưng vì sao chỉ có xoài mới cho ta <b>quả</b> để ăn?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vì thực vật chia thành nhiều nhóm khác nhau! Chỉ nhóm <b>hạt kín</b> (có hoa) mới tạo ra <b>quả bao bọc hạt</b>. Rêu, dương xỉ không có hạt; cây thông có hạt nhưng "trần" (không có quả).</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Thực vật là gì?</h2>
+    <p><span class="term">Thực vật</span> là sinh vật <b>nhân thực, đa bào, có diệp lục</b> nên <b>tự dưỡng</b> (tự tạo thức ăn bằng quang hợp). Phần lớn sống cố định một chỗ.</p>
+    <p>Thực vật chia thành <b>4 nhóm chính</b> (từ đơn giản đến phức tạp):</p>
+    <ul>
+      <li>🟩 <b>Rêu:</b> nhỏ, sống nơi ẩm, <b>chưa có mạch dẫn</b>, không có rễ - thân - lá thật, không hoa không hạt.</li>
+      <li>🌿 <b>Dương xỉ:</b> <b>có mạch dẫn</b>, có rễ - thân - lá thật, sinh sản bằng <b>bào tử</b> (không hạt), lá non thường cuộn tròn.</li>
+      <li>🌲 <b>Hạt trần:</b> có mạch, sinh sản bằng <b>hạt nằm lộ</b> (không có quả bao) — cây thông, cây tuế.</li>
+      <li>🌸 <b>Hạt kín:</b> có <b>hoa, quả</b>, hạt được <b>bao kín trong quả</b> — đa số cây quanh ta (lúa, xoài, hoa hồng).</li>
+    </ul>
+    <p><b>Vai trò của thực vật:</b> tạo <b>oxygen</b> & thức ăn cho sinh vật, <b>điều hòa khí hậu</b>, giữ đất chống xói mòn, cho gỗ - thuốc - nơi ở.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Bốn nhóm thực vật giống như <b>4 cấp "nâng cấp" của một nhân vật game</b>: rêu là bản sơ khai (chưa có mạch), dương xỉ có thêm "đường ống" dẫn nước (mạch), hạt trần biết tạo hạt, còn hạt kín là bản "xịn nhất" — có cả hoa lẫn quả bọc hạt.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Xếp cây vào đúng nhóm thực vật</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra.</p>
+    <div id="g34" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🟩 Rêu tường",v:"Rêu (chưa có mạch, không hạt)"},
+        {t:"🌿 Cây dương xỉ",v:"Dương xỉ (có mạch, sinh sản bằng bào tử)"},
+        {t:"🌲 Cây thông",v:"Hạt trần (hạt lộ, không quả)"},
+        {t:"🥭 Cây xoài",v:"Hạt kín (có hoa, quả bọc hạt)"},
+        {t:"🌾 Cây lúa",v:"Hạt kín (có hoa, hạt trong vỏ trấu)"},
+        {t:"🌸 Hoa hồng",v:"Hạt kín (có hoa)"}
+      ];
+      const box=document.getElementById('g34');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br><small style="font-weight:400">'+x.v+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Rừng cây là <b>"lá phổi xanh"</b> tạo oxygen và làm mát không khí.</li>
+      <li>Gạo, rau, trái cây em ăn hằng ngày đều từ <b>thực vật hạt kín</b>.</li>
+      <li>Rêu mọc nơi ẩm ướt như <b>gốc tường, đá cạnh giếng</b>.</li>
+      <li>Rừng cây giữ đất, <b>chống lũ và sạt lở</b> ở vùng đồi núi.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử tại nhà: Chứng minh cây "thở ra" hơi nước</h3>
+    <p class="need">Cần: 1 cây xanh trong chậu, 1 túi nilon trong, dây buộc.</p>
+    <ol>
+      <li>Trùm túi nilon lên vài cành lá, buộc kín gốc cành, để nơi có nắng vài giờ.</li>
+      <li>Quan sát: bên trong túi có <b>các giọt nước đọng</b>.</li>
+      <li>Đó là hơi nước cây <b>thoát ra qua lá</b> — bằng chứng cây đang sống và hoạt động. Cây còn nhả oxygen khi quang hợp!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cây nào cũng có hoa và quả."</div>
+      <div class="right"><b>Đúng:</b> Chỉ nhóm <b>hạt kín</b> mới có hoa và quả. Rêu, dương xỉ không có hạt; thông có hạt nhưng không có quả.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Thực vật không cần thở."</div>
+      <div class="right"><b>Đúng:</b> Cây vừa <b>quang hợp</b> (nhả oxygen) vừa <b>hô hấp</b> (như mọi sinh vật sống).</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vì sao thực vật tự tạo được thức ăn?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì có diệp lục để quang hợp</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì biết đi kiếm ăn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì ăn thịt sinh vật khác</button>
+      <div class="exp-a">Diệp lục giúp cây quang hợp, tự dưỡng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nhóm nào có hoa và quả bao bọc hạt?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Rêu</button>
+      <button class="opt" onclick="answer(this,this,'0')">Dương xỉ</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hạt kín</button>
+      <div class="exp-a">Hạt kín có hoa, quả bọc hạt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Cây thông thuộc nhóm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hạt trần</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hạt kín</button>
+      <button class="opt" onclick="answer(this,this,'0')">Rêu</button>
+      <div class="exp-a">Thông có hạt lộ, không quả → hạt trần.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Rêu khác dương xỉ ở chỗ rêu?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chưa có mạch dẫn, cấu tạo đơn giản hơn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có hoa và quả</button>
+      <button class="opt" onclick="answer(this,this,'0')">To lớn hơn cây gỗ</button>
+      <div class="exp-a">Rêu chưa có mạch dẫn; dương xỉ đã có.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vai trò quan trọng của thực vật là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tạo oxygen, thức ăn, điều hòa khí hậu, giữ đất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Làm ô nhiễm không khí</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có ích gì</button>
+      <div class="exp-a">Thực vật rất quan trọng với sự sống.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Thực vật gồm những nhóm nào và khác nhau ra sao?"</b></p>
+    <textarea placeholder="Thực vật có diệp lục nên tự dưỡng. Chúng chia làm 4 nhóm..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được thực vật tự dưỡng nhờ diệp lục</label>
+    <label class="chk"><input type="checkbox">Kể được 4 nhóm thực vật</label>
+    <label class="chk"><input type="checkbox">Nêu điểm riêng của nhóm hạt kín</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Thực vật là sinh vật đa bào có diệp lục nên tự tạo thức ăn bằng quang hợp. Có bốn nhóm: rêu nhỏ, chưa có mạch dẫn; dương xỉ đã có mạch, sinh sản bằng bào tử; hạt trần như cây thông có hạt lộ ra ngoài, không có quả; và hạt kín có hoa và quả bọc kín hạt, là nhóm phổ biến nhất như lúa, xoài. Thực vật tạo oxygen, thức ăn và giữ đất."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">THỰC VẬT</div>
+    <div class="branches">
+      <div class="br"><b>🟩 Rêu</b><br>Chưa có mạch, không hạt</div>
+      <div class="br"><b>🌿 Dương xỉ</b><br>Có mạch, bào tử</div>
+      <div class="br"><b>🌲 Hạt trần</b><br>Hạt lộ, không quả</div>
+      <div class="br"><b>🌸 Hạt kín</b><br>Có hoa, quả bọc hạt</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 34</button>
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button onclick="show(3)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 35 ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lhead">
+    <div class="big-emo">🔍</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 35</div>
+    <h1>Thực hành: Quan sát và phân biệt các nhóm thực vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Chỉ cần nhìn một cây có hoa hay không, lá non có cuộn tròn hay không... là em đoán được nó thuộc nhóm nào. Bí quyết nằm ở đâu?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Ở <b>các đặc điểm nhận biết</b> của từng nhóm! Rêu nhỏ mọc thảm, dương xỉ có lá non cuộn tròn, hạt trần có nón, hạt kín có hoa và quả. Nhớ dấu hiệu là nhận ra ngay.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & mẫu vật</h2>
+    <p><b>Mục tiêu:</b> quan sát và phân biệt được 4 nhóm thực vật qua đặc điểm bên ngoài.</p>
+    <p><b>Mẫu vật gợi ý:</b> rêu (ở gốc tường ẩm), một cây dương xỉ, cành thông có nón, một cây có hoa/quả (ví dụ cành ổi, nhánh lúa).</p>
+    <p><b>Dấu hiệu nhận biết nhanh:</b></p>
+    <ul>
+      <li>🟩 <b>Rêu:</b> cây nhỏ mọc thành thảm nơi ẩm, không có hoa.</li>
+      <li>🌿 <b>Dương xỉ:</b> lá lớn xẻ thùy, mặt sau lá có <b>ổ túi bào tử</b> nâu, lá non <b>cuộn tròn</b>.</li>
+      <li>🌲 <b>Hạt trần:</b> lá kim, có <b>nón</b> (quả thông), không có hoa thật.</li>
+      <li>🌸 <b>Hạt kín:</b> có <b>hoa</b> và <b>quả</b> bọc hạt.</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Nhận diện nhóm thực vật giống như <b>đoán nghề qua trang phục</b>: thấy áo blouse trắng đoán bác sĩ, thấy mũ bảo hộ đoán thợ xây. Thấy hoa và quả → hạt kín; thấy nón thông → hạt trần; thấy lá non cuộn → dương xỉ.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Nhìn dấu hiệu — đoán nhóm thực vật</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Đọc dấu hiệu rồi bấm nhóm em nghĩ là đúng.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div class="readout" id="p35q" style="min-height:26px"></div>
+      <div id="p35btns" style="margin-top:10px"></div>
+      <div id="p35res" style="margin-top:8px;font-weight:700;min-height:22px"></div>
+    </div>
+    <script>
+    (function(){
+      const qs=[
+        {clue:'🌸 Cây có hoa và quả bọc hạt.',ans:'Hạt kín'},
+        {clue:'🌲 Cây lá kim, có nón, không có hoa.',ans:'Hạt trần'},
+        {clue:'🌿 Lá non cuộn tròn, mặt sau lá có ổ túi bào tử.',ans:'Dương xỉ'},
+        {clue:'🟩 Cây nhỏ mọc thảm nơi ẩm, chưa có mạch dẫn.',ans:'Rêu'}
+      ];
+      const opts=['Rêu','Dương xỉ','Hạt trần','Hạt kín'];
+      let i=0,score=0;
+      const q=document.getElementById('p35q'),bt=document.getElementById('p35btns'),re=document.getElementById('p35res');
+      function render(){
+        if(i>=qs.length){q.textContent='🎉 Hoàn thành! Em đoán đúng '+score+'/'+qs.length+'.';bt.innerHTML='';re.textContent='';return;}
+        q.innerHTML='<b>Dấu hiệu:</b> '+qs[i].clue;re.textContent='';bt.innerHTML='';
+        opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;
+          b.style.cssText="font-family:'Baloo 2';font-weight:700;background:#fff;color:var(--c-deep);border:2px solid var(--c);padding:8px 16px;border-radius:12px;cursor:pointer;margin:4px";
+          b.onclick=()=>{if(o===qs[i].ans){score++;re.style.color='#2f8f4a';re.textContent='✅ Đúng!';}else{re.style.color='#c0392b';re.textContent='❌ Đáp án: '+qs[i].ans;}
+            setTimeout(()=>{i++;render();},900);};
+          bt.appendChild(b);});
+      }
+      render();
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Đi công viên, em thử <b>tự phân nhóm</b> các cây gặp được.</li>
+      <li>Lật <b>mặt sau lá dương xỉ</b> sẽ thấy các chấm nâu — đó là ổ túi bào tử.</li>
+      <li>Có thể ép khô lá, hoa làm <b>bộ sưu tập tiêu bản thực vật</b> nhỏ.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Làm tại nhà: Ép tiêu bản lá khô</h3>
+    <p class="need">Cần: vài loại lá, giấy báo, sách nặng.</p>
+    <ol>
+      <li>Đặt lá phẳng giữa hai tờ giấy báo, kẹp vào giữa cuốn sách dày.</li>
+      <li>Đè thêm vật nặng, để khô 1–2 tuần.</li>
+      <li>Lá khô phẳng đẹp — dán vào vở, ghi tên và <b>nhóm thực vật</b>. Em đã có bộ sưu tập của nhà khoa học nhí!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lưu ý</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Chỉ dựa vào kích thước để phân nhóm.</div>
+      <div class="right"><b>Đúng:</b> Dựa vào <b>đặc điểm sinh sản</b> (hoa/quả, nón, bào tử) và cấu tạo, không phải to hay nhỏ.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Hái cây, ngắt hoa bừa bãi khi quan sát.</div>
+      <div class="right"><b>Đúng:</b> Quan sát nhẹ nhàng, chỉ lấy mẫu cần thiết, <b>giữ gìn cây xanh</b>.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Dấu hiệu nhận biết cây hạt kín là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Có hoa và quả bọc hạt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có nón, lá kim</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mọc thảm nơi ẩm</button>
+      <div class="exp-a">Hạt kín có hoa và quả.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Mặt sau lá dương xỉ thường có?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Các ổ túi bào tử màu nâu</button>
+      <button class="opt" onclick="answer(this,this,'0')">Những bông hoa nhỏ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Quả mọng</button>
+      <div class="exp-a">Dương xỉ sinh sản bằng bào tử ở mặt sau lá.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Cây thông được nhận ra nhờ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Lá kim và có nón</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có hoa sặc sỡ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mọc thành thảm rêu</button>
+      <div class="exp-a">Hạt trần: lá kim, có nón.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Nên dựa vào đâu để phân nhóm thực vật?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đặc điểm sinh sản và cấu tạo</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cây to hay nhỏ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cây đắt hay rẻ</button>
+      <div class="exp-a">Dựa vào hoa/quả/nón/bào tử, cấu tạo.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Khi quan sát thực vật, thái độ đúng là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhẹ nhàng, giữ gìn cây xanh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bẻ cành, ngắt hoa thoải mái</button>
+      <button class="opt" onclick="answer(this,this,'0')">Giẫm lên cây cho nhanh</button>
+      <div class="exp-a">Bảo vệ cây khi quan sát thiên nhiên.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Làm sao nhìn một cây là biết nó thuộc nhóm nào?"</b></p>
+    <textarea placeholder="Mình xem cây có hoa quả không, lá thế nào..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu dấu hiệu của ít nhất 3 nhóm</label>
+    <label class="chk"><input type="checkbox">Biết dựa vào đặc điểm sinh sản</label>
+    <label class="chk"><input type="checkbox">Có ý thức bảo vệ cây khi quan sát</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mình nhìn các dấu hiệu. Nếu cây có hoa và quả bọc hạt thì là hạt kín. Nếu là cây lá kim có nón, không hoa thì là hạt trần như thông. Nếu lá non cuộn tròn, mặt sau lá có ổ túi bào tử nâu thì là dương xỉ. Còn cây nhỏ mọc thành thảm nơi ẩm, không hoa thì là rêu. Khi quan sát mình nhẹ nhàng, không bẻ cành ngắt hoa bừa bãi."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">PHÂN BIỆT NHÓM THỰC VẬT</div>
+    <div class="branches">
+      <div class="br"><b>🟩 Rêu</b><br>Thảm nhỏ, nơi ẩm</div>
+      <div class="br"><b>🌿 Dương xỉ</b><br>Lá non cuộn, ổ bào tử</div>
+      <div class="br"><b>🌲 Hạt trần</b><br>Lá kim, có nón</div>
+      <div class="br"><b>🌸 Hạt kín</b><br>Có hoa, có quả</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="3" onclick="setDone(3)">✔ Đánh dấu hoàn thành Bài 35</button>
+  <div class="navbtns"><button onclick="show(2)">← Bài trước</button><button onclick="show(4)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 36 ============ -->
+<section class="lesson" id="lesson-4">
+  <div class="lhead">
+    <div class="big-emo">🐾</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 36</div>
+    <h1>Động vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Con giun và con chó đều là động vật. Nhưng có một điểm khác biệt lớn mà em có thể "sờ" thấy trên lưng con chó, còn con giun thì không. Đó là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Xương sống</b>! Con chó có cột sống chạy dọc lưng, còn con giun thì không. Đây chính là cách chia động vật thành hai nhóm lớn: <b>có xương sống</b> và <b>không xương sống</b>.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Động vật là gì?</h2>
+    <p><span class="term">Động vật</span> là sinh vật <b>nhân thực, đa bào, dị dưỡng</b> (không tự tạo thức ăn, phải ăn sinh vật khác), phần lớn <b>di chuyển được</b> và có khả năng cảm ứng nhanh.</p>
+    <p>Động vật chia làm <b>2 nhóm lớn</b>:</p>
+    <p><b>1️⃣ Động vật không xương sống</b> (không có cột sống):</p>
+    <ul>
+      <li>🪼 <b>Ruột khoang</b> (sứa, thủy tức), 🪱 <b>Giun</b> (giun đất, giun đũa)</li>
+      <li>🐚 <b>Thân mềm</b> (ốc, trai, mực), 🦗 <b>Chân khớp</b> (tôm, cua, nhện, côn trùng)</li>
+    </ul>
+    <p><b>2️⃣ Động vật có xương sống</b> (có cột sống), gồm <b>5 lớp</b>:</p>
+    <ul>
+      <li>🐟 <b>Cá</b> – sống dưới nước, thở bằng mang, có vảy.</li>
+      <li>🐸 <b>Lưỡng cư</b> – ếch, nhái; sống cả nước và cạn.</li>
+      <li>🦎 <b>Bò sát</b> – rắn, thằn lằn, rùa; da khô có vảy sừng.</li>
+      <li>🐦 <b>Chim</b> – có lông vũ, đẻ trứng, phần lớn biết bay.</li>
+      <li>🐘 <b>Thú (động vật có vú)</b> – đẻ con, nuôi con bằng sữa, có lông mao.</li>
+    </ul>
+    <p><b>Vai trò:</b> cung cấp thực phẩm, sức kéo, làm cân bằng sinh thái, bầu bạn. Một số có hại: truyền bệnh, phá mùa màng.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Xương sống giống như <b>cái "cột trụ" chính giữa của một tòa nhà</b>: nhà có cột trụ vững (động vật có xương sống) thì to lớn, đứng vững, cử động mạnh; còn "lều" không cột (không xương sống) thì mềm, thường nhỏ và cấu tạo đơn giản hơn.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Con vật này có xương sống không? Thuộc lớp nào?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra.</p>
+    <div id="g36" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🐟 Con cá chép",v:"Có xương sống · Lớp Cá"},
+        {t:"🐸 Con ếch",v:"Có xương sống · Lớp Lưỡng cư"},
+        {t:"🐍 Con rắn",v:"Có xương sống · Lớp Bò sát"},
+        {t:"🐦 Con chim sẻ",v:"Có xương sống · Lớp Chim"},
+        {t:"🐕 Con chó",v:"Có xương sống · Lớp Thú"},
+        {t:"🦐 Con tôm",v:"KHÔNG xương sống · Chân khớp"},
+        {t:"🐌 Con ốc sên",v:"KHÔNG xương sống · Thân mềm"},
+        {t:"🪱 Con giun đất",v:"KHÔNG xương sống · Giun"}
+      ];
+      const box=document.getElementById('g36');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br><small style="font-weight:400">'+x.v+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Bữa ăn có <b>cá, thịt gà, thịt lợn</b> — đều là động vật có xương sống.</li>
+      <li><b>Tôm, cua, mực</b> (không xương sống) là hải sản quen thuộc.</li>
+      <li><b>Ong, bướm</b> (chân khớp) giúp thụ phấn cho hoa.</li>
+      <li><b>Giun đất</b> làm tơi xốp đất, rất có ích cho nhà nông.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Tìm động vật trong vườn</h3>
+    <p class="need">Cần: khu vườn/công viên, sổ ghi chép.</p>
+    <ol>
+      <li>Dạo quanh vườn, tìm càng nhiều con vật càng tốt (kiến, ốc, chim, bướm, giun...).</li>
+      <li>Với mỗi con, hỏi: "Nó có xương sống không?" và ghi vào 2 cột.</li>
+      <li>Đếm xem nhóm nào nhiều hơn. (Thường <b>không xương sống</b> — như côn trùng — nhiều hơn hẳn!)</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cá voi là cá vì sống dưới biển."</div>
+      <div class="right"><b>Đúng:</b> Cá voi là <b>thú</b> (đẻ con, nuôi con bằng sữa, thở bằng phổi), không phải cá.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Con vật nào nhỏ đều không có xương sống."</div>
+      <div class="right"><b>Đúng:</b> Kích thước không quyết định. Con chim ruồi rất nhỏ nhưng vẫn <b>có xương sống</b>.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Động vật lấy thức ăn bằng cách?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Dị dưỡng (ăn sinh vật khác)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Quang hợp như cây</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không cần ăn</button>
+      <div class="exp-a">Động vật không tự tạo thức ăn nên phải ăn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Hai nhóm lớn của động vật là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Có xương sống và không xương sống</button>
+      <button class="opt" onclick="answer(this,this,'0')">To và nhỏ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đẹp và xấu</button>
+      <div class="exp-a">Chia theo có/không có xương sống.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Con tôm thuộc nhóm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Không xương sống (chân khớp)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có xương sống (lớp Cá)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thực vật</button>
+      <div class="exp-a">Tôm là chân khớp, không xương sống.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Đặc điểm của lớp Thú là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đẻ con, nuôi con bằng sữa, có lông mao</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có lông vũ, đẻ trứng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thở bằng mang</button>
+      <div class="exp-a">Thú đẻ con và nuôi con bằng sữa.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Con vật nào KHÔNG thuộc động vật có xương sống?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Con ếch</button>
+      <button class="opt" onclick="answer(this,this,'0')">Con chim</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Con ốc sên</button>
+      <div class="exp-a">Ốc sên là thân mềm, không xương sống.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Động vật được chia thành những nhóm nào?"</b></p>
+    <textarea placeholder="Động vật là sinh vật dị dưỡng, chia làm 2 nhóm lớn..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được động vật dị dưỡng</label>
+    <label class="chk"><input type="checkbox">Nêu 2 nhóm lớn (có/không xương sống)</label>
+    <label class="chk"><input type="checkbox">Kể được 5 lớp động vật có xương sống</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Động vật là sinh vật đa bào dị dưỡng, phải ăn sinh vật khác và phần lớn di chuyển được. Chúng chia làm hai nhóm lớn: không xương sống như giun, ốc, tôm, côn trùng; và có xương sống. Nhóm có xương sống gồm năm lớp: cá, lưỡng cư, bò sát, chim và thú. Ví dụ con chó là thú vì đẻ con và nuôi con bằng sữa, còn con tôm không có xương sống."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">ĐỘNG VẬT</div>
+    <div class="branches">
+      <div class="br"><b>🍖 Dị dưỡng</b><br>Ăn sinh vật khác, di chuyển</div>
+      <div class="br"><b>🪱 Không xương sống</b><br>Ruột khoang, giun, thân mềm, chân khớp</div>
+      <div class="br"><b>🦴 Có xương sống</b><br>5 lớp</div>
+      <div class="br"><b>🐟🐸🦎🐦🐘</b><br>Cá · lưỡng cư · bò sát · chim · thú</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="4" onclick="setDone(4)">✔ Đánh dấu hoàn thành Bài 36</button>
+  <div class="navbtns"><button onclick="show(3)">← Bài trước</button><button onclick="show(5)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 37 ============ -->
+<section class="lesson" id="lesson-5">
+  <div class="lhead">
+    <div class="big-emo">🔭</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 37</div>
+    <h1>Thực hành: Quan sát và nhận biết động vật ngoài thiên nhiên</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Nhà khoa học thực thụ không chỉ đọc sách — họ ra ngoài quan sát. Chỉ với một cuốn sổ và đôi mắt tinh, em có thể "điều tra" cả một khu vườn. Bắt đầu từ đâu?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Từ việc <b>quan sát và ghi chép</b>! Nhìn con vật, hỏi "có xương sống không?", "thuộc nhóm nào?", đếm số chân, xem cách di chuyển... rồi ghi lại. Đó là cách nhà sinh vật học làm việc.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & chuẩn bị</h2>
+    <p><b>Mục tiêu:</b> quan sát động vật trong tự nhiên (vườn, công viên, ao) và <b>xếp chúng vào nhóm</b> đã học.</p>
+    <p><b>Chuẩn bị:</b> sổ ghi chép, bút, máy ảnh/điện thoại (nếu có), kính lúp. <b>An toàn:</b> đi cùng người lớn, không bắt/chạm con vật lạ, không lại gần tổ ong, rắn.</p>
+    <p><b>Gợi ý cần ghi cho mỗi con vật:</b> nơi gặp, hình dạng, số chân, có cánh không, di chuyển thế nào, đoán nhóm.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Quan sát thiên nhiên giống như một <b>thám tử đi thu thập manh mối</b>: mỗi đặc điểm (số chân, có vảy, có cánh) là một "bằng chứng" giúp em kết luận con vật thuộc nhóm nào. Ghi chép chính là "cuốn sổ điều tra".</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Bảng điều tra động vật — bấm để đánh dấu</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi con vật khi em "tìm thấy" nó và xem nó thuộc nhóm nào.</p>
+    <div id="t37" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <div class="readout" id="t37count" style="margin-top:10px">Đã tìm thấy: 0 con vật</div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🐜 Kiến",v:"Chân khớp (không xương sống)"},
+        {t:"🕷️ Nhện",v:"Chân khớp (không xương sống)"},
+        {t:"🐝 Ong",v:"Chân khớp (không xương sống)"},
+        {t:"🐌 Ốc sên",v:"Thân mềm (không xương sống)"},
+        {t:"🪱 Giun đất",v:"Giun (không xương sống)"},
+        {t:"🐦 Chim sẻ",v:"Lớp Chim (có xương sống)"},
+        {t:"🦎 Thằn lằn",v:"Lớp Bò sát (có xương sống)"},
+        {t:"🐸 Ếch",v:"Lớp Lưỡng cư (có xương sống)"}
+      ];
+      let found=0;const box=document.getElementById('t37'),ct=document.getElementById('t37count');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='150px';c.textContent=x.t;
+        c.onclick=()=>{if(c.classList.contains('on'))return;c.classList.add('on');found++;
+          c.innerHTML='☑️ <b>'+x.t+'</b><br><small style="font-weight:400">'+x.v+'</small>';
+          ct.textContent='Đã tìm thấy: '+found+' con vật'+(found>=d.length?' 🎉 Hoàn thành điều tra!':'');};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Buổi sáng sớm hoặc chiều mát là lúc <b>nhiều động vật hoạt động</b> — dễ quan sát.</li>
+      <li>Có thể lập <b>"nhật ký thiên nhiên"</b>: mỗi ngày ghi một con vật mới gặp.</li>
+      <li>Chụp ảnh rồi tra cứu tên loài cũng là cách học thú vị.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Nhiệm vụ: Điều tra 5 con vật quanh nhà</h3>
+    <p class="need">Cần: sổ, bút, 30 phút ngoài trời (có người lớn đi cùng).</p>
+    <ol>
+      <li>Kẻ bảng 3 cột: <i>Tên con vật – Đặc điểm – Nhóm</i>.</li>
+      <li>Tìm và ghi ít nhất 5 con vật, mỗi con điền đủ 3 cột.</li>
+      <li>Về nhà, đếm bao nhiêu con có xương sống, bao nhiêu con không. Em vừa hoàn thành một cuộc "điều tra sinh học" thực thụ!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lưu ý an toàn</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Bắt, chọc động vật lạ (rắn, ong, sâu róm).</div>
+      <div class="right"><b>Đúng:</b> Chỉ <b>quan sát từ xa</b>, không chạm con vật có thể cắn/đốt; đi cùng người lớn.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Ghi theo trí nhớ sau nhiều giờ.</div>
+      <div class="right"><b>Đúng:</b> Ghi <b>ngay tại chỗ</b> để không quên chi tiết quan sát được.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Việc quan trọng nhất khi quan sát động vật ngoài thiên nhiên là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quan sát kỹ và ghi chép lại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bắt càng nhiều con càng tốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đuổi các con vật đi</button>
+      <div class="exp-a">Quan sát và ghi chép là cốt lõi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Con nhện thuộc nhóm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chân khớp (không xương sống)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Lớp Thú</button>
+      <button class="opt" onclick="answer(this,this,'0')">Lớp Cá</button>
+      <div class="exp-a">Nhện là chân khớp, không xương sống.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Để nhận biết nhóm, ta nên quan sát?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Số chân, có cánh/vảy, cách di chuyển</button>
+      <button class="opt" onclick="answer(this,this,'0')">Màu sắc yêu thích của mình</button>
+      <button class="opt" onclick="answer(this,this,'0')">Giá tiền con vật</button>
+      <div class="exp-a">Đặc điểm hình thái giúp xếp nhóm.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Khi gặp con vật có thể cắn/đốt, em nên?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quan sát từ xa, không chạm vào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bắt lên tay xem cho rõ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chọc cho nó tức giận</button>
+      <div class="exp-a">An toàn: quan sát từ xa.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Nên ghi chép khi nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Ngay tại chỗ, khi vừa quan sát</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sau vài ngày cho đỡ vội</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không cần ghi</button>
+      <div class="exp-a">Ghi ngay để không quên chi tiết.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Em sẽ điều tra động vật trong vườn như thế nào?"</b></p>
+    <textarea placeholder="Mình mang sổ ra vườn, gặp con vật nào thì quan sát số chân..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu được cách quan sát và ghi chép</label>
+    <label class="chk"><input type="checkbox">Biết dựa vào đặc điểm để xếp nhóm</label>
+    <label class="chk"><input type="checkbox">Nhắc được lưu ý an toàn</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mình mang sổ và bút ra vườn cùng người lớn. Gặp con vật nào, mình quan sát kỹ: nó có mấy chân, có cánh hay vảy không, di chuyển ra sao, rồi đoán nó có xương sống hay không và thuộc nhóm nào. Mình ghi ngay tại chỗ vào bảng ba cột. Mình chỉ quan sát từ xa với những con có thể cắn hay đốt, không bắt hay chọc chúng."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">QUAN SÁT ĐỘNG VẬT NGOÀI THIÊN NHIÊN</div>
+    <div class="branches">
+      <div class="br"><b>👀 Quan sát</b><br>Số chân, cánh, vảy, di chuyển</div>
+      <div class="br"><b>✏️ Ghi chép</b><br>Ngay tại chỗ, theo bảng</div>
+      <div class="br"><b>🗂️ Xếp nhóm</b><br>Có / không xương sống</div>
+      <div class="br"><b>🛡️ An toàn</b><br>Quan sát từ xa, có người lớn</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="5" onclick="setDone(5)">✔ Đánh dấu hoàn thành Bài 37</button>
+  <div class="navbtns"><button onclick="show(4)">← Bài trước</button><button onclick="show(6)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 38 ============ -->
+<section class="lesson" id="lesson-6">
+  <div class="lhead">
+    <div class="big-emo">🌏</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 38</div>
+    <h1>Đa dạng sinh học</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Một khu rừng có hàng nghìn loài cây, thú, chim, côn trùng. Nếu chỉ còn lại một loài cây duy nhất thì điều gì sẽ xảy ra?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Cả hệ sinh thái sẽ <b>sụp đổ</b>! Các loài sống dựa vào nhau: sâu ăn lá, chim ăn sâu, thú ăn quả... Sự phong phú của các loài — <b>đa dạng sinh học</b> — chính là thứ giữ cho thiên nhiên cân bằng và bền vững.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Đa dạng sinh học là gì?</h2>
+    <p><span class="term">Đa dạng sinh học</span> là <b>sự phong phú</b> của thế giới sống, thể hiện ở:</p>
+    <ul>
+      <li>🦋 <b>Đa dạng loài:</b> rất nhiều loài khác nhau.</li>
+      <li>🧬 <b>Đa dạng nguồn gen:</b> khác biệt bên trong mỗi loài (nhiều giống lúa, giống gà...).</li>
+      <li>🌊 <b>Đa dạng hệ sinh thái:</b> nhiều môi trường sống (rừng, biển, sông, sa mạc...).</li>
+    </ul>
+    <p><b>Vai trò:</b> giữ <b>cân bằng sinh thái</b>, cung cấp lương thực - thuốc - nguyên liệu, điều hòa khí hậu, và là tài sản quý cho tương lai.</p>
+    <p><b>Đa dạng sinh học đang suy giảm</b> do: <b>phá rừng</b>, <b>săn bắt</b> quá mức, <b>ô nhiễm</b> môi trường, biến đổi khí hậu → nhiều loài có nguy cơ <b>tuyệt chủng</b>.</p>
+    <p><b>Bảo vệ:</b> trồng và bảo vệ rừng, lập <b>khu bảo tồn</b>, cấm săn bắt động vật hoang dã, giảm ô nhiễm, không dùng sản phẩm từ động vật quý hiếm.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Đa dạng sinh học giống như <b>một đội bóng đủ vị trí</b>: có thủ môn, hậu vệ, tiền đạo — mỗi loài một vai trò. Mất một tuyến là cả đội yếu đi. Thiên nhiên cũng vậy: mỗi loài mất đi đều ảnh hưởng tới cả "đội".</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Đây là nguyên nhân gây hại hay biện pháp bảo vệ?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để phân loại.</p>
+    <div id="g38" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🪓 Chặt phá rừng",v:"❌ Nguyên nhân suy giảm"},
+        {t:"🌳 Trồng cây gây rừng",v:"✅ Biện pháp bảo vệ"},
+        {t:"🔫 Săn bắt thú hoang dã",v:"❌ Nguyên nhân suy giảm"},
+        {t:"🏞️ Lập khu bảo tồn thiên nhiên",v:"✅ Biện pháp bảo vệ"},
+        {t:"🏭 Xả rác, gây ô nhiễm",v:"❌ Nguyên nhân suy giảm"},
+        {t:"🚫 Không mua sản phẩm từ thú quý hiếm",v:"✅ Biện pháp bảo vệ"}
+      ];
+      const box=document.getElementById('g38');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='170px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br>'+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống · Việt Nam</h2>
+    <ul>
+      <li>Việt Nam là một trong những nước <b>đa dạng sinh học cao</b>, có nhiều vườn quốc gia: Cúc Phương, Cát Tiên, Phong Nha – Kẻ Bàng.</li>
+      <li>Nhiều loài quý hiếm cần bảo vệ: <b>sao la, voọc, sếu đầu đỏ, tê tê</b>.</li>
+      <li>Em có thể góp phần: <b>không xả rác, trồng cây, không nuôi/mua động vật hoang dã</b>.</li>
+      <li>Sách Đỏ Việt Nam ghi tên các loài đang <b>nguy cấp</b> cần được cứu.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Hành động nhỏ: "Góc xanh" của em</h3>
+    <p class="need">Cần: một chậu nhỏ, hạt giống (rau, hoa), đất.</p>
+    <ol>
+      <li>Gieo hạt, chăm tưới mỗi ngày và quan sát cây lớn lên.</li>
+      <li>Cây thu hút <b>ong, bướm</b> đến — em đang góp phần cho đa dạng sinh học ngay tại nhà.</li>
+      <li>Rủ bạn bè cùng trồng: nhiều "góc xanh" nhỏ tạo nên môi trường sống tốt hơn cho nhiều loài.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Mất một vài loài nhỏ thì chẳng ảnh hưởng gì."</div>
+      <div class="right"><b>Đúng:</b> Các loài liên kết chặt chẽ; mất một loài có thể gây <b>mất cân bằng</b> cả hệ sinh thái.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Bảo vệ đa dạng sinh học là việc của người lớn."</div>
+      <div class="right"><b>Đúng:</b> Ai cũng góp được: <b>không xả rác, trồng cây, bảo vệ động vật</b> — kể cả học sinh.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Đa dạng sinh học thể hiện ở?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đa dạng loài, nguồn gen và hệ sinh thái</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ số lượng con người</button>
+      <button class="opt" onclick="answer(this,this,'0')">Số lượng nhà máy</button>
+      <div class="exp-a">Ba mặt: loài, gen, hệ sinh thái.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nguyên nhân làm suy giảm đa dạng sinh học?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Phá rừng, săn bắt, ô nhiễm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Trồng thêm rừng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Lập khu bảo tồn</button>
+      <div class="exp-a">Phá rừng, săn bắt, ô nhiễm làm suy giảm.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Vai trò của đa dạng sinh học là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Giữ cân bằng sinh thái, cung cấp tài nguyên</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có vai trò gì</button>
+      <button class="opt" onclick="answer(this,this,'0')">Làm Trái Đất nóng lên</button>
+      <div class="exp-a">Giữ cân bằng và cung cấp nhiều lợi ích.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Biện pháp bảo vệ đa dạng sinh học?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Trồng rừng, lập khu bảo tồn, cấm săn bắt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chặt hết cây rừng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Săn bắt thú quý</button>
+      <div class="exp-a">Bảo vệ rừng và động vật hoang dã.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Học sinh có thể góp phần bằng cách?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Không xả rác, trồng cây, bảo vệ động vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bắt chim, bẻ cây</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không làm gì cả</button>
+      <div class="exp-a">Ai cũng góp được bằng hành động nhỏ.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao phải bảo vệ đa dạng sinh học?"</b></p>
+    <textarea placeholder="Đa dạng sinh học là sự phong phú của các loài... Nếu mất đi thì..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được đa dạng sinh học là gì</label>
+    <label class="chk"><input type="checkbox">Nêu vai trò và nguyên nhân suy giảm</label>
+    <label class="chk"><input type="checkbox">Nêu được biện pháp bảo vệ</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Đa dạng sinh học là sự phong phú của các loài, nguồn gen và các hệ sinh thái. Nó rất quan trọng vì giữ cân bằng thiên nhiên và cung cấp lương thực, thuốc, không khí sạch cho con người. Các loài liên kết với nhau nên mất một loài có thể ảnh hưởng cả hệ. Hiện nay nó suy giảm do phá rừng, săn bắt, ô nhiễm, nên cần trồng rừng, lập khu bảo tồn và không săn bắt động vật hoang dã. Em cũng góp phần bằng cách không xả rác và trồng cây."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">ĐA DẠNG SINH HỌC</div>
+    <div class="branches">
+      <div class="br"><b>🌈 Là gì</b><br>Phong phú loài · gen · hệ sinh thái</div>
+      <div class="br"><b>⚖️ Vai trò</b><br>Cân bằng sinh thái, tài nguyên</div>
+      <div class="br"><b>⚠️ Suy giảm</b><br>Phá rừng, săn bắt, ô nhiễm</div>
+      <div class="br"><b>🛡️ Bảo vệ</b><br>Trồng rừng, khu bảo tồn</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="6" onclick="setDone(6)">✔ Đánh dấu hoàn thành Bài 38</button>
+  <div class="navbtns"><button onclick="show(5)">← Bài trước</button><button onclick="show(7)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 39 ============ -->
+<section class="lesson" id="lesson-7">
+  <div class="lhead">
+    <div class="big-emo">🌳</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 39</div>
+    <h1>Tìm hiểu sinh vật ngoài thiên nhiên</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Bài học cuối của chặng lớn nhất! Giờ em đã biết về vi khuẩn, nấm, thực vật, động vật... Làm sao gom tất cả thành một "chuyến thám hiểm" thực sự ngoài thiên nhiên?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Bằng một buổi <b>tìm hiểu tổng hợp</b>: ra thiên nhiên, quan sát <b>mọi nhóm sinh vật</b> gặp được (cây, con vật, nấm...), ghi chép, chụp ảnh và làm một <b>báo cáo/bộ sưu tập</b>. Em trở thành nhà khoa học nhí thực thụ!</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & chuẩn bị</h2>
+    <p><b>Mục tiêu:</b> vận dụng tất cả kiến thức Chặng 7 để quan sát, nhận biết và <b>xếp nhóm</b> các sinh vật trong một khu vực tự nhiên; rèn kỹ năng ghi chép và làm báo cáo.</p>
+    <p><b>Địa điểm gợi ý:</b> vườn nhà, công viên, bờ ao, vườn quốc gia (nếu có dịp).</p>
+    <p><b>Chuẩn bị:</b> sổ ghi chép, bút màu, máy ảnh/điện thoại, kính lúp, túi đựng mẫu (lá rụng). <b>Luôn đi cùng người lớn.</b></p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Buổi tìm hiểu thiên nhiên giống như <b>một trận đấu tổng hợp cuối mùa giải</b>: tất cả "kỹ năng" em luyện suốt chặng — nhận biết nhóm, dùng khóa lưỡng phân, quan sát, ghi chép — được dùng cùng lúc để "ghi bàn": lập ra bộ sưu tập sinh vật của riêng em.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Bảng nhiệm vụ nhà thám hiểm — bấm khi hoàn thành</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm đánh dấu mỗi nhiệm vụ em làm được.</p>
+    <div id="c39" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;max-width:460px"></div>
+    <div class="readout" id="c39p" style="margin-top:10px">Hoàn thành: 0/6 nhiệm vụ</div>
+    <script>
+    (function(){
+      const tasks=[
+        '🌿 Tìm và ghi tên 1 cây thuộc nhóm hạt kín (có hoa/quả)',
+        '🍄 Tìm 1 loại nấm (nấm mũ hoặc nấm mốc)',
+        '🐦 Ghi lại 1 động vật có xương sống',
+        '🐜 Ghi lại 1 động vật không xương sống',
+        '📷 Chụp ảnh hoặc vẽ lại 1 sinh vật em thích nhất',
+        '📓 Viết vài dòng cảm nghĩ về buổi tìm hiểu'
+      ];
+      let done=0;const box=document.getElementById('c39'),p=document.getElementById('c39p');
+      tasks.forEach(t=>{const c=document.createElement('div');
+        c.className='pill';c.style.textAlign='left';c.textContent='⬜ '+t;
+        c.onclick=()=>{if(c.classList.contains('on'))return;c.classList.add('on');done++;
+          c.textContent='✅ '+t;p.textContent='Hoàn thành: '+done+'/6 nhiệm vụ'+(done>=6?' 🎉 Xuất sắc, nhà thám hiểm!':'');};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card">
+    <h2>📋 Gợi ý làm báo cáo</h2>
+    <ol>
+      <li><b>Tên & địa điểm:</b> buổi tìm hiểu ở đâu, khi nào.</li>
+      <li><b>Bảng sinh vật:</b> tên – nhóm (giới/nhóm) – đặc điểm – nơi gặp.</li>
+      <li><b>Ảnh/hình vẽ</b> minh họa.</li>
+      <li><b>Nhận xét:</b> nhóm nào gặp nhiều nhất? Điều gì thú vị nhất?</li>
+      <li><b>Bài học:</b> em rút ra điều gì về sự đa dạng và việc bảo vệ sinh vật.</li>
+    </ol>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Bộ sưu tập lá ép, ảnh côn trùng có thể thành <b>"cuốn sổ thiên nhiên"</b> đẹp của em.</li>
+      <li>Chia sẻ báo cáo với bạn bè, gia đình để cùng yêu thiên nhiên hơn.</li>
+      <li>Mỗi lần đi chơi công viên, sở thú, vườn quốc gia là một cơ hội <b>tìm hiểu tiếp</b>.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lưu ý</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Bắt động vật, nhổ cây mang về nhà.</div>
+      <div class="right"><b>Đúng:</b> Chỉ quan sát và chụp ảnh; nếu lấy mẫu thì chỉ lấy <b>lá rụng</b>, giữ gìn thiên nhiên.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Đi một mình vào nơi hoang vắng.</div>
+      <div class="right"><b>Đúng:</b> Luôn có <b>người lớn đi cùng</b> và chọn nơi an toàn.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Mục tiêu của buổi tìm hiểu sinh vật ngoài thiên nhiên là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quan sát, nhận biết và xếp nhóm các sinh vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bắt thật nhiều con vật về nuôi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chặt cây lấy gỗ</button>
+      <div class="exp-a">Vận dụng kiến thức để quan sát và xếp nhóm.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Một báo cáo tốt nên có?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Bảng sinh vật, hình ảnh, nhận xét</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ một dòng tên mình</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không cần nội dung gì</button>
+      <div class="exp-a">Báo cáo cần dữ liệu, hình ảnh và nhận xét.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Nếu muốn lấy mẫu, nên lấy?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Lá rụng, không làm hại cây và con vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bẻ cành tươi, bắt chim</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhổ cả cây mang về</button>
+      <div class="exp-a">Giữ gìn thiên nhiên, chỉ lấy lá rụng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Kỹ năng nào được dùng nhiều nhất trong buổi này?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quan sát, nhận biết nhóm và ghi chép</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chạy thật nhanh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hét thật to</button>
+      <div class="exp-a">Quan sát và ghi chép là kỹ năng cốt lõi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Bài học lớn nhất từ việc tìm hiểu thiên nhiên là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thế giới sống rất đa dạng và cần được bảo vệ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thiên nhiên chẳng có gì đáng xem</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ con người mới quan trọng</button>
+      <div class="exp-a">Trân trọng và bảo vệ sự đa dạng của sự sống.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Em sẽ tổ chức một buổi tìm hiểu sinh vật ngoài thiên nhiên như thế nào?"</b></p>
+    <textarea placeholder="Mình chọn một khu vườn, mang theo sổ và máy ảnh, rồi..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu được cách quan sát nhiều nhóm sinh vật</label>
+    <label class="chk"><input type="checkbox">Biết cách ghi chép, làm báo cáo</label>
+    <label class="chk"><input type="checkbox">Có ý thức bảo vệ thiên nhiên</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mình chọn một khu vườn hoặc công viên, đi cùng người lớn, mang theo sổ, bút màu, kính lúp và máy ảnh. Mình tìm và quan sát nhiều nhóm sinh vật: cây có hoa, nấm, chim, côn trùng... Với mỗi loài mình ghi tên, nhóm, đặc điểm và nơi gặp vào bảng, chụp ảnh hoặc vẽ lại. Về nhà mình làm báo cáo có bảng, hình ảnh và nhận xét. Mình chỉ quan sát, không bắt con vật hay bẻ cây, để bảo vệ thiên nhiên."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">TÌM HIỂU SINH VẬT NGOÀI THIÊN NHIÊN</div>
+    <div class="branches">
+      <div class="br"><b>🎒 Chuẩn bị</b><br>Sổ, máy ảnh, kính lúp, người lớn</div>
+      <div class="br"><b>👀 Quan sát</b><br>Mọi nhóm sinh vật gặp được</div>
+      <div class="br"><b>📓 Báo cáo</b><br>Bảng · ảnh · nhận xét</div>
+      <div class="br"><b>💚 Bảo vệ</b><br>Không hại cây, con vật</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="7" onclick="setDone(7)">✔ Đánh dấu hoàn thành Bài 39</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">🎉🏆 Hoàn thành trọn vẹn Chặng 7!</h2>
+    <p>Chặng lớn nhất đã chinh phục xong! Em đã đi qua cả <b>15 bài</b> về <b>đa dạng thế giới sống</b>: từ cách phân loại, khóa lưỡng phân, vi khuẩn, virus, nguyên sinh vật, nấm, đến thực vật, động vật và <b>đa dạng sinh học</b>.</p>
+    <p style="font-weight:700;color:var(--c-deep);margin-top:10px">Em đã hoàn thành 39/55 bài của cả cuốn sổ! Chỉ còn 3 chặng nữa thôi! 💪</p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">← Về bản đồ chọn chặng tiếp theo</a>
+  </div>
+
+  <div class="navbtns"><button onclick="show(6)">← Bài trước</button><button disabled>Hết chặng 🎉</button></div>
+</section>
+
+</div>
+
+<script>
+const CH=7, NB=7;
+const titles=["Bài 33","Bài 34","Bài 35","Bài 36","Bài 37","Bài 38","Bài 39"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+const OFF=8;
+function key(b){return 'c'+CH+'b'+(b+OFF)}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>

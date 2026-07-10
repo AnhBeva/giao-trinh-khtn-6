@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 7A: Đa dạng thế giới sống · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#3f8f6a; --c-deep:#2f6b50; --c-soft:#e6f2ec;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/8 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<div style="max-width:820px;margin:2px auto 10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+  <a href="chuong-07a.html" style="font-family:'Baloo 2';font-weight:700;font-size:.9rem;text-decoration:none;padding:8px 16px;border-radius:12px;background:#3f8f6a;color:#fff">📗 Phần A · Bài 25–32</a>
+  <a href="chuong-07b.html" style="font-family:'Baloo 2';font-weight:700;font-size:.9rem;text-decoration:none;padding:8px 16px;border-radius:12px;background:#fff;color:#2f6b50;border:2px solid #3f8f6a">📘 Phần B · Bài 33–39</a>
+</div>
+<!-- ============ BÀI 25 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">🗂️</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 25</div>
+    <h1>Hệ thống phân loại sinh vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Một siêu thị có hàng nghìn món. Vì sao em vẫn tìm được hộp sữa trong 1 phút?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vì đồ được <b>sắp xếp theo nhóm</b> (quầy sữa, quầy rau...). Thế giới sống có hàng triệu loài, nên nhà khoa học cũng <b>phân loại</b> chúng thành các nhóm để dễ tìm hiểu và gọi tên.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Vì sao và phân loại thế nào?</h2>
+    <p>Thế giới sống vô cùng đa dạng. <span class="term">Phân loại sinh vật</span> là <b>sắp xếp sinh vật vào các nhóm</b> dựa trên <b>đặc điểm giống nhau</b>, giúp nghiên cứu và gọi tên dễ dàng.</p>
+    <p>Các <b>bậc phân loại</b> từ lớn đến nhỏ: <b>Giới → Ngành → Lớp → Bộ → Họ → Chi → Loài</b>. Bậc nhỏ nhất là <span class="term">loài</span> (nhóm sinh vật giống nhau nhất). Ở lớp 6 ta quan tâm nhất tới <b>Giới</b> và <b>Loài</b>.</p>
+    <p>Sinh vật được chia thành <b>5 giới</b>:</p>
+    <ul>
+      <li>🦠 <b>Giới Khởi sinh</b> (vi khuẩn) – nhân sơ.</li>
+      <li>🔬 <b>Giới Nguyên sinh</b> (trùng roi, tảo...).</li>
+      <li>🍄 <b>Giới Nấm</b>.</li>
+      <li>🌿 <b>Giới Thực vật</b>.</li>
+      <li>🐾 <b>Giới Động vật</b>.</li>
+    </ul>
+    <p>Mỗi loài có một <b>tên khoa học</b> riêng (tiếng Latin) để cả thế giới gọi thống nhất.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Phân loại sinh vật giống như <b>sắp xếp thư viện</b>: sách chia theo khu lớn (khoa học, truyện...), rồi kệ, rồi ngăn, đến từng cuốn. "Giới" như khu lớn, "loài" như từng cuốn sách riêng biệt.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Xếp sinh vật vào đúng giới</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem nó thuộc giới nào.</p>
+    <div id="g25" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🐘 Con voi",v:"Giới Động vật"},
+        {t:"🌳 Cây bàng",v:"Giới Thực vật"},
+        {t:"🍄 Nấm rơm",v:"Giới Nấm"},
+        {t:"🦠 Vi khuẩn E.coli",v:"Giới Khởi sinh"},
+        {t:"🔬 Trùng roi",v:"Giới Nguyên sinh"},
+        {t:"🐟 Con cá",v:"Giới Động vật"}
+      ];
+      const box=document.getElementById('g25');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='150px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Sách sinh học, vườn thú, bảo tàng đều sắp xếp con vật <b>theo nhóm</b>.</li>
+      <li>Con <b>hổ</b> và con <b>mèo</b> tuy khác nhau nhưng cùng "họ Mèo" vì nhiều điểm giống.</li>
+      <li>Tên khoa học giúp nhà khoa học Việt Nam và nước ngoài <b>gọi cùng một loài</b> mà không nhầm.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử tại nhà: Tự phân loại "bộ sưu tập" của em</h3>
+    <p class="need">Cần: hộp đồ chơi, bút, giấy.</p>
+    <ol>
+      <li>Đổ đồ chơi ra, chia thành nhóm lớn (xe, thú bông, khối xếp hình).</li>
+      <li>Trong mỗi nhóm lớn lại chia nhỏ (xe: ô tô / xe máy).</li>
+      <li>Em vừa làm đúng cách nhà khoa học phân loại: từ nhóm lớn đến nhóm nhỏ dần!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Phân loại chỉ dựa vào con vật to hay nhỏ."</div>
+      <div class="right"><b>Đúng:</b> Phân loại dựa vào <b>đặc điểm giống nhau</b> (cấu tạo, cách sống), không phải kích thước.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nấm là thực vật vì mọc từ đất."</div>
+      <div class="right"><b>Đúng:</b> Nấm thuộc <b>giới Nấm riêng</b>, không phải thực vật (nấm không có diệp lục).</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Phân loại sinh vật để làm gì?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Sắp xếp thành nhóm cho dễ nghiên cứu và gọi tên</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để tiêu diệt bớt loài</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có tác dụng gì</button>
+      <div class="exp-a">Phân loại giúp nghiên cứu thế giới sống dễ hơn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Bậc phân loại nhỏ nhất là?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Giới</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Loài</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ngành</button>
+      <div class="exp-a">Loài là bậc nhỏ nhất, giống nhau nhất.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Có bao nhiêu giới sinh vật?</div>
+      <button class="opt" onclick="answer(this,this,'0')">2 giới</button>
+      <button class="opt" onclick="answer(this,this,'0')">3 giới</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">5 giới</button>
+      <div class="exp-a">Khởi sinh, Nguyên sinh, Nấm, Thực vật, Động vật.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vi khuẩn thuộc giới nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Giới Khởi sinh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Giới Thực vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Giới Động vật</button>
+      <div class="exp-a">Vi khuẩn (nhân sơ) thuộc giới Khởi sinh.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Sinh vật được xếp cùng nhóm khi chúng?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Có nhiều đặc điểm giống nhau</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cùng màu sắc yêu thích</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sống cùng một nhà</button>
+      <div class="exp-a">Dựa vào đặc điểm giống nhau để xếp nhóm.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao phải phân loại sinh vật và phân loại dựa vào gì?"</b></p>
+    <textarea placeholder="Thế giới sống có rất nhiều loài nên..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được lí do cần phân loại</label>
+    <label class="chk"><input type="checkbox">Kể được 5 giới sinh vật</label>
+    <label class="chk"><input type="checkbox">Biết loài là bậc nhỏ nhất</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Thế giới sống có hàng triệu loài rất khác nhau, nên nhà khoa học phân loại chúng thành các nhóm dựa vào đặc điểm giống nhau, để dễ nghiên cứu và gọi tên. Có năm giới: Khởi sinh (vi khuẩn), Nguyên sinh, Nấm, Thực vật và Động vật. Các bậc đi từ lớn đến nhỏ là Giới đến Loài, trong đó loài là nhóm nhỏ nhất và giống nhau nhất."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">PHÂN LOẠI SINH VẬT</div>
+    <div class="branches">
+      <div class="br"><b>❓ Vì sao</b><br>Dễ nghiên cứu, gọi tên</div>
+      <div class="br"><b>📊 Bậc</b><br>Giới → … → Loài</div>
+      <div class="br"><b>5️⃣ Năm giới</b><br>Khởi sinh, Nguyên sinh, Nấm, TV, ĐV</div>
+      <div class="br"><b>🏷️ Tên khoa học</b><br>Gọi thống nhất toàn cầu</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 25</button>
+  <div class="navbtns"><button disabled>← Bài trước</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 26 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">🔑</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 26</div>
+    <h1>Khóa lưỡng phân</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Trò "Đoán con vật": em chỉ được hỏi các câu trả lời "có/không". Làm sao chỉ vài câu là đoán trúng?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Mỗi câu hỏi <b>chia đôi</b> nhóm còn lại: "Có cánh không?" — có thì loại hết loài không cánh. Cứ chia đôi vài lần là còn đúng một loài. Công cụ đó gọi là <b>khóa lưỡng phân</b>!</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Khóa lưỡng phân là gì?</h2>
+    <p><span class="term">Khóa lưỡng phân</span> ("lưỡng" = hai, "phân" = chia) là cách <b>nhận diện sinh vật bằng các bước, mỗi bước chia thành 2 lựa chọn</b> đối lập dựa trên một đặc điểm.</p>
+    <p><b>Cách dùng:</b> ở mỗi bước, chọn nhánh phù hợp với đặc điểm của sinh vật → đi tiếp đến bước sau → cứ thế đến khi xác định được tên.</p>
+    <p><b>Cách xây dựng:</b> chọn một đặc điểm dễ quan sát chia nhóm làm 2 (ví dụ: <i>có xương sống / không có xương sống</i>), rồi tiếp tục chia nhỏ từng nhánh cho tới từng loài.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Khóa lưỡng phân giống như <b>trò chơi "20 câu hỏi"</b> hay <b>ngã ba đường</b>: mỗi ngã rẽ chỉ có hai lối, chọn đúng lối theo đặc điểm là em tiến gần đích. Vài lần rẽ là tới nơi.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Dùng khóa lưỡng phân đoán con vật</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Trả lời các câu hỏi để tìm ra con vật bí ẩn.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div class="readout" id="k26q" style="min-height:26px">Con vật có sống dưới nước (bơi bằng vây) không?</div>
+      <div id="k26btns" style="margin-top:10px"></div>
+      <div id="k26res" style="margin-top:10px;font-weight:700;color:var(--c-deep);min-height:24px"></div>
+      <button onclick="k26reset()" style="margin-top:8px;font-family:'Baloo 2';font-weight:700;background:#eee;color:#555;border:none;padding:8px 16px;border-radius:12px;cursor:pointer">↺ Chơi lại</button>
+    </div>
+    <script>
+    (function(){
+      // cây khóa: mỗi node {q, yes, no} hoặc {r:kết quả}
+      const tree={q:'Con vật có sống dưới nước (bơi bằng vây) không?',
+        yes:{r:'🐟 Đó là CON CÁ! (thở bằng mang, có vảy)'},
+        no:{q:'Con vật có cánh và biết bay không?',
+          yes:{q:'Thân có lông vũ không?',
+            yes:{r:'🐦 Đó là CON CHIM! (lông vũ, đẻ trứng)'},
+            no:{r:'🦋 Đó là CON BƯỚM! (côn trùng có cánh)'}},
+          no:{q:'Có 4 chân và thân có lông mao không?',
+            yes:{r:'🐕 Đó là CON CHÓ! (thú, có lông mao)'},
+            no:{r:'🐛 Đó là CON GIUN/SÂU! (thân mềm, không chân)'}}}};
+      let node=tree;
+      const q=document.getElementById('k26q'),btns=document.getElementById('k26btns'),res=document.getElementById('k26res');
+      function render(){
+        res.textContent='';
+        if(node.r){q.textContent='Kết quả:';res.textContent=node.r;btns.innerHTML='';return;}
+        q.textContent=node.q;
+        btns.innerHTML='';
+        [['Có','yes'],['Không','no']].forEach(([lbl,k])=>{
+          const b=document.createElement('button');b.textContent=lbl;
+          b.style.cssText="font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:8px 22px;border-radius:12px;cursor:pointer;margin:4px";
+          b.onclick=()=>{node=node[k];render();};btns.appendChild(b);});
+      }
+      window.k26reset=function(){node=tree;render();};
+      render();
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Ứng dụng nhận diện cây/lá qua ảnh cũng hỏi kiểu <b>chia đôi đặc điểm</b>.</li>
+      <li>Bác sĩ chẩn đoán bệnh cũng đi theo các câu hỏi <b>có/không</b> để thu hẹp dần.</li>
+      <li>Trò chơi "Ai là ai?" đoán nhân vật bằng câu hỏi có/không chính là khóa lưỡng phân.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử tại nhà: Tự làm khóa lưỡng phân cho 4 đồ vật</h3>
+    <p class="need">Cần: 4 đồ vật (bút, thìa, quả bóng, cái cốc), giấy bút.</p>
+    <ol>
+      <li>Đặt câu hỏi chia đôi: "Có thể lăn được không?" → bóng (có) / còn lại (không).</li>
+      <li>Với nhóm "không lăn": "Dùng để viết không?" → bút (có) / còn lại.</li>
+      <li>Tiếp tục đến khi mỗi đồ vật tách riêng. Em vừa tạo một khóa lưỡng phân!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Mỗi bước có thể có 3–4 lựa chọn."</div>
+      <div class="right"><b>Đúng:</b> Khóa <b>lưỡng</b> phân — mỗi bước chỉ chia thành <b>đúng 2 nhánh</b> đối lập.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Chọn đặc điểm nào để chia cũng như nhau."</div>
+      <div class="right"><b>Đúng:</b> Nên chọn đặc điểm <b>dễ quan sát và rõ ràng</b> (có/không) để chia chính xác.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Mỗi bước của khóa lưỡng phân chia thành mấy nhánh?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">2 nhánh</button>
+      <button class="opt" onclick="answer(this,this,'0')">3 nhánh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhiều tùy ý</button>
+      <div class="exp-a">"Lưỡng phân" nghĩa là chia đôi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Khóa lưỡng phân dùng để?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhận diện, phân loại sinh vật theo từng bước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mở khóa cửa nhà</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đo khối lượng sinh vật</button>
+      <div class="exp-a">Đây là công cụ nhận diện sinh vật.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Nên chọn đặc điểm nào để chia nhánh?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đặc điểm dễ quan sát, rõ ràng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đặc điểm khó nhìn thấy</button>
+      <button class="opt" onclick="answer(this,this,'0')">Màu yêu thích của người chơi</button>
+      <div class="exp-a">Đặc điểm rõ ràng giúp chia chính xác.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Câu hỏi nào phù hợp cho một bước khóa lưỡng phân?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">"Có xương sống hay không?"</button>
+      <button class="opt" onclick="answer(this,this,'0')">"Con vật này tên gì?"</button>
+      <button class="opt" onclick="answer(this,this,'0')">"Con vật thích ăn gì nhất, kể ra?"</button>
+      <div class="exp-a">Câu hỏi có/không mới chia đôi được.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Sau nhiều bước chia đôi, cuối cùng ta xác định được?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tên của sinh vật cần tìm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Khối lượng sinh vật</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tuổi của sinh vật</button>
+      <div class="exp-a">Khóa lưỡng phân dẫn tới tên loài.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Khóa lưỡng phân hoạt động thế nào?"</b> (dùng ví dụ đoán con vật).</p>
+    <textarea placeholder="Ở mỗi bước mình đặt một câu hỏi có/không để chia..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được mỗi bước chia đôi</label>
+    <label class="chk"><input type="checkbox">Nêu cách đi theo nhánh phù hợp</label>
+    <label class="chk"><input type="checkbox">Cho được 1 ví dụ câu hỏi chia nhánh</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Khóa lưỡng phân hoạt động bằng cách ở mỗi bước đặt một câu hỏi có hai lựa chọn đối lập, ví dụ 'có sống dưới nước không?'. Tùy đặc điểm của con vật mà mình đi theo nhánh 'có' hoặc 'không', rồi lại gặp câu hỏi tiếp. Cứ chia đôi vài lần là chỉ còn đúng một loài, đó chính là con vật cần tìm."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">KHÓA LƯỠNG PHÂN</div>
+    <div class="branches">
+      <div class="br"><b>➗ Lưỡng phân</b><br>Mỗi bước chia đôi</div>
+      <div class="br"><b>❓ Câu hỏi</b><br>Có / không rõ ràng</div>
+      <div class="br"><b>🧭 Cách dùng</b><br>Đi theo nhánh phù hợp</div>
+      <div class="br"><b>🎯 Kết quả</b><br>Ra tên sinh vật</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 26</button>
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button onclick="show(3)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 27 ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lhead">
+    <div class="big-emo">🦠</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 27</div>
+    <h1>Vi khuẩn</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Có những sinh vật nhỏ đến mức hàng triệu con nằm gọn trên đầu ngón tay em, vừa gây bệnh vừa giúp làm sữa chua. Chúng là ai?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Vi khuẩn</b>! Chúng ở khắp nơi — trong đất, nước, không khí, trên da và trong ruột em. Có loại có hại, nhưng cũng rất nhiều loại <b>có ích</b> cho con người.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Vi khuẩn là gì?</h2>
+    <p><span class="term">Vi khuẩn</span> là sinh vật <b>đơn bào, nhân sơ</b>, kích thước <b>rất nhỏ</b> (chỉ vài phần nghìn milimét), phải nhìn bằng kính hiển vi. Chúng sống <b>ở khắp mọi nơi</b>.</p>
+    <p><b>Ba hình dạng thường gặp:</b> hình <b>cầu</b> (tròn), hình <b>que</b> (thanh), hình <b>xoắn</b> (lò xo).</p>
+    <p><b>Vai trò có lợi:</b></p>
+    <ul>
+      <li>🥛 Lên men làm <b>sữa chua, dưa, cà muối</b>.</li>
+      <li>🌱 <b>Phân hủy</b> xác sinh vật, làm sạch môi trường; cố định đạm cho đất.</li>
+      <li>🦠 Vi khuẩn có ích trong <b>ruột</b> giúp tiêu hóa.</li>
+    </ul>
+    <p><b>Vai trò có hại:</b> gây <b>bệnh</b> (tả, lao, viêm họng...) và làm <b>ôi thiu</b> thức ăn.</p>
+    <p><b>Phòng bệnh:</b> giữ vệ sinh, rửa tay, <b>ăn chín uống sôi</b>, bảo quản thức ăn.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Vi khuẩn giống như <b>một khu dân cư đông đúc có người tốt kẻ xấu</b>: phần lớn là "người tốt" giúp phân hủy rác, làm men thực phẩm; một số ít "kẻ xấu" gây bệnh. Nhiệm vụ của ta là giữ vệ sinh để hạn chế "kẻ xấu".</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Vi khuẩn này có lợi hay có hại?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để xem vai trò.</p>
+    <div id="g27" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🥛 Vi khuẩn lactic (làm sữa chua)",v:"✅ Có lợi"},
+        {t:"🤒 Vi khuẩn lao",v:"❌ Có hại (gây bệnh)"},
+        {t:"🌱 Vi khuẩn phân hủy xác lá",v:"✅ Có lợi"},
+        {t:"🍖 Vi khuẩn làm ôi thịt",v:"❌ Có hại"},
+        {t:"🥬 Vi khuẩn muối dưa",v:"✅ Có lợi"},
+        {t:"💩 Vi khuẩn tả (bệnh tiêu chảy)",v:"❌ Có hại"}
+      ];
+      const box=document.getElementById('g27');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br>'+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Hộp <b>sữa chua</b> mẹ mua được lên men nhờ vi khuẩn lactic.</li>
+      <li><b>Dưa cải, cà muối</b> chua ngon là nhờ vi khuẩn.</li>
+      <li>Thức ăn để ngoài lâu bị <b>thiu, nhớt</b> là do vi khuẩn sinh sôi.</li>
+      <li>Rửa tay bằng xà phòng giúp <b>loại bớt vi khuẩn</b> gây bệnh.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Vi khuẩn thích nơi ẩm ấm</h3>
+    <p class="need">Cần: 2 lát bánh mì, 2 túi zip.</p>
+    <ol>
+      <li>Cho mỗi lát bánh vào một túi. Túi A để nơi khô ráo; túi B nhỏ vài giọt nước rồi để nơi ấm.</li>
+      <li>Sau vài ngày quan sát: túi B (ẩm, ấm) mốc và hỏng nhanh hơn.</li>
+      <li>Kết luận: vi khuẩn và nấm mốc phát triển mạnh nơi <b>ẩm và ấm</b> — vì thế cần bảo quản khô, lạnh.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Mọi vi khuẩn đều có hại, phải diệt hết."</div>
+      <div class="right"><b>Đúng:</b> Rất nhiều vi khuẩn <b>có lợi</b> (làm thực phẩm, phân hủy, tiêu hóa). Chỉ một số gây bệnh.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Vi khuẩn giống virus."</div>
+      <div class="right"><b>Đúng:</b> Vi khuẩn là <b>tế bào sống</b> (đơn bào), còn virus chưa có cấu tạo tế bào và nhỏ hơn nhiều (học bài sau).</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vi khuẩn là sinh vật?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đơn bào, nhân sơ, rất nhỏ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đa bào, to như con kiến</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không phải sinh vật sống</button>
+      <div class="exp-a">Vi khuẩn là cơ thể đơn bào nhân sơ.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Hình dạng nào KHÔNG phải của vi khuẩn?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Hình cầu</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hình que</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hình ngôi sao 5 cánh</button>
+      <div class="exp-a">Vi khuẩn thường có hình cầu, que, xoắn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Vi khuẩn nào có lợi?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vi khuẩn lên men làm sữa chua</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vi khuẩn gây bệnh lao</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vi khuẩn gây bệnh tả</button>
+      <div class="exp-a">Vi khuẩn lactic giúp làm sữa chua, muối dưa.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Cách phòng bệnh do vi khuẩn hiệu quả là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Rửa tay, ăn chín uống sôi, giữ vệ sinh</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để thức ăn ngoài trời càng lâu càng tốt</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không rửa tay bao giờ</button>
+      <div class="exp-a">Vệ sinh và ăn chín uống sôi ngăn vi khuẩn gây bệnh.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Thức ăn để lâu bị thiu là do?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vi khuẩn sinh sôi làm hỏng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thức ăn tự biến mất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ánh sáng làm chín thêm</button>
+      <div class="exp-a">Vi khuẩn phát triển khiến thức ăn ôi thiu.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vi khuẩn có phải lúc nào cũng xấu không?"</b></p>
+    <textarea placeholder="Vi khuẩn là sinh vật đơn bào rất nhỏ, có loại..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được vi khuẩn là đơn bào nhân sơ</label>
+    <label class="chk"><input type="checkbox">Nêu 1 vai trò lợi và 1 vai trò hại</label>
+    <label class="chk"><input type="checkbox">Nêu cách phòng bệnh</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Không, vi khuẩn không phải lúc nào cũng xấu. Chúng là sinh vật đơn bào rất nhỏ, sống khắp nơi. Nhiều loại có lợi: giúp làm sữa chua, muối dưa, phân hủy rác và tiêu hóa trong ruột. Một số loại có hại thì gây bệnh hoặc làm thức ăn ôi thiu. Để phòng bệnh, mình rửa tay, ăn chín uống sôi và giữ vệ sinh."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">VI KHUẨN</div>
+    <div class="branches">
+      <div class="br"><b>🔬 Là gì</b><br>Đơn bào nhân sơ, rất nhỏ</div>
+      <div class="br"><b>⭕ Hình dạng</b><br>Cầu · que · xoắn</div>
+      <div class="br"><b>✅ Có lợi</b><br>Lên men, phân hủy, tiêu hóa</div>
+      <div class="br"><b>❌ Có hại</b><br>Gây bệnh, ôi thiu → vệ sinh</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="3" onclick="setDone(3)">✔ Đánh dấu hoàn thành Bài 27</button>
+  <div class="navbtns"><button onclick="show(2)">← Bài trước</button><button onclick="show(4)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 28 ============ -->
+<section class="lesson" id="lesson-4">
+  <div class="lhead">
+    <div class="big-emo">🥛</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 28</div>
+    <h1>Thực hành: Làm sữa chua và quan sát vi khuẩn</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Chỉ cần sữa và một thìa sữa chua cũ, để ấm vài giờ là có cả hũ sữa chua mới. "Phép màu" nằm ở đâu?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Ở <b>vi khuẩn lactic</b> trong thìa sữa chua cũ! Chúng ăn đường trong sữa, sinh sôi và làm sữa <b>đông lại, chua nhẹ</b>. Em nuôi cả một "đàn" vi khuẩn có lợi mà không hề thấy chúng.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Nguyên lí & nguyên liệu</h2>
+    <p><b>Nguyên lí:</b> vi khuẩn lactic (có sẵn trong sữa chua giống) <b>lên men</b> đường lactose trong sữa, tạo axit làm sữa <b>đông đặc và có vị chua</b>. Đây là ví dụ vi khuẩn <b>có lợi</b>.</p>
+    <p><b>Nguyên liệu:</b> 1 hộp sữa đặc (hoặc sữa tươi), nước ấm, 1 hộp <b>sữa chua làm men giống</b>, hũ đựng.</p>
+    <p>💡 <b>Vì sao phải ủ ấm?</b> Vi khuẩn lactic hoạt động mạnh ở nhiệt độ <b>ấm (khoảng 40–45°C)</b>. Quá nóng sẽ làm chết chúng, quá lạnh thì lên men rất chậm.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Làm sữa chua giống như <b>gieo một nhúm men vào bột bánh</b>: chỉ cần một ít "giống" ban đầu, gặp điều kiện ấm áp và thức ăn (đường sữa), đàn vi khuẩn nhân lên rất nhanh và biến cả hũ sữa thành sữa chua.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Các bước làm sữa chua</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm để lần lượt hiện từng bước.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div id="s28box" style="text-align:left;max-width:420px;margin:0 auto"></div>
+      <button onclick="s28next()" style="margin-top:10px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer">▶ Bước tiếp theo</button>
+      <button onclick="s28reset()" style="margin-top:10px;font-family:'Baloo 2';font-weight:700;background:#eee;color:#555;border:none;padding:10px 16px;border-radius:12px;cursor:pointer">↺</button>
+    </div>
+    <script>
+    (function(){
+      const steps=[
+        '1️⃣ Pha sữa đặc với nước ấm, khuấy đều (nếu dùng sữa tươi thì đun ấm ~45°C).',
+        '2️⃣ Để sữa nguội còn ấm tay (~40°C). ⚠️ Không để nóng quá kẻo chết vi khuẩn.',
+        '3️⃣ Cho 1 hộp sữa chua giống vào, khuấy thật đều — đây là "gieo giống" vi khuẩn.',
+        '4️⃣ Rót ra hũ, đậy nắp, ủ ấm 6–8 giờ (thùng xốp có nước ấm hoặc nồi ủ).',
+        '5️⃣ Sữa đông lại, chua nhẹ → cho vào tủ lạnh. 🎉 Sữa chua hoàn thành!'
+      ];
+      let i=0;const box=document.getElementById('s28box');
+      function render(){box.innerHTML='';for(let k=0;k<i;k++){const p=document.createElement('div');
+        p.style.cssText='background:#fff;border:2px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:600';
+        p.textContent=steps[k];box.appendChild(p);}}
+      window.s28next=function(){if(i<steps.length){i++;render();}};
+      window.s28reset=function(){i=0;render();};
+      render();
+    })();
+    </script>
+  </div>
+
+  <div class="card">
+    <h2>🔬 Quan sát vi khuẩn</h2>
+    <p>Để thấy vi khuẩn lactic, có thể làm tiêu bản từ một giọt sữa chua, nhuộm màu rồi soi kính hiển vi ở bội giác lớn. Ta sẽ thấy vô số <b>chấm/que rất nhỏ</b> — đó là vi khuẩn. Vì chúng cực nhỏ nên cần bội giác cao nhất và lấy nét kỹ.</p>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Cùng nguyên lí lên men, người ta làm <b>dưa cải, cà muối, nem chua</b>.</li>
+      <li>Ủ sữa chua vào <b>buổi tối</b>, sáng dậy là có món ăn mát lành.</li>
+      <li>Nếu ủ không đủ ấm, sữa chua sẽ <b>lỏng và ít chua</b> — vì vi khuẩn hoạt động yếu.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lỗi thường gặp</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Cho men sữa chua vào lúc sữa còn rất nóng.</div>
+      <div class="right"><b>Đúng:</b> Chờ sữa <b>ấm tay (~40°C)</b> mới cho men, vì nóng quá sẽ giết vi khuẩn.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Ủ ở nơi lạnh.</div>
+      <div class="right"><b>Đúng:</b> Ủ nơi <b>ấm</b> để vi khuẩn lên men tốt; xong mới cho tủ lạnh để bảo quản.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vi khuẩn nào làm sữa đông thành sữa chua?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vi khuẩn lactic</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vi khuẩn lao</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vi khuẩn tả</button>
+      <div class="exp-a">Vi khuẩn lactic lên men đường sữa.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Vì sao phải ủ sữa chua ở nơi ấm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì vi khuẩn lactic hoạt động mạnh khi ấm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để sữa bốc hơi hết</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để sữa đổi màu</button>
+      <div class="exp-a">Ấm giúp vi khuẩn lên men tốt.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Nên cho men sữa chua vào khi sữa?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Còn ấm tay (khoảng 40°C)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đang sôi 100°C</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đông đá</button>
+      <div class="exp-a">Quá nóng sẽ làm chết vi khuẩn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Đây là ví dụ vi khuẩn?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Có lợi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có hại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có tác dụng</button>
+      <div class="exp-a">Lên men sữa chua là vai trò có lợi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Sau khi sữa chua đông lại, ta nên?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cho vào tủ lạnh để bảo quản</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tiếp tục đun sôi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Phơi ngoài nắng</button>
+      <div class="exp-a">Làm lạnh giúp giữ sữa chua lâu hơn.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Vì sao chỉ cần một thìa sữa chua lại làm được cả hũ sữa chua?"</b></p>
+    <textarea placeholder="Trong thìa sữa chua cũ có vi khuẩn lactic, khi gặp sữa ấm chúng..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được vai trò vi khuẩn lactic</label>
+    <label class="chk"><input type="checkbox">Giải thích vì sao cần ủ ấm</label>
+    <label class="chk"><input type="checkbox">Kể được các bước chính</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Trong một thìa sữa chua cũ đã có sẵn vi khuẩn lactic. Khi cho vào sữa ấm, chúng gặp đường sữa làm thức ăn nên sinh sôi rất nhanh và tạo axit, khiến cả hũ sữa đông lại và chua nhẹ. Phải ủ ấm khoảng 40 độ vì đó là nhiệt độ vi khuẩn hoạt động mạnh; nóng quá thì chúng chết. Ủ 6–8 giờ là sữa chua thành, rồi cho tủ lạnh."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">LÀM SỮA CHUA</div>
+    <div class="branches">
+      <div class="br"><b>🦠 Nhờ</b><br>Vi khuẩn lactic lên men</div>
+      <div class="br"><b>🌡️ Điều kiện</b><br>Ủ ấm ~40°C</div>
+      <div class="br"><b>🥛 Kết quả</b><br>Sữa đông, chua nhẹ</div>
+      <div class="br"><b>❄️ Bảo quản</b><br>Cho vào tủ lạnh</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="4" onclick="setDone(4)">✔ Đánh dấu hoàn thành Bài 28</button>
+  <div class="navbtns"><button onclick="show(3)">← Bài trước</button><button onclick="show(5)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 29 ============ -->
+<section class="lesson" id="lesson-5">
+  <div class="lhead">
+    <div class="big-emo">🦠</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 29</div>
+    <h1>Virus</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Có một thứ nhỏ hơn cả vi khuẩn, gây ra cúm và COVID-19, nhưng lại KHÔNG được xem là "cơ thể sống" đầy đủ. Đó là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Virus</b>! Nó siêu nhỏ, <b>chưa có cấu tạo tế bào</b>, và chỉ "sống" được khi <b>ký sinh trong tế bào</b> của sinh vật khác. Ra ngoài tế bào, nó như một hạt bất động.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Virus là gì?</h2>
+    <p><span class="term">Virus</span> là dạng sống <b>rất nhỏ</b> (nhỏ hơn vi khuẩn nhiều lần), <b>chưa có cấu tạo tế bào</b>. Cấu tạo cực đơn giản: <b>lớp vỏ protein</b> bọc ngoài và <b>lõi là vật chất di truyền</b>.</p>
+    <p>Virus <b>chỉ nhân lên được khi sống ký sinh bắt buộc trong tế bào</b> vật chủ (người, động vật, thực vật, cả vi khuẩn). Ngoài tế bào, virus không tự hoạt động.</p>
+    <p><b>Vai trò có hại:</b> gây nhiều bệnh — cúm, sởi, dại, viêm gan, COVID-19...</p>
+    <p><b>Ứng dụng có ích:</b> sản xuất <b>vắc xin</b>, dùng trong nghiên cứu và một số công nghệ sinh học.</p>
+    <p><b>Phòng bệnh do virus:</b> tiêm <b>vắc xin</b>, đeo khẩu trang, rửa tay, giữ vệ sinh, tránh tiếp xúc nguồn bệnh.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Virus giống như một chiếc <b>USB chứa mã lệnh nhưng không có máy tính</b>: bản thân nó chẳng làm gì được. Chỉ khi cắm vào một "máy tính" (tế bào vật chủ), nó mới bắt máy chạy theo lệnh của mình để tạo ra hàng loạt virus mới.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 So sánh kích thước: virus nhỏ cỡ nào?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm để xem tương quan độ lớn (chỉ mang tính minh họa).</p>
+    <div style="text-align:center;margin-top:14px">
+      <div id="v29box" style="display:flex;align-items:flex-end;justify-content:center;gap:22px;min-height:120px"></div>
+      <button onclick="v29go()" style="margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer">🔍 So sánh</button>
+      <div id="v29txt" class="readout" style="margin-top:8px;min-height:22px"></div>
+    </div>
+    <script>
+    (function(){
+      const box=document.getElementById('v29box'),tx=document.getElementById('v29txt');
+      window.v29go=function(){
+        box.innerHTML=`
+          <div style="text-align:center"><div style="font-size:8px">🦠</div><small>Virus<br>(nhỏ nhất)</small></div>
+          <div style="text-align:center"><div style="font-size:22px">🦠</div><small>Vi khuẩn<br>(to hơn ~100 lần)</small></div>
+          <div style="text-align:center"><div style="font-size:52px">🔴</div><small>Tế bào người<br>(to hơn nữa)</small></div>`;
+        tx.innerHTML='Virus <b>nhỏ hơn vi khuẩn</b> rất nhiều, và tế bào của ta còn lớn hơn cả vi khuẩn!';
+      };
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Bệnh <b>cúm, sởi, thủy đậu, COVID-19</b> đều do virus gây ra.</li>
+      <li>Em được <b>tiêm vắc xin</b> để cơ thể "nhận mặt" và chống lại virus.</li>
+      <li>Đeo <b>khẩu trang</b>, rửa tay giúp giảm lây virus qua giọt bắn.</li>
+      <li>Bệnh do virus thường <b>không chữa bằng thuốc kháng sinh</b> (kháng sinh chỉ diệt vi khuẩn).</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Hoạt động tại nhà: "Virus lây lan" bằng bột màu</h3>
+    <p class="need">Cần: ít bột mì/phấn màu bôi vào một bàn tay, rồi bắt tay/chạm đồ vật.</p>
+    <ol>
+      <li>Bôi ít bột lên một bàn tay (giả làm "virus").</li>
+      <li>Bắt tay người nhà, chạm nắm cửa, điện thoại...</li>
+      <li>Quan sát bột <b>dính lan</b> ra khắp nơi — giống cách virus lây qua tiếp xúc. Vì vậy <b>rửa tay</b> rất quan trọng!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Virus và vi khuẩn là một."</div>
+      <div class="right"><b>Đúng:</b> Virus <b>nhỏ hơn</b>, <b>chưa có tế bào</b>, phải ký sinh mới nhân lên. Vi khuẩn là tế bào sống hoàn chỉnh.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Uống kháng sinh sẽ khỏi bệnh cúm."</div>
+      <div class="right"><b>Đúng:</b> Cúm do <b>virus</b>, kháng sinh <b>không diệt được virus</b>. Phòng bằng vắc xin và vệ sinh.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. So với vi khuẩn, virus có kích thước?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhỏ hơn nhiều</button>
+      <button class="opt" onclick="answer(this,this,'0')">To hơn nhiều</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bằng nhau</button>
+      <div class="exp-a">Virus nhỏ hơn vi khuẩn rất nhiều.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Đặc điểm nổi bật của virus là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chưa có cấu tạo tế bào, phải ký sinh mới nhân lên</button>
+      <button class="opt" onclick="answer(this,this,'0')">Là tế bào lớn tự sống độc lập</button>
+      <button class="opt" onclick="answer(this,this,'0')">Có thể quang hợp như cây</button>
+      <div class="exp-a">Virus chưa có tế bào, ký sinh bắt buộc.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Bệnh nào sau đây do virus gây ra?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cúm, COVID-19</button>
+      <button class="opt" onclick="answer(this,this,'0')">Gãy xương</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cận thị</button>
+      <div class="exp-a">Cúm, sởi, COVID-19... do virus.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Cách phòng bệnh do virus tốt là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tiêm vắc xin, đeo khẩu trang, rửa tay</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không tiêm gì cả</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tiếp xúc thật gần người bệnh</button>
+      <div class="exp-a">Vắc xin và vệ sinh giúp phòng virus.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Virus có ứng dụng có ích nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Sản xuất vắc xin</button>
+      <button class="opt" onclick="answer(this,this,'0')">Làm phân bón trực tiếp</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có ứng dụng nào</button>
+      <div class="exp-a">Virus được dùng để sản xuất vắc xin.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao virus vừa nguy hiểm vừa 'kỳ lạ' (không hẳn là vật sống)?"</b></p>
+    <textarea placeholder="Virus rất nhỏ, chưa có tế bào, chỉ nhân lên khi..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được virus chưa có cấu tạo tế bào</label>
+    <label class="chk"><input type="checkbox">Nêu virus ký sinh bắt buộc trong tế bào</label>
+    <label class="chk"><input type="checkbox">Nêu cách phòng bệnh virus</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Virus rất nhỏ, nhỏ hơn vi khuẩn nhiều, và chưa có cấu tạo tế bào — chỉ gồm lớp vỏ protein bọc lõi vật chất di truyền. Nó 'kỳ lạ' vì khi ở ngoài tế bào thì bất động như một hạt, chỉ khi chui vào tế bào vật chủ nó mới bắt tế bào tạo ra hàng loạt virus mới. Vì thế nó gây bệnh như cúm, COVID-19. Muốn phòng thì tiêm vắc xin, đeo khẩu trang và rửa tay."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">VIRUS</div>
+    <div class="branches">
+      <div class="br"><b>🔬 Rất nhỏ</b><br>Nhỏ hơn vi khuẩn</div>
+      <div class="br"><b>🧩 Cấu tạo</b><br>Vỏ protein + lõi di truyền, chưa có tế bào</div>
+      <div class="br"><b>🏠 Ký sinh</b><br>Chỉ nhân lên trong tế bào</div>
+      <div class="br"><b>💉 Phòng bệnh</b><br>Vắc xin, khẩu trang, rửa tay</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="5" onclick="setDone(5)">✔ Đánh dấu hoàn thành Bài 29</button>
+  <div class="navbtns"><button onclick="show(4)">← Bài trước</button><button onclick="show(6)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 30 ============ -->
+<section class="lesson" id="lesson-6">
+  <div class="lhead">
+    <div class="big-emo">🔬</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 30</div>
+    <h1>Nguyên sinh vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Nhớ đàn "trùng giày" bơi trong giọt nước ao chứ? Chúng thuộc một nhóm sinh vật đặc biệt — không phải vi khuẩn, không phải động vật. Nhóm nào vậy?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Nguyên sinh vật</b>! Đa số là cơ thể <b>đơn bào nhân thực</b>, sống trong nước. Có loại "giống động vật" (biết bơi, bắt mồi), có loại "giống thực vật" (biết quang hợp như tảo).</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Nguyên sinh vật là gì?</h2>
+    <p><span class="term">Nguyên sinh vật</span> là nhóm sinh vật <b>phần lớn đơn bào, nhân thực</b>, kích thước nhỏ, <b>thường sống trong môi trường nước</b> (ao, hồ, biển) hoặc cơ thể sinh vật khác.</p>
+    <p><b>Một số đại diện:</b></p>
+    <ul>
+      <li>🦠 <b>Trùng roi, trùng giày, trùng biến hình</b> — di chuyển và bắt mồi (giống động vật).</li>
+      <li>🌿 <b>Tảo</b> (tảo lục, tảo silic) — có diệp lục, <b>quang hợp</b> được (giống thực vật).</li>
+    </ul>
+    <p><b>Vai trò:</b></p>
+    <ul>
+      <li>✅ Là <b>thức ăn</b> cho nhiều động vật nhỏ dưới nước; tảo tạo ra oxygen.</li>
+      <li>❌ Một số <b>gây bệnh</b>: trùng sốt rét (bệnh sốt rét), trùng kiết lị (bệnh kiết lị).</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Nguyên sinh vật giống như <b>những "sinh vật lai" trong thế giới tí hon</b>: có "bạn" thích tự nấu ăn bằng ánh sáng như cây (tảo), có "bạn" thích đi săn mồi như thú (trùng giày) — dù tất cả chỉ bé bằng một tế bào.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Nguyên sinh vật này giống thực vật hay động vật?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra.</p>
+    <div id="g30" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🌿 Tảo lục",v:"Giống thực vật (quang hợp)"},
+        {t:"🦠 Trùng giày",v:"Giống động vật (bơi, bắt mồi)"},
+        {t:"🟢 Trùng roi xanh",v:"Vừa quang hợp vừa di chuyển"},
+        {t:"🦟 Trùng sốt rét",v:"Gây bệnh (có hại)"},
+        {t:"🌊 Tảo silic",v:"Giống thực vật, tạo oxygen"},
+        {t:"💧 Trùng biến hình",v:"Giống động vật (bò, bắt mồi)"}
+      ];
+      const box=document.getElementById('g30');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br><small style="font-weight:400">'+x.v+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Nước ao có <b>váng xanh</b> là do <b>tảo</b> phát triển nhiều.</li>
+      <li>Tảo và nguyên sinh vật là <b>thức ăn tự nhiên</b> cho cá, tôm con.</li>
+      <li>Muỗi truyền <b>trùng sốt rét</b> — vì thế cần ngủ màn, diệt muỗi.</li>
+      <li>Ăn uống mất vệ sinh có thể nhiễm <b>trùng kiết lị</b> gây đau bụng, tiêu chảy.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Nuôi "vườn tảo" tí hon</h3>
+    <p class="need">Cần: 1 lọ thủy tinh, nước ao/nước mưa, đặt nơi có ánh sáng.</p>
+    <ol>
+      <li>Đổ nước ao vào lọ, đặt cạnh cửa sổ có nắng nhẹ.</li>
+      <li>Sau 1–2 tuần, nước dần <b>ngả xanh</b> — đó là tảo (nguyên sinh vật quang hợp) sinh sôi nhờ ánh sáng.</li>
+      <li>Nếu có kính hiển vi, soi một giọt sẽ thấy tảo và trùng giày.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nguyên sinh vật là vi khuẩn."</div>
+      <div class="right"><b>Đúng:</b> Nguyên sinh vật là <b>nhân thực</b> (có nhân hoàn chỉnh), khác vi khuẩn (nhân sơ) và thường lớn hơn vi khuẩn.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Tảo là thực vật thật sự."</div>
+      <div class="right"><b>Đúng:</b> Tảo đơn bào thuộc <b>nguyên sinh vật</b>, tuy quang hợp giống cây nhưng không có rễ, thân, lá.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Nguyên sinh vật phần lớn là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đơn bào, nhân thực, sống trong nước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đa bào, sống trên cạn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không phải sinh vật</button>
+      <div class="exp-a">Đa số đơn bào nhân thực, sống trong nước.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Sinh vật nào sau đây là nguyên sinh vật?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Trùng giày</button>
+      <button class="opt" onclick="answer(this,this,'0')">Con voi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cây thông</button>
+      <div class="exp-a">Trùng giày là nguyên sinh vật đơn bào.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Tảo khác trùng giày ở chỗ tảo có thể?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quang hợp (giống thực vật)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bay lên trời</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không sống trong nước</button>
+      <div class="exp-a">Tảo có diệp lục nên quang hợp được.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Nguyên sinh vật nào gây bệnh cho người?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Trùng sốt rét, trùng kiết lị</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tảo lục</button>
+      <button class="opt" onclick="answer(this,this,'0')">Trùng giày</button>
+      <div class="exp-a">Trùng sốt rét, kiết lị gây bệnh.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vai trò có lợi của nguyên sinh vật trong nước là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Làm thức ăn cho động vật thủy sinh, tạo oxygen</button>
+      <button class="opt" onclick="answer(this,this,'0')">Làm nước bốc cháy</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có vai trò gì</button>
+      <div class="exp-a">Chúng là thức ăn tự nhiên và tảo tạo oxygen.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Nguyên sinh vật là nhóm nào và vì sao có loại giống cây, loại giống thú?"</b></p>
+    <textarea placeholder="Nguyên sinh vật phần lớn là sinh vật đơn bào nhân thực sống trong nước..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được đặc điểm chung</label>
+    <label class="chk"><input type="checkbox">Cho ví dụ loại giống thực vật & động vật</label>
+    <label class="chk"><input type="checkbox">Nêu 1 vai trò lợi và 1 loại gây bệnh</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Nguyên sinh vật phần lớn là sinh vật đơn bào nhân thực, sống trong nước. Có loại giống thực vật vì có diệp lục và quang hợp được, như tảo; có loại giống động vật vì biết di chuyển và bắt mồi, như trùng giày, trùng biến hình. Chúng có lợi vì làm thức ăn cho cá tôm và tạo oxygen, nhưng một số như trùng sốt rét, trùng kiết lị lại gây bệnh cho người."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NGUYÊN SINH VẬT</div>
+    <div class="branches">
+      <div class="br"><b>🔬 Đặc điểm</b><br>Đơn bào nhân thực, sống dưới nước</div>
+      <div class="br"><b>🌿 Giống thực vật</b><br>Tảo — quang hợp</div>
+      <div class="br"><b>🦠 Giống động vật</b><br>Trùng giày, trùng roi</div>
+      <div class="br"><b>⚖️ Vai trò</b><br>Thức ăn / một số gây bệnh</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="6" onclick="setDone(6)">✔ Đánh dấu hoàn thành Bài 30</button>
+  <div class="navbtns"><button onclick="show(5)">← Bài trước</button><button onclick="show(7)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 31 ============ -->
+<section class="lesson" id="lesson-7">
+  <div class="lhead">
+    <div class="big-emo">🔭</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 31</div>
+    <h1>Thực hành: Quan sát nguyên sinh vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Cùng một giọt nước ao, nhưng lần này ta không chỉ tìm những con biết bơi — mà còn tìm cả những "chấm xanh" biết ăn ánh nắng. Đó là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Tảo</b>! Bên cạnh trùng roi, trùng giày biết bơi, trong nước ao còn có tảo màu xanh biết quang hợp. Một giọt nước chứa cả "động vật tí hon" lẫn "thực vật tí hon".</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & chuẩn bị</h2>
+    <p><b>Mục tiêu:</b> quan sát được một số <b>nguyên sinh vật</b> (trùng roi, trùng giày, tảo) và nhận ra sự khác nhau giữa loại biết di chuyển và loại quang hợp.</p>
+    <p><b>Mẫu vật:</b> nước ao/hồ có váng xanh, hoặc nước ngâm rơm để vài ngày (nhiều trùng giày); nước có tảo (váng xanh trên mặt nước).</p>
+    <p><b>Dụng cụ:</b> kính hiển vi, lam kính, lamen, ống nhỏ giọt.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Soi giọt nước ao giống như <b>bật đèn nhìn vào một hồ bơi ban đêm</b>: chỗ thì có "vận động viên" đang bơi (trùng giày, trùng roi), chỗ thì có "bè rong xanh" trôi lững lờ (tảo). Cả một hệ sinh thái trong một giọt nước.</p>
+  </div>
+
+  <div class="card">
+    <h2>📋 Các bước tiến hành</h2>
+    <ol>
+      <li>Hút <b>một giọt nước</b> chỗ có váng/cặn, nhỏ lên lam kính.</li>
+      <li>Đậy lamen nhẹ (nghiêng, tránh bọt khí).</li>
+      <li>Soi kính từ vật kính nhỏ, lấy nét.</li>
+      <li>Tìm <b>chấm di chuyển</b> (trùng roi, trùng giày) và <b>chấm/đám xanh</b> đứng yên hơn (tảo).</li>
+      <li>Vẽ và ghi lại hình dạng những gì quan sát được.</li>
+    </ol>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Kính hiển vi ảo: phân biệt tảo và trùng roi</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm "Soi" để thấy tảo (xanh, ít di chuyển) và trùng roi (bơi nhanh).</p>
+    <div style="text-align:center;margin-top:14px">
+      <div style="width:220px;height:220px;border-radius:50%;margin:0 auto;overflow:hidden;border:8px solid #333;background:#eef8f0">
+        <svg id="mic31" viewBox="0 0 220 220" style="width:100%;height:100%"></svg>
+      </div>
+      <button id="mic31btn" onclick="mic31go()" style="margin-top:10px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer">🔬 Soi kính</button>
+      <div class="readout" id="mic31txt" style="margin-top:8px;min-height:22px"></div>
+    </div>
+    <script>
+    (function(){
+      const svg=document.getElementById('mic31'),tx=document.getElementById('mic31txt'),btn=document.getElementById('mic31btn');
+      let timer=null,algae=[],flag=[];
+      function init(){algae=[];flag=[];
+        for(let i=0;i<6;i++)algae.push({x:30+Math.random()*160,y:30+Math.random()*160});
+        for(let i=0;i<3;i++)flag.push({x:40+Math.random()*140,y:40+Math.random()*140,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4});}
+      function render(){let s='';
+        algae.forEach(a=>{s+=`<circle cx="${a.x}" cy="${a.y}" r="7" fill="#3fae57" stroke="#2f7a3f" stroke-width="1.5"/>`;});
+        flag.forEach(f=>{s+=`<g transform="translate(${f.x},${f.y})"><ellipse rx="10" ry="6" fill="#cfe8b0" stroke="#7aa63c" stroke-width="1.5"/><line x1="10" y1="0" x2="22" y2="0" stroke="#7aa63c" stroke-width="1.5"/></g>`;});
+        svg.innerHTML=s;}
+      function step(){flag.forEach(f=>{f.x+=f.vx;f.y+=f.vy;if(f.x<18||f.x>202)f.vx*=-1;if(f.y<18||f.y>202)f.vy*=-1;});render();}
+      window.mic31go=function(){if(timer){clearInterval(timer);timer=null;btn.textContent='🔬 Soi kính';svg.innerHTML='';tx.textContent='';return;}
+        init();render();tx.innerHTML='🟢 <b>Tảo</b> (chấm xanh, gần như đứng yên) · 🟩 <b>Trùng roi</b> (có đuôi, bơi nhanh).';
+        btn.textContent='⏸ Dừng';timer=setInterval(step,60);};
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Váng xanh trên ao chính là <b>tảo</b> — nhìn được cả bằng mắt thường khi chúng quá nhiều.</li>
+      <li>Người nuôi cá thường giữ ít tảo trong ao vì đó là <b>thức ăn tự nhiên</b> cho cá con.</li>
+      <li>Ghi chép, vẽ lại là kỹ năng quan trọng của nhà khoa học khi quan sát thiên nhiên.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lưu ý khi thực hành</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Lấy nước máy sạch để tìm nguyên sinh vật.</div>
+      <div class="right"><b>Đúng:</b> Dùng <b>nước ao có váng/cặn</b> hoặc nước ngâm rơm mới có nhiều nguyên sinh vật.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Nhầm bọt khí với sinh vật.</div>
+      <div class="right"><b>Đúng:</b> Bọt khí tròn đều, <b>không di chuyển có hướng</b>; sinh vật thì bơi và có hình dạng riêng.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Mẫu nào nhiều nguyên sinh vật để quan sát?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nước ao có váng xanh hoặc nước ngâm rơm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nước lọc tinh khiết</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nước sôi</button>
+      <div class="exp-a">Nước ao có váng chứa nhiều tảo, trùng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Khi soi, "chấm xanh gần như đứng yên" thường là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tảo (quang hợp)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Trùng giày</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bọt khí</button>
+      <div class="exp-a">Tảo có màu xanh, ít di chuyển.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. "Chấm bơi nhanh, có đuôi" khả năng là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Trùng roi / trùng giày</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hạt cát</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tinh thể muối</button>
+      <div class="exp-a">Trùng roi, trùng giày biết di chuyển.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vì sao bắt đầu soi từ vật kính nhỏ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Để dễ tìm và lấy nét trước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì vật kính lớn bị hỏng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có lí do</button>
+      <div class="exp-a">Bội giác nhỏ giúp tìm và lấy nét dễ.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Sau khi quan sát, nhà khoa học nhí nên?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vẽ và ghi lại hình dạng quan sát được</button>
+      <button class="opt" onclick="answer(this,this,'0')">Uống giọt nước ao</button>
+      <button class="opt" onclick="answer(this,this,'0')">Bỏ qua, không ghi gì</button>
+      <div class="exp-a">Ghi chép giúp lưu lại kết quả quan sát.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Làm sao phân biệt tảo với trùng roi khi soi kính?"</b></p>
+    <textarea placeholder="Tảo có màu xanh và gần như đứng yên, còn trùng roi thì..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu được nguồn mẫu quan sát</label>
+    <label class="chk"><input type="checkbox">Phân biệt tảo và trùng roi khi soi</label>
+    <label class="chk"><input type="checkbox">Nhớ ghi chép kết quả</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mình lấy một giọt nước ao có váng xanh, nhỏ lên lam kính, đậy lamen rồi soi kính từ vật kính nhỏ. Tảo thì có màu xanh và gần như đứng yên vì nó quang hợp giống cây. Trùng roi, trùng giày thì bơi nhanh và có hình dạng riêng, có đuôi hoặc lông để di chuyển. Sau khi quan sát mình vẽ lại và ghi chép để nhớ."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">QUAN SÁT NGUYÊN SINH VẬT</div>
+    <div class="branches">
+      <div class="br"><b>💧 Mẫu</b><br>Nước ao có váng xanh</div>
+      <div class="br"><b>🟢 Tảo</b><br>Xanh, ít di chuyển</div>
+      <div class="br"><b>🦠 Trùng roi/giày</b><br>Bơi nhanh, có đuôi/lông</div>
+      <div class="br"><b>✏️ Ghi chép</b><br>Vẽ lại hình quan sát</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="7" onclick="setDone(7)">✔ Đánh dấu hoàn thành Bài 31</button>
+  <div class="navbtns"><button onclick="show(6)">← Bài trước</button><button onclick="show(8)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 32 ============ -->
+<section class="lesson" id="lesson-8">
+  <div class="lhead">
+    <div class="big-emo">🍄</div>
+    <div class="eyebrow">CHẶNG 7 · BÀI 32</div>
+    <h1>Nấm</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Nấm mọc từ đất, có "thân", có "mũ" — trông rất giống cây. Nhưng vì sao nấm KHÔNG phải là thực vật?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vì nấm <b>không có diệp lục</b> nên không tự quang hợp làm thức ăn như cây. Nấm phải <b>"ăn nhờ"</b> chất từ xác sinh vật hoặc vật chủ. Vì thế nấm được xếp vào <b>giới Nấm riêng</b>.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Nấm là gì?</h2>
+    <p><span class="term">Nấm</span> là sinh vật <b>nhân thực</b>, <b>không có diệp lục</b> nên <b>không quang hợp</b>. Nấm sống <b>dị dưỡng</b> — lấy chất dinh dưỡng từ nguồn khác:</p>
+    <ul>
+      <li>🍂 <b>Hoại sinh:</b> phân hủy xác sinh vật, lá mục (nấm mốc, nhiều nấm mũ).</li>
+      <li>🐛 <b>Ký sinh:</b> sống bám gây hại vật chủ (nấm gây bệnh da, bệnh cây).</li>
+      <li>🤝 <b>Cộng sinh:</b> sống cùng có lợi với sinh vật khác.</li>
+    </ul>
+    <p><b>Các dạng nấm:</b></p>
+    <ul>
+      <li>🍞 <b>Nấm men:</b> đơn bào (dùng làm bánh mì, lên men rượu).</li>
+      <li>🍃 <b>Nấm mốc:</b> dạng sợi (mốc xanh trên bánh mì, cam hỏng).</li>
+      <li>🍄 <b>Nấm lớn (nấm mũ):</b> nấm rơm, nấm hương, nấm sò...</li>
+    </ul>
+    <p><b>Vai trò:</b> làm <b>thực phẩm</b>, làm <b>men</b> (bánh mì, rượu), <b>phân hủy</b> làm sạch môi trường, làm <b>thuốc</b> (penicillin). Có hại: <b>nấm mốc</b> làm hỏng thức ăn, <b>nấm độc</b> gây ngộ độc, một số gây <b>bệnh</b>.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Nấm giống như <b>"đầu bếp ăn nhờ" của thiên nhiên</b>: nó không tự "trồng rau nấu cơm" như cây (không quang hợp), mà đến "ăn ké" ở xác lá mục, bánh mì cũ — và trong lúc ăn, nó dọn dẹp giúp thiên nhiên phân hủy rác.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Nấm này có lợi hay có hại?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra.</p>
+    <div id="g32" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🍄 Nấm rơm, nấm hương",v:"✅ Có lợi (thực phẩm)"},
+        {t:"🍞 Nấm men làm bánh mì",v:"✅ Có lợi (làm men)"},
+        {t:"🟢 Nấm mốc trên cơm thiu",v:"❌ Có hại (làm hỏng thức ăn)"},
+        {t:"☠️ Nấm độc trong rừng",v:"❌ Có hại (gây ngộ độc)"},
+        {t:"💊 Nấm sản xuất penicillin",v:"✅ Có lợi (làm thuốc)"},
+        {t:"🦶 Nấm gây nước ăn chân",v:"❌ Có hại (gây bệnh)"}
+      ];
+      const box=document.getElementById('g32');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b><br>'+x.v;};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Bữa ăn có <b>nấm rơm, nấm hương</b> — thực phẩm giàu dinh dưỡng.</li>
+      <li><b>Bánh mì nở xốp</b> nhờ nấm men sinh khí khi ủ bột.</li>
+      <li>Cam, bánh để lâu bị <b>mốc xanh</b> — không nên ăn.</li>
+      <li>⚠️ <b>Tuyệt đối không tự hái nấm lạ</b> trong rừng để ăn — nhiều nấm độc rất nguy hiểm!</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Nuôi nấm mốc (an toàn)</h3>
+    <p class="need">Cần: 1 lát bánh mì, 1 túi zip, vài giọt nước.</p>
+    <ol>
+      <li>Nhúng ẩm nhẹ lát bánh, cho vào túi kín, để nơi ấm tối vài ngày.</li>
+      <li>Quan sát các <b>đốm mốc xanh/trắng</b> mọc thành sợi trên bánh — đó là nấm mốc.</li>
+      <li>⚠️ Chỉ quan sát qua túi kín, <b>không mở ra ngửi</b> và bỏ đi sau khi xong. Kết luận: nấm mốc phát triển nơi ẩm ấm.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nấm là thực vật."</div>
+      <div class="right"><b>Đúng:</b> Nấm <b>không có diệp lục</b>, không quang hợp, sống dị dưỡng → thuộc <b>giới Nấm</b> riêng.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Nấm nào nhìn đẹp thì ăn được."</div>
+      <div class="right"><b>Đúng:</b> Nhiều <b>nấm độc lại rất đẹp</b>. Chỉ ăn nấm rõ nguồn gốc; không hái nấm dại.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Vì sao nấm không phải thực vật?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì nấm không có diệp lục, không quang hợp</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì nấm không mọc từ đất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì nấm biết đi</button>
+      <div class="exp-a">Không có diệp lục nên nấm sống dị dưỡng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Nấm lấy chất dinh dưỡng bằng cách?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Quang hợp như cây</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Dị dưỡng (hoại sinh, ký sinh, cộng sinh)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Uống nước lã là đủ</button>
+      <div class="exp-a">Nấm sống dị dưỡng, lấy chất từ nguồn khác.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Bánh mì nở xốp là nhờ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nấm men</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nấm độc</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vi khuẩn lao</button>
+      <div class="exp-a">Nấm men lên men làm bột nở.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Việc nào an toàn với nấm?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Chỉ ăn nấm rõ nguồn gốc, không hái nấm dại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hái mọi nấm đẹp trong rừng để ăn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ăn cả thức ăn đã mốc</button>
+      <div class="exp-a">Không tự hái nấm dại vì có thể là nấm độc.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vai trò có lợi của nấm là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Làm thực phẩm, làm men, phân hủy, làm thuốc</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ toàn gây hại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có tác dụng gì</button>
+      <div class="exp-a">Nấm có nhiều vai trò có lợi quan trọng.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Nấm khác cây ở điểm cốt lõi nào?"</b></p>
+    <textarea placeholder="Nấm không có diệp lục nên không thể..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được nấm không quang hợp, sống dị dưỡng</label>
+    <label class="chk"><input type="checkbox">Kể được các dạng nấm (men, mốc, nấm mũ)</label>
+    <label class="chk"><input type="checkbox">Nêu 1 lợi ích và 1 tác hại</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Điểm cốt lõi là nấm không có diệp lục nên không quang hợp tự làm thức ăn như cây. Thay vào đó nấm sống dị dưỡng, lấy chất từ xác lá mục (hoại sinh) hoặc vật chủ (ký sinh). Nấm có nhiều dạng: nấm men làm bánh mì, nấm mốc dạng sợi, nấm mũ như nấm rơm. Nấm có lợi khi làm thực phẩm, men, thuốc và phân hủy rác; có hại khi làm mốc thức ăn hoặc là nấm độc."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">NẤM</div>
+    <div class="branches">
+      <div class="br"><b>🚫 Không diệp lục</b><br>Không quang hợp, dị dưỡng</div>
+      <div class="br"><b>🍞🍃🍄 Dạng</b><br>Men · mốc · nấm mũ</div>
+      <div class="br"><b>✅ Có lợi</b><br>Thực phẩm, men, thuốc, phân hủy</div>
+      <div class="br"><b>❌ Có hại</b><br>Mốc hỏng đồ ăn, nấm độc</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="8" onclick="setDone(8)">✔ Đánh dấu hoàn thành Bài 32</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">✅ Xong Phần A của Chặng 7!</h2>
+    <p>Em đã học <b>phân loại sinh vật, khóa lưỡng phân, vi khuẩn, virus, nguyên sinh vật và nấm</b> (Bài 25–32). Phần B tiếp theo sẽ khám phá <b>thực vật, động vật và đa dạng sinh học</b>!</p>
+    <a href="chuong-07b.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">📘 Sang Phần B (Bài 33–39) →</a>
+    <div style="margin-top:10px"><a href="index.html" style="color:var(--c-deep);font-weight:600;font-size:.9rem">← Về bản đồ</a></div>
+  </div>
+
+  <div class="navbtns"><button onclick="show(7)">← Bài trước</button><button onclick="location.href='chuong-07b.html'">Phần B →</button></div>
+</section>
+
+</div>
+
+<script>
+const CH=7, NB=8;
+const titles=["Bài 25","Bài 26","Bài 27","Bài 28","Bài 29","Bài 30","Bài 31","Bài 32"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+function key(b){return 'c'+CH+'b'+b}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>

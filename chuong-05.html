@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 5: Tế bào · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#4a9d5b; --c-deep:#367043; --c-soft:#e7f5ea;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/4 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<!-- ============ BÀI 18 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">🔬</div>
+    <div class="eyebrow">CHẶNG 5 · BÀI 18</div>
+    <h1>Tế bào – đơn vị cơ bản của sự sống</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Ngôi nhà xây từ những viên gạch. Vậy cơ thể em, cái cây, con mèo... được "xây" từ những "viên gạch" nào?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Từ <b>tế bào</b>! Mọi cơ thể sống đều được tạo nên từ những "viên gạch sự sống" tí hon gọi là tế bào. Chúng nhỏ đến mức mắt thường không thấy — phải nhìn qua kính hiển vi.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Tế bào là gì?</h2>
+    <p><span class="term">Tế bào</span> là <b>đơn vị cấu trúc và chức năng nhỏ nhất</b> của cơ thể sống. Nghĩa là:</p>
+    <ul>
+      <li>🧱 <b>Đơn vị cấu trúc:</b> mọi sinh vật đều được tạo nên từ tế bào (như nhà xây từ gạch).</li>
+      <li>⚙️ <b>Đơn vị chức năng:</b> mọi hoạt động sống (ăn, thở, lớn lên...) đều diễn ra trong tế bào.</li>
+    </ul>
+    <p>Tế bào <b>rất nhỏ</b>, thường chỉ vài phần nghìn milimét, nên phải quan sát bằng <b>kính hiển vi</b> (nhớ Bài 4 nhé!). Một số ít tế bào lớn nhìn được bằng mắt (lòng đỏ trứng gà là một tế bào).</p>
+    <p><b>Hình dạng và kích thước tế bào rất đa dạng:</b> tế bào thần kinh dài như sợi dây, tế bào máu tròn dẹt, vi khuẩn cực nhỏ. Mỗi loại có hình phù hợp với việc nó làm.</p>
+    <p>Theo số lượng tế bào, cơ thể chia làm:</p>
+    <ul>
+      <li>🦠 <b>Cơ thể đơn bào:</b> chỉ gồm <b>một tế bào</b> (vi khuẩn, trùng roi).</li>
+      <li>🐘 <b>Cơ thể đa bào:</b> gồm <b>rất nhiều tế bào</b> (cây, con vật, con người).</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Tế bào giống như <b>viên gạch LEGO của sự sống</b>: một mô hình LEGO lớn (cơ thể) ghép từ hàng nghìn viên nhỏ (tế bào). Có viên dài, viên vuông, viên tròn — mỗi loại một việc — nhưng tất cả cùng tạo nên một khối hoàn chỉnh.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Thứ này có được tạo từ tế bào không?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra.</p>
+    <div id="g18" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🐕 Con chó",v:"CÓ",e:"Vật sống → tạo từ rất nhiều tế bào (đa bào)."},
+        {t:"🪨 Hòn đá",v:"KHÔNG",e:"Vật không sống → không có tế bào."},
+        {t:"🌵 Cây xương rồng",v:"CÓ",e:"Thực vật sống → nhiều tế bào."},
+        {t:"🤖 Robot",v:"KHÔNG",e:"Máy móc, không phải vật sống."},
+        {t:"🦠 Vi khuẩn",v:"CÓ",e:"Là một cơ thể đơn bào — chính là 1 tế bào!"},
+        {t:"💧 Giọt nước",v:"KHÔNG",e:"Là chất, không phải sinh vật."}
+      ];
+      const box=document.getElementById('g18');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='150px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.v+'<br><small style="font-weight:400">'+x.e+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Khi em bị đứt tay rồi <b>lành lại</b>, đó là các tế bào da mới được tạo ra.</li>
+      <li><b>Lòng đỏ trứng gà</b> thực chất là một tế bào khổng lồ — nhìn được bằng mắt thường!</li>
+      <li>Sữa chua, dưa muối lên men được là nhờ <b>vi khuẩn</b> (cơ thể đơn bào).</li>
+      <li>Em <b>lớn lên</b> mỗi năm vì số tế bào trong cơ thể tăng lên.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: "Tế bào" khổng lồ của quả cà chua</h3>
+    <p class="need">Cần: 1 quả cà chua chín, 1 thìa, 1 tờ giấy trắng, kính lúp (nếu có).</p>
+    <ol>
+      <li>Bổ đôi cà chua, dùng thìa nạo phần thịt mọng nước ra giấy.</li>
+      <li>Quan sát (dùng kính lúp): thấy những <b>hạt mọng trong suốt</b> li ti — đó là các tế bào thịt quả cà chua, loại tế bào khá to nên dễ thấy.</li>
+      <li>Kết luận: quả cà chua được tạo từ vô số tế bào ghép lại.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Tế bào chỉ có ở người và động vật."</div>
+      <div class="right"><b>Đúng:</b> <b>Mọi sinh vật</b> đều có tế bào — cây cối, nấm, vi khuẩn cũng vậy.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Tế bào nào cũng nhỏ như nhau và cùng hình dạng."</div>
+      <div class="right"><b>Đúng:</b> Tế bào <b>đa dạng</b> về hình dạng và kích thước, phù hợp với chức năng riêng của chúng.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Tế bào là gì?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đơn vị cấu trúc và chức năng nhỏ nhất của cơ thể sống</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một loại vật liệu xây nhà</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một loại năng lượng</button>
+      <div class="exp-a">Tế bào là "viên gạch" nhỏ nhất tạo nên sự sống.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Muốn quan sát hầu hết tế bào, ta cần dùng?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Mắt thường</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Kính hiển vi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cái cân</button>
+      <div class="exp-a">Tế bào rất nhỏ nên cần kính hiển vi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Cơ thể chỉ gồm một tế bào gọi là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cơ thể đơn bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cơ thể đa bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cơ thể vô bào</button>
+      <div class="exp-a">Đơn bào = một tế bào, ví dụ vi khuẩn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vật nào sau đây KHÔNG được tạo từ tế bào?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Cây bàng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Con cá</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hòn đá</button>
+      <div class="exp-a">Hòn đá không phải sinh vật nên không có tế bào.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Vì sao tế bào có nhiều hình dạng khác nhau?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Để phù hợp với chức năng riêng của mỗi loại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Do được cắt ngẫu nhiên</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì tất cả đều giống hệt nhau</button>
+      <div class="exp-a">Hình dạng tế bào gắn với công việc nó đảm nhận.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao nói tế bào là đơn vị cơ bản của sự sống?"</b></p>
+    <textarea placeholder="Vì mọi cơ thể sống đều được tạo từ... và mọi hoạt động sống đều..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được tế bào là đơn vị cấu trúc</label>
+    <label class="chk"><input type="checkbox">Nói được tế bào là đơn vị chức năng</label>
+    <label class="chk"><input type="checkbox">Phân biệt cơ thể đơn bào và đa bào</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Tế bào là đơn vị cơ bản của sự sống vì hai lẽ. Thứ nhất, mọi cơ thể sống đều được xây từ tế bào, giống như nhà xây từ gạch — đó là đơn vị cấu trúc. Thứ hai, mọi hoạt động sống như ăn, thở, lớn lên đều diễn ra bên trong tế bào — đó là đơn vị chức năng. Có sinh vật chỉ một tế bào (đơn bào như vi khuẩn), có sinh vật nhiều tế bào (đa bào như con người)."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">TẾ BÀO</div>
+    <div class="branches">
+      <div class="br"><b>🧱 Cấu trúc</b><br>Viên gạch của cơ thể</div>
+      <div class="br"><b>⚙️ Chức năng</b><br>Nơi diễn ra sự sống</div>
+      <div class="br"><b>🔬 Rất nhỏ</b><br>Cần kính hiển vi</div>
+      <div class="br"><b>🦠🐘 Số lượng</b><br>Đơn bào / đa bào</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 18</button>
+  <div class="navbtns"><button disabled>← Bài trước</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 19 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">🧫</div>
+    <div class="eyebrow">CHẶNG 5 · BÀI 19</div>
+    <h1>Cấu tạo và chức năng các thành phần của tế bào</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Một nhà máy có tường bao, khu sản xuất và phòng giám đốc điều khiển. Tế bào cũng có ba "khu" giống vậy. Đó là gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p><b>Màng tế bào</b> (tường bao — kiểm soát ra vào), <b>tế bào chất</b> (khu sản xuất — nơi làm việc) và <b>nhân</b> (phòng giám đốc — điều khiển mọi hoạt động). Tế bào là một "nhà máy sự sống" hoàn chỉnh!</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Ba thành phần chính</h2>
+    <p>Mọi tế bào đều có <b>3 thành phần cơ bản</b>:</p>
+    <ul>
+      <li>🛡️ <span class="term">Màng tế bào:</span> lớp bao bọc bên ngoài, <b>kiểm soát các chất đi vào và ra</b> khỏi tế bào.</li>
+      <li>🌊 <span class="term">Tế bào chất:</span> chất keo lỏng bên trong, là <b>nơi diễn ra phần lớn hoạt động sống</b>.</li>
+      <li>🎯 <span class="term">Nhân</span> (hoặc vùng nhân): trung tâm <b>điều khiển</b> mọi hoạt động và mang thông tin di truyền.</li>
+    </ul>
+    <p><b>Hai loại tế bào theo nhân:</b></p>
+    <ul>
+      <li><b>Tế bào nhân sơ:</b> chưa có nhân hoàn chỉnh (chỉ là <b>vùng nhân</b>) — ví dụ vi khuẩn. Nhỏ và đơn giản.</li>
+      <li><b>Tế bào nhân thực:</b> có <b>nhân hoàn chỉnh</b> (bao bởi màng nhân) — ở thực vật, động vật, nấm.</li>
+    </ul>
+    <p><b>Tế bào thực vật khác tế bào động vật:</b> tế bào thực vật có thêm <b>thành tế bào</b> (cứng, giúp giữ hình dạng), <b>lục lạp</b> (màu xanh, để quang hợp) và <b>không bào lớn</b>. Tế bào động vật thì không có ba thứ này.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Tế bào giống như một <b>quả trứng luộc trong túi</b>: cái túi bọc ngoài là <b>màng tế bào</b>; lòng trắng là <b>tế bào chất</b> nơi mọi thứ diễn ra; lòng đỏ ở giữa chỉ huy là <b>nhân</b>. Tế bào thực vật thì như trứng đựng trong <b>hộp cứng</b> (thành tế bào).</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Bấm vào từng bộ phận của tế bào</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm các vòng tròn để xem tên và chức năng.</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px">
+      <svg viewBox="0 0 220 200" style="width:220px">
+        <rect x="8" y="8" width="204" height="184" rx="22" fill="#eafaf0" stroke="#4a9d5b" stroke-width="4" style="cursor:pointer" onclick="c19('thanh')"/>
+        <ellipse cx="110" cy="100" rx="92" ry="80" fill="#d8f0e0" stroke="#66b878" stroke-width="5" style="cursor:pointer" onclick="c19('mang')"/>
+        <text x="110" y="45" text-anchor="middle" font-size="12" fill="#367043">tế bào chất</text>
+        <rect x="150" y="60" width="34" height="44" rx="8" fill="#a6e5c0" stroke="#4a9d5b" style="cursor:pointer" onclick="c19('luclap')"/>
+        <text x="167" y="86" text-anchor="middle" font-size="14">🟢</text>
+        <circle cx="95" cy="110" r="34" fill="#f6c945" stroke="#c99a1e" stroke-width="3" style="cursor:pointer" onclick="c19('nhan')"/>
+        <text x="95" y="116" text-anchor="middle" font-size="12" fill="#7a5e00">NHÂN</text>
+        <ellipse cx="60" cy="60" rx="20" ry="14" fill="#bfe7f5" stroke="#5bb6cf" style="cursor:pointer" onclick="c19('khongbao')"/>
+      </svg>
+      <div id="c19info" style="min-width:200px;font-weight:600;color:var(--c-deep)">👆 Bấm một bộ phận trên hình</div>
+    </div>
+    <script>
+    (function(){
+      const info={
+        thanh:['🧱 Thành tế bào','Lớp cứng ngoài cùng (chỉ có ở thực vật), giúp giữ hình dạng và nâng đỡ.'],
+        mang:['🛡️ Màng tế bào','Bao bọc tế bào, kiểm soát chất đi vào và ra.'],
+        nhan:['🎯 Nhân','Trung tâm điều khiển mọi hoạt động, chứa thông tin di truyền.'],
+        luclap:['🟢 Lục lạp','Chỉ có ở thực vật, chứa chất diệp lục màu xanh để quang hợp.'],
+        khongbao:['💧 Không bào','Túi chứa nước và chất; ở thực vật thường rất lớn.']
+      };
+      window.c19=function(k){const d=info[k];document.getElementById('c19info').innerHTML='<b>'+d[0]+'</b><br><span style="font-weight:400;color:var(--ink)">'+d[1]+'</span>';};
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Lá cây có màu <b>xanh</b> vì tế bào lá chứa nhiều <b>lục lạp</b>.</li>
+      <li>Rau để lâu bị <b>héo</b> vì tế bào mất nước, không bào xẹp lại.</li>
+      <li>Thân cây <b>cứng cáp</b> đứng thẳng nhờ <b>thành tế bào</b>.</li>
+      <li>Da người mềm mại vì tế bào động vật <b>không có thành tế bào</b> cứng.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Thử ngay tại nhà: Thấy màu của lục lạp</h3>
+    <p class="need">Cần: vài lá rau xanh (rau ngót, rau muống), 1 túi zip, một chút nước.</p>
+    <ol>
+      <li>Cho lá vào túi, thêm chút nước, bóp mạnh cho lá nát.</li>
+      <li>Quan sát: nước chuyển <b>màu xanh lục</b>.</li>
+      <li>Màu xanh đó là chất diệp lục thoát ra từ <b>lục lạp</b> trong tế bào lá — bộ phận giúp cây quang hợp.</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Tế bào thực vật và động vật giống hệt nhau."</div>
+      <div class="right"><b>Đúng:</b> Tế bào thực vật có thêm <b>thành tế bào, lục lạp và không bào lớn</b> mà tế bào động vật không có.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Vi khuẩn không có gì bên trong."</div>
+      <div class="right"><b>Đúng:</b> Vi khuẩn vẫn có màng, tế bào chất và <b>vùng nhân</b> — chỉ là nhân chưa hoàn chỉnh (nhân sơ).</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Bộ phận nào kiểm soát chất đi vào và ra khỏi tế bào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Màng tế bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhân</button>
+      <button class="opt" onclick="answer(this,this,'0')">Lục lạp</button>
+      <div class="exp-a">Màng tế bào như "cổng bảo vệ" kiểm soát ra vào.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. "Trung tâm điều khiển" của tế bào là?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Tế bào chất</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhân</button>
+      <button class="opt" onclick="answer(this,this,'0')">Màng tế bào</button>
+      <div class="exp-a">Nhân điều khiển hoạt động và chứa thông tin di truyền.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Bộ phận nào CHỈ có ở tế bào thực vật?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Thành tế bào và lục lạp</button>
+      <button class="opt" onclick="answer(this,this,'0')">Màng tế bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhân</button>
+      <div class="exp-a">Thành tế bào, lục lạp, không bào lớn là của thực vật.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vi khuẩn thuộc loại tế bào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhân sơ (chưa có nhân hoàn chỉnh)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhân thực</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có tế bào chất</button>
+      <div class="exp-a">Vi khuẩn là tế bào nhân sơ, chỉ có vùng nhân.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Lục lạp giúp cây làm gì?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Giữ hình dạng cứng cáp</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Quang hợp (nhờ chất diệp lục màu xanh)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Kiểm soát chất ra vào</button>
+      <div class="exp-a">Lục lạp chứa diệp lục, giúp cây quang hợp.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Tế bào có những bộ phận nào và mỗi bộ phận làm gì?"</b></p>
+    <textarea placeholder="Tế bào có màng để..., tế bào chất là nơi..., nhân để..."></textarea>
+    <label class="chk"><input type="checkbox">Kể đúng 3 thành phần chính và chức năng</label>
+    <label class="chk"><input type="checkbox">Nêu điểm khác của tế bào thực vật</label>
+    <label class="chk"><input type="checkbox">Phân biệt nhân sơ và nhân thực</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Tế bào có ba phần chính: màng tế bào bọc ngoài, kiểm soát chất ra vào; tế bào chất bên trong là nơi diễn ra các hoạt động sống; và nhân là trung tâm điều khiển. Tế bào thực vật có thêm thành tế bào cứng để giữ hình dạng, lục lạp màu xanh để quang hợp và không bào lớn. Vi khuẩn là tế bào nhân sơ vì nhân chưa hoàn chỉnh, còn tế bào thực vật và động vật là nhân thực."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">CẤU TẠO TẾ BÀO</div>
+    <div class="branches">
+      <div class="br"><b>🛡️ Màng</b><br>Kiểm soát ra vào</div>
+      <div class="br"><b>🌊 Tế bào chất</b><br>Nơi diễn ra sự sống</div>
+      <div class="br"><b>🎯 Nhân</b><br>Điều khiển</div>
+      <div class="br"><b>🌱 Thực vật thêm</b><br>Thành + lục lạp + không bào</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 19</button>
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button onclick="show(3)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 20 ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lhead">
+    <div class="big-emo">🌱</div>
+    <div class="eyebrow">CHẶNG 5 · BÀI 20</div>
+    <h1>Sự lớn lên và sinh sản của tế bào</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Lúc mới sinh em bé chỉ dài chừng 50cm, lớn lên thành người cao lớn. Cơ thể lấy "vật liệu" ở đâu để to ra như vậy?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Nhờ tế bào <b>lớn lên rồi phân chia</b> thành nhiều tế bào mới! Một tế bào tách thành hai, hai thành bốn... Số tế bào tăng lên khiến cơ thể lớn dần. Đó là bí mật của sự lớn lên.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Lớn lên và phân chia</h2>
+    <p>Tế bào trải qua hai quá trình gắn liền nhau:</p>
+    <ul>
+      <li>📈 <span class="term">Sự lớn lên:</span> tế bào non <b>tăng dần kích thước</b> nhờ hấp thụ chất dinh dưỡng, đến một mức nhất định thì dừng.</li>
+      <li>✂️ <span class="term">Sự sinh sản (phân chia):</span> từ <b>một tế bào mẹ</b> tách thành <b>hai tế bào con</b> giống nó. Rồi mỗi tế bào con lại lớn lên và phân chia tiếp.</li>
+    </ul>
+    <p>Cứ thế: <b>1 → 2 → 4 → 8 → 16...</b> tế bào. Số lượng tăng nhanh khiến cơ thể lớn lên.</p>
+    <p><b>Ý nghĩa của sự phân chia tế bào:</b></p>
+    <ul>
+      <li>Giúp cơ thể <b>lớn lên</b>.</li>
+      <li><b>Thay thế</b> các tế bào già, chết hoặc bị tổn thương (như khi da lành vết thương).</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Tế bào phân chia giống như <b>nhân bản bánh mì thần kỳ</b>: một ổ bánh lớn đủ mức thì tự tách thành hai ổ giống hệt; hai ổ lại lớn lên rồi tách thành bốn... Chẳng mấy chốc từ một ổ đã thành cả một tiệm bánh (cơ thể).</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Mô phỏng: bấm để tế bào phân chia</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Mỗi lần bấm, số tế bào nhân đôi.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div class="readout" id="d20count" style="font-size:1.4rem">1 tế bào</div>
+      <div id="d20round" style="color:var(--ink-soft);font-weight:600">Lần phân chia: 0</div>
+      <div id="d20box" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:360px;margin:14px auto;min-height:40px"></div>
+      <div>
+        <button onclick="d20div()" style="font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer;margin:4px">✂️ Phân chia</button>
+        <button onclick="d20reset()" style="font-family:'Baloo 2';font-weight:700;background:#eee;color:#555;border:none;padding:10px 20px;border-radius:12px;cursor:pointer;margin:4px">↺ Làm lại</button>
+      </div>
+    </div>
+    <script>
+    (function(){
+      let n=1,r=0;const box=document.getElementById('d20box'),
+        ct=document.getElementById('d20count'),rd=document.getElementById('d20round');
+      function render(){
+        ct.textContent=n+' tế bào';rd.textContent='Lần phân chia: '+r;
+        box.innerHTML='';const show=Math.min(n,64);
+        for(let i=0;i<show;i++){const s=document.createElement('span');s.textContent='🟢';s.style.fontSize='16px';box.appendChild(s);}
+        if(n>64){const s=document.createElement('span');s.textContent='…';s.style.fontWeight='700';box.appendChild(s);}
+      }
+      window.d20div=function(){if(r>=8){rd.textContent='Đã phân chia rất nhiều lần! Bấm Làm lại.';return;}n*=2;r++;render();};
+      window.d20reset=function(){n=1;r=0;render();};
+      render();
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Em <b>cao lên</b> mỗi năm vì tế bào xương, cơ phân chia thêm.</li>
+      <li>Vết trầy da <b>tự lành</b> vì tế bào da mới được sinh ra lấp chỗ trống.</li>
+      <li><b>Tóc, móng tay</b> dài ra nhờ tế bào ở gốc liên tục phân chia.</li>
+      <li>Hạt nảy mầm thành cây con cũng nhờ tế bào phân chia rất nhanh.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Cây lớn nhờ tế bào phân chia</h3>
+    <p class="need">Cần: vài hạt đậu xanh, bông gòn ẩm, 1 cái đĩa.</p>
+    <ol>
+      <li>Đặt hạt đậu lên bông gòn ẩm, để nơi thoáng, giữ ẩm mỗi ngày.</li>
+      <li>Sau 2–3 ngày hạt <b>nảy mầm</b>, rễ và mầm dài ra từng ngày.</li>
+      <li>Mầm dài ra chính là nhờ tế bào ở đầu rễ, đầu mầm <b>liên tục lớn lên và phân chia</b>. Em đang xem sự phân chia tế bào "phóng to"!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cơ thể lớn lên là do mỗi tế bào cứ to mãi ra."</div>
+      <div class="right"><b>Đúng:</b> Tế bào lớn đến mức nhất định thì <b>phân chia</b> thành nhiều tế bào. Cơ thể to lên chủ yếu do <b>số lượng tế bào tăng</b>.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Một tế bào mẹ chia thành nhiều tế bào khác nhau."</div>
+      <div class="right"><b>Đúng:</b> Một tế bào mẹ chia thành <b>hai tế bào con giống nó</b>.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Một tế bào mẹ phân chia tạo ra?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hai tế bào con</button>
+      <button class="opt" onclick="answer(this,this,'0')">Năm tế bào con</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không tế bào nào</button>
+      <div class="exp-a">1 tế bào mẹ → 2 tế bào con giống nó.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Sau 3 lần phân chia, từ 1 tế bào sẽ có?</div>
+      <button class="opt" onclick="answer(this,this,'0')">3 tế bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">6 tế bào</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">8 tế bào</button>
+      <div class="exp-a">1 → 2 → 4 → 8.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Cơ thể lớn lên chủ yếu là nhờ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Số lượng tế bào tăng lên</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mỗi tế bào to ra vô hạn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tế bào biến mất dần</button>
+      <div class="exp-a">Tế bào phân chia làm số lượng tăng → cơ thể lớn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Vết thương ngoài da lành lại là nhờ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tế bào da mới được sinh ra thay thế</button>
+      <button class="opt" onclick="answer(this,this,'0')">Da tự dán lại như keo</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có gì xảy ra</button>
+      <div class="exp-a">Tế bào phân chia để thay thế tế bào tổn thương.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Trước khi phân chia, tế bào cần?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Lớn lên đến kích thước nhất định</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nhỏ lại</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đổi màu</button>
+      <div class="exp-a">Tế bào lớn lên đủ mức rồi mới phân chia.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Vì sao cơ thể em lớn lên được?"</b> (dùng ý tế bào lớn lên và phân chia).</p>
+    <textarea placeholder="Cơ thể lớn lên vì các tế bào..."></textarea>
+    <label class="chk"><input type="checkbox">Nói được tế bào lớn lên rồi phân chia</label>
+    <label class="chk"><input type="checkbox">Nêu 1 mẹ → 2 con và dãy 1-2-4-8</label>
+    <label class="chk"><input type="checkbox">Nêu được ý nghĩa (lớn lên, thay thế)</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Cơ thể em lớn lên vì các tế bào lớn dần rồi phân chia. Một tế bào mẹ tách thành hai tế bào con giống hệt nó; hai con lớn lên lại chia thành bốn, rồi tám... Số tế bào cứ tăng lên nên cơ thể to ra. Việc phân chia còn giúp thay thế tế bào già hoặc bị thương, nhờ vậy vết trầy da mới lành lại được."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">LỚN LÊN & PHÂN CHIA</div>
+    <div class="branches">
+      <div class="br"><b>📈 Lớn lên</b><br>Tế bào tăng kích thước</div>
+      <div class="br"><b>✂️ Phân chia</b><br>1 mẹ → 2 con</div>
+      <div class="br"><b>🔢 Dãy số</b><br>1·2·4·8·16…</div>
+      <div class="br"><b>🎯 Ý nghĩa</b><br>Lớn lên & thay thế tế bào</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="3" onclick="setDone(3)">✔ Đánh dấu hoàn thành Bài 20</button>
+  <div class="navbtns"><button onclick="show(2)">← Bài trước</button><button onclick="show(4)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 21 ============ -->
+<section class="lesson" id="lesson-4">
+  <div class="lhead">
+    <div class="big-emo">🧪</div>
+    <div class="eyebrow">CHẶNG 5 · BÀI 21</div>
+    <h1>Thực hành: Quan sát và phân biệt một số loại tế bào</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Nhà khoa học nhí ơi, đã đến lúc tự tay nhìn thấy tế bào thật! Em có biết chỉ một lớp vảy hành mỏng cũng cho ta thấy cả "bức tường gạch" tế bào không?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Đúng vậy! Lớp màng mỏng bên trong vảy hành tây có các tế bào xếp đều như <b>viên gạch</b>, rất dễ nhìn dưới kính hiển vi. Đây là mẫu quan sát tế bào kinh điển của học sinh khắp thế giới.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & dụng cụ</h2>
+    <p><b>Mục tiêu:</b> làm được tiêu bản đơn giản và quan sát được <b>tế bào biểu bì vảy hành</b> (tế bào thực vật) dưới kính hiển vi; nhận ra hình dạng tế bào.</p>
+    <p><b>Dụng cụ – mẫu vật:</b> kính hiển vi, lam kính (phiến kính) và lamen (lá kính mỏng), kim mũi mác, ống nhỏ giọt, nước, dung dịch xanh methylen (nhuộm màu), củ hành tây.</p>
+    <p>💡 <b>Vì sao cần nhuộm màu?</b> Tế bào gần như trong suốt, khó thấy. Nhuộm xanh methylen giúp <b>nhân và ranh giới tế bào hiện rõ</b> hơn.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Làm tiêu bản giống như <b>ép một chiếc lá vào trang sách</b>: phải trải thật phẳng, mỏng, không nếp gấp thì mới nhìn rõ. Lớp vảy hành cũng phải mỏng và phẳng trên lam kính thì tế bào mới hiện lên đẹp.</p>
+  </div>
+
+  <div class="card">
+    <h2>📋 Các bước tiến hành</h2>
+    <ol>
+      <li><b>Tách mẫu:</b> bẻ một vảy hành, dùng kim mũi mác lột lấy <b>lớp màng mỏng trong suốt</b> ở mặt trong.</li>
+      <li><b>Đặt mẫu:</b> nhỏ 1 giọt nước lên lam kính, đặt lớp màng vào, <b>trải thật phẳng</b>.</li>
+      <li><b>Nhuộm màu:</b> nhỏ 1 giọt xanh methylen, chờ khoảng 1 phút cho ngấm.</li>
+      <li><b>Đậy lamen:</b> đặt nghiêng lamen rồi hạ từ từ để <b>tránh bọt khí</b>.</li>
+      <li><b>Quan sát:</b> đặt lên kính hiển vi, soi từ <b>vật kính nhỏ trước</b> (10×), lấy nét rồi chuyển sang bội giác lớn hơn.</li>
+    </ol>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Kính hiển vi ảo: chỉnh nét để thấy tế bào hành</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Kéo thanh trượt "lấy nét" đến khi ảnh rõ nhất.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div style="width:200px;height:200px;border-radius:50%;margin:0 auto;overflow:hidden;border:8px solid #333;background:#eaffea;position:relative">
+        <svg id="mic21" viewBox="0 0 200 200" style="width:100%;height:100%"></svg>
+      </div>
+      <div class="readout" id="mic21txt" style="margin-top:10px">Độ nét: 0%</div>
+      <input type="range" class="slider" id="mic21s" min="0" max="100" value="0" style="max-width:320px;margin-top:8px">
+    </div>
+    <script>
+    (function(){
+      const svg=document.getElementById('mic21'),s=document.getElementById('mic21s'),tx=document.getElementById('mic21txt');
+      // vẽ lưới tế bào hình viên gạch
+      let cells='';
+      for(let r=0;r<5;r++)for(let c=0;c<4;c++){
+        const x=c*50+(r%2?0:-12), y=r*42;
+        cells+=`<rect x="${x}" y="${y}" width="48" height="40" rx="10" fill="#dff3df" stroke="#5aa35a" stroke-width="2"/>`;
+        cells+=`<circle cx="${x+24}" cy="${y+20}" r="7" fill="#3f6fbf"/>`; // nhân
+      }
+      svg.innerHTML=cells;
+      function draw(){const v=+s.value;tx.textContent='Độ nét: '+v+'%';
+        const blur=(100-v)/100*6;svg.style.filter='blur('+blur+'px)';
+        if(v>=90)tx.innerHTML='Độ nét: '+v+'% ✅ Nhìn rõ các tế bào xếp như viên gạch, mỗi ô có 1 nhân xanh!';
+      }
+      s.oninput=draw;draw();
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Có thể quan sát thêm tế bào <b>thịt quả cà chua</b>, tế bào <b>biểu bì lá</b>.</li>
+      <li>Tế bào hành xếp <b>đều như tường gạch</b>, có thành tế bào rõ — đặc trưng tế bào thực vật.</li>
+      <li>Ở trường, các bạn thường reo lên khi lần đầu thấy tế bào thật — vì kiến thức trong sách bỗng "sống dậy" trước mắt.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lỗi thường gặp khi làm tiêu bản</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Đậy lamen thẳng đứng từ trên xuống.</div>
+      <div class="right"><b>Đúng:</b> Đặt <b>nghiêng rồi hạ từ từ</b> để không tạo bọt khí che tế bào.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Soi ngay bằng vật kính lớn nhất.</div>
+      <div class="right"><b>Đúng:</b> Bắt đầu từ <b>vật kính nhỏ (10×)</b> để dễ tìm và lấy nét, rồi mới tăng dần.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Mẫu vật kinh điển để quan sát tế bào thực vật trong bài này là?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Máu người</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Lớp màng mỏng vảy hành tây</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hòn sỏi</button>
+      <div class="exp-a">Biểu bì vảy hành là mẫu dễ quan sát tế bào thực vật.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Vì sao phải nhuộm xanh methylen?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Để nhân và tế bào hiện rõ hơn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để tế bào có mùi thơm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Để giết tế bào</button>
+      <div class="exp-a">Nhuộm màu giúp thấy rõ ranh giới và nhân.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Khi đậy lamen, nên?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đặt nghiêng và hạ từ từ để tránh bọt khí</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đập mạnh xuống</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thả rơi từ trên cao</button>
+      <div class="exp-a">Hạ nghiêng từ từ để không tạo bọt khí.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Nên bắt đầu quan sát bằng vật kính nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vật kính nhỏ (bội giác thấp) trước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vật kính lớn nhất trước</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không cần vật kính</button>
+      <div class="exp-a">Bắt đầu từ bội giác thấp để dễ lấy nét.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Tế bào biểu bì hành khi quan sát trông giống?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Các ô xếp đều như viên gạch, mỗi ô có nhân</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một khối đặc không có gì bên trong</button>
+      <button class="opt" onclick="answer(this,this,'0')">Những hạt tròn rời rạc như cát</button>
+      <div class="exp-a">Tế bào thực vật xếp đều, có thành tế bào và nhân.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Các bước làm tiêu bản và quan sát tế bào vảy hành"</b> như đang hướng dẫn một bạn khác.</p>
+    <textarea placeholder="Đầu tiên mình lột lớp màng mỏng của vảy hành, rồi..."></textarea>
+    <label class="chk"><input type="checkbox">Kể được các bước theo đúng thứ tự</label>
+    <label class="chk"><input type="checkbox">Giải thích vì sao nhuộm màu</label>
+    <label class="chk"><input type="checkbox">Nêu cách đậy lamen để tránh bọt khí</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Đầu tiên mình lột lớp màng mỏng ở mặt trong vảy hành. Nhỏ một giọt nước lên lam kính rồi đặt lớp màng vào, trải cho phẳng. Nhỏ một giọt xanh methylen để nhân và tế bào hiện rõ. Đặt lamen nghiêng rồi hạ từ từ để không có bọt khí. Cuối cùng soi kính hiển vi, bắt đầu từ vật kính nhỏ, lấy nét sẽ thấy các tế bào xếp đều như viên gạch, mỗi ô có một nhân."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">THỰC HÀNH QUAN SÁT TẾ BÀO</div>
+    <div class="branches">
+      <div class="br"><b>1️⃣ Tách mẫu</b><br>Lột màng vảy hành</div>
+      <div class="br"><b>2️⃣ Nhuộm</b><br>Xanh methylen cho rõ</div>
+      <div class="br"><b>3️⃣ Đậy lamen</b><br>Nghiêng, tránh bọt khí</div>
+      <div class="br"><b>4️⃣ Soi kính</b><br>Bội giác nhỏ → lớn</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="4" onclick="setDone(4)">✔ Đánh dấu hoàn thành Bài 21</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">🎉 Hoàn thành Chặng 5!</h2>
+    <p>Em đã khám phá <b>tế bào</b> — đơn vị cơ bản của sự sống: cấu tạo gồm màng, tế bào chất, nhân; tế bào <b>lớn lên và phân chia</b> để cơ thể lớn lên; và tự tay quan sát tế bào thật của vảy hành.</p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">← Về bản đồ chọn chặng tiếp theo</a>
+  </div>
+
+  <div class="navbtns"><button onclick="show(3)">← Bài trước</button><button disabled>Bài tiếp →</button></div>
+</section>
+
+</div>
+
+<script>
+const CH=5, NB=4;
+const titles=["Bài 18","Bài 19","Bài 20","Bài 21"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+function key(b){return 'c'+CH+'b'+b}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>

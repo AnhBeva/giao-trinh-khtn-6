@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chặng 6: Từ tế bào đến cơ thể · KHTN 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#2b2b3a; --ink-soft:#5c5c6e;
+    --line:#e7e2d3; --c:#d76a8f; --c-deep:#b44e70; --c-soft:#fbe9f0;
+    --shadow:0 10px 28px rgba(43,43,58,.12); --r:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--ink);line-height:1.6;
+    background:
+      linear-gradient(rgba(255,253,247,.93),rgba(255,253,247,.93)),
+      repeating-linear-gradient(0deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px),
+      repeating-linear-gradient(90deg,transparent,transparent 31px,#eef0e6 31px,#eef0e6 32px);
+    background-color:var(--paper)}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,247,.9);backdrop-filter:blur(8px);
+    border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:14px}
+  .topbar a.home{text-decoration:none;color:var(--c-deep);font-weight:700;font-family:'Baloo 2';white-space:nowrap}
+  .topbar .cprog{flex:1;height:9px;background:#f0eddf;border-radius:99px;overflow:hidden;max-width:340px}
+  .topbar .cprog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c-deep));width:0;transition:width .6s}
+  .topbar .cpt{font-size:.8rem;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+
+  /* LESSON NAV */
+  .lnav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:52px;z-index:40;
+    background:rgba(255,253,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .lnav button{flex:0 0 auto;font-family:'Baloo 2';font-weight:600;font-size:.85rem;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:12px;padding:7px 13px;
+    transition:.15s;position:relative}
+  .lnav button.active{background:var(--c);color:#fff;border-color:var(--c)}
+  .lnav button.done::after{content:"✓";position:absolute;top:-6px;right:-6px;background:#5ba83f;color:#fff;
+    width:17px;height:17px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+  .lesson{display:none}
+  .lesson.show{display:block;animation:fade .4s}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* LESSON HEADER */
+  .lhead{text-align:center;margin-bottom:26px}
+  .lhead .eyebrow{font-family:'Baloo 2';font-weight:700;color:var(--c-deep);font-size:.85rem;letter-spacing:.5px}
+  .lhead h1{font-family:'Baloo 2';font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:4px 0}
+  .lhead .big-emo{font-size:2.6rem}
+
+  /* SECTION CARDS */
+  .card{background:#fff;border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:22px 24px;margin:18px 0}
+  .card > h2{font-family:'Baloo 2';font-weight:700;font-size:1.22rem;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .card p{margin:10px 0}
+  .card ul,.card ol{margin:10px 0 10px 22px}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink);font-weight:700}
+  .hl{background:linear-gradient(transparent 55%,#ffe9a8 55%);padding:0 2px;font-weight:600}
+  .term{color:var(--c-deep);font-weight:700}
+
+  /* HOOK */
+  .hook{background:var(--c-soft);border:2px solid var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .hook .q{font-family:'Baloo 2';font-weight:700;font-size:1.15rem;color:var(--c-deep)}
+  .hook .reveal{margin-top:12px}
+  .hook details summary{cursor:pointer;font-weight:600;color:var(--c-deep);list-style:none}
+  .hook details summary::-webkit-details-marker{display:none}
+  .hook details summary::before{content:"👀 ";}
+  .hook details[open] summary::before{content:"💡 ";}
+  .hook details p{background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* ANALOGY */
+  .analogy{background:#fff6df;border:2px solid var(--gold,#f2b705);border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .analogy h3{font-family:'Baloo 2';font-weight:700;color:#c77f00;font-size:1.05rem}
+  .analogy .eq{font-size:1.05rem;font-weight:600;margin-top:6px}
+
+  /* LIFE */
+  .life li{list-style:none;position:relative;padding-left:30px;margin:9px 0}
+  .life li::before{content:"🇻🇳";position:absolute;left:0}
+
+  /* EXPERIMENT */
+  .exp{background:#eef8ee;border:2px solid #7cc16a;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .exp h3{font-family:'Baloo 2';font-weight:700;color:#3f8f2f}
+  .exp .need{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+  /* TRAP */
+  .trap{background:#fdeef0;border:2px solid #e58aa0;border-radius:var(--r);padding:18px 22px;margin:18px 0}
+  .trap h3{font-family:'Baloo 2';font-weight:700;color:#c43b6e}
+  .trap .row{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+  .trap .wrong{background:#fff;border-left:4px solid #e05a7a;padding:8px 12px;border-radius:8px;flex:1}
+  .trap .right{background:#fff;border-left:4px solid #5ba83f;padding:8px 12px;border-radius:8px;flex:1}
+
+  /* INTERACTIVE box */
+  .play{background:#f4f0ff;border:2px solid #9b8bd6;border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .play h3{font-family:'Baloo 2';font-weight:700;color:#6b4fc4;display:flex;gap:8px;align-items:center}
+
+  /* QUIZ */
+  .quiz .qitem{margin:16px 0;padding-bottom:6px}
+  .quiz .qq{font-weight:600;margin-bottom:10px}
+  .quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:12px;padding:10px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:.98rem;
+    color:var(--ink);transition:.12s}
+  .quiz .opt:hover{border-color:var(--c)}
+  .quiz .opt.correct{background:#eaf7e6;border-color:#5ba83f}
+  .quiz .opt.wrong{background:#fdecef;border-color:#e05a7a}
+  .quiz .opt:disabled{cursor:default}
+  .quiz .exp-a{font-size:.9rem;background:#f7f5ee;border-radius:10px;padding:9px 13px;margin-top:6px;
+    display:none;border-left:3px solid var(--c)}
+  .quiz .exp-a.show{display:block}
+  .quiz .score{font-family:'Baloo 2';font-weight:700;text-align:center;font-size:1.1rem;margin-top:14px;
+    padding:12px;border-radius:14px;background:var(--c-soft);display:none}
+  .quiz .score.show{display:block}
+
+  /* FEYNMAN */
+  .feyn{background:#eefaf9;border:2px dashed var(--c);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+  .feyn h3{font-family:'Baloo 2';font-weight:700;color:var(--c-deep)}
+  .feyn textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;
+    font-family:inherit;font-size:.98rem;margin:10px 0;resize:vertical}
+  .feyn textarea:focus{outline:none;border-color:var(--c)}
+  .feyn .chk{display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+  .feyn .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--c)}
+  .feyn .sample{margin-top:10px}
+  .feyn .sample summary{cursor:pointer;font-weight:600;color:var(--c-deep)}
+  .feyn .sample p{background:#fff;border-radius:10px;padding:11px 14px;margin-top:8px;border:1px dashed var(--c)}
+
+  /* MINDMAP */
+  .mind{text-align:center;margin:18px 0}
+  .mind .center{display:inline-block;font-family:'Baloo 2';font-weight:800;background:var(--c);color:#fff;
+    padding:10px 20px;border-radius:99px;font-size:1.1rem}
+  .mind .branches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+  .mind .br{background:#fff;border:2px solid var(--c);border-radius:14px;padding:12px 16px;max-width:220px;text-align:left}
+  .mind .br b{color:var(--c-deep);font-family:'Baloo 2'}
+
+  /* COMPLETE button */
+  .done-btn{display:block;width:100%;margin:26px 0 6px;font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    background:linear-gradient(90deg,var(--c),var(--c-deep));color:#fff;border:none;border-radius:16px;
+    padding:15px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.16);transition:.15s}
+  .done-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+  .done-btn.is-done{background:#5ba83f;box-shadow:0 6px 0 rgba(91,168,63,.35)}
+
+  .navbtns{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+  .navbtns button{font-family:'Baloo 2';font-weight:600;background:#fff;border:2px solid var(--c);
+    color:var(--c-deep);border-radius:12px;padding:10px 18px;cursor:pointer}
+  .navbtns button:disabled{opacity:.35;cursor:default}
+
+  /* small interactive helpers */
+  .slider{width:100%;accent-color:var(--c);height:6px}
+  .btn{font-family:'Baloo 2';font-weight:600;background:var(--c);color:#fff;border:none;border-radius:10px;
+    padding:8px 16px;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--c-deep);border:2px solid var(--c)}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px;
+    margin:4px;cursor:pointer;font-weight:600;user-select:none}
+  .pill.on{background:var(--c);color:#fff;border-color:var(--c)}
+  .readout{font-family:'Baloo 2';font-weight:800;font-size:1.4rem;color:var(--c-deep)}
+  @media(max-width:560px){.card{padding:18px 16px}.trap .row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="home" href="index.html">← Bản đồ</a>
+  <div class="cprog"><i id="cprog"></i></div>
+  <span class="cpt" id="cpt">0/3 bài</span>
+</div>
+
+<div class="lnav" id="lnav"></div>
+
+<div class="wrap" id="wrap">
+<!-- ============ BÀI 22 ============ -->
+<section class="lesson" id="lesson-1">
+  <div class="lhead">
+    <div class="big-emo">🌟</div>
+    <div class="eyebrow">CHẶNG 6 · BÀI 22</div>
+    <h1>Cơ thể sinh vật</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Con robot biết đi, biết nói, biết "nhìn". Vậy vì sao ta vẫn nói robot KHÔNG phải là một cơ thể sống, còn con kiến bé xíu thì lại LÀ?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vì cơ thể sống có những <b>dấu hiệu sống</b> mà robot không có: nó tự <b>ăn (trao đổi chất), lớn lên, sinh sản, cảm ứng</b> với môi trường. Con kiến làm được tất cả những điều đó — robot thì không.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Cơ thể và dấu hiệu sống</h2>
+    <p><span class="term">Cơ thể sinh vật</span> là một <b>cá thể sống</b> — có thể thực hiện đầy đủ các <b>hoạt động sống</b>:</p>
+    <ul>
+      <li>🍽️ <b>Trao đổi chất & chuyển hóa năng lượng:</b> lấy thức ăn, nước, khí; thải chất thải.</li>
+      <li>📈 <b>Sinh trưởng & phát triển:</b> lớn lên, thay đổi.</li>
+      <li>👶 <b>Sinh sản:</b> tạo ra thế hệ mới.</li>
+      <li>👀 <b>Cảm ứng:</b> phản ứng với môi trường (cây hướng về ánh sáng, ta rụt tay khi chạm nóng).</li>
+      <li>🏃 <b>Vận động</b> (nhiều sinh vật).</li>
+    </ul>
+    <p>Theo số lượng tế bào, cơ thể có hai kiểu:</p>
+    <ul>
+      <li>🦠 <b>Cơ thể đơn bào:</b> chỉ <b>một tế bào</b> nhưng làm được mọi hoạt động sống — trùng roi, trùng giày, vi khuẩn.</li>
+      <li>🐘 <b>Cơ thể đa bào:</b> gồm <b>nhiều tế bào</b> được <b>phân công</b> nhiệm vụ khác nhau — cây, con vật, con người.</li>
+    </ul>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Cơ thể đơn bào giống như một <b>người bán hàng rong tự làm hết</b>: vừa nấu, vừa bán, vừa thu tiền — tất cả một mình. Cơ thể đa bào giống như một <b>nhà hàng lớn</b>: người nấu, người bưng, người tính tiền — mỗi tế bào một việc, phối hợp nhịp nhàng.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Đây có phải cơ thể sống không?</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm mỗi thẻ để kiểm tra dấu hiệu sống.</p>
+    <div id="g22" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"></div>
+    <script>
+    (function(){
+      const d=[
+        {t:"🐜 Con kiến",v:"CÓ SỰ SỐNG",e:"Ăn, lớn lên, sinh sản, cảm ứng → cơ thể sống (đa bào)."},
+        {t:"🤖 Robot",v:"KHÔNG",e:"Chạy bằng máy, không tự lớn lên hay sinh sản."},
+        {t:"🌻 Cây hoa hướng dương",v:"CÓ SỰ SỐNG",e:"Quang hợp, lớn lên, hướng về ánh sáng (cảm ứng)."},
+        {t:"🚗 Ô tô",v:"KHÔNG",e:"Máy móc, không có dấu hiệu sống."},
+        {t:"🦠 Trùng giày",v:"CÓ SỰ SỐNG",e:"Cơ thể đơn bào — 1 tế bào làm mọi việc."},
+        {t:"☁️ Đám mây",v:"KHÔNG",e:"Chỉ là hơi nước, không phải sinh vật."}
+      ];
+      const box=document.getElementById('g22');
+      d.forEach(x=>{const c=document.createElement('div');
+        c.className='pill';c.style.flex='1 1 45%';c.style.minWidth='160px';c.textContent=x.t;
+        c.onclick=()=>{c.classList.add('on');c.innerHTML='<b>'+x.t+'</b> → '+x.v+'<br><small style="font-weight:400">'+x.e+'</small>';};
+        box.appendChild(c);});
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Cây trồng trong nhà <b>vươn về phía cửa sổ</b> — đó là cảm ứng với ánh sáng.</li>
+      <li>Em <b>rụt tay lại</b> khi chạm vật nóng — cảm ứng bảo vệ cơ thể.</li>
+      <li>Sữa chua làm từ <b>vi khuẩn</b> (cơ thể đơn bào) sinh sản rất nhanh.</li>
+      <li>Con gà con lớn thành gà mái rồi <b>đẻ trứng</b> — dấu hiệu sinh sản.</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Quan sát tại nhà: Cây có "cảm ứng" không?</h3>
+    <p class="need">Cần: 1 chậu cây nhỏ đặt gần cửa sổ, vài ngày quan sát.</p>
+    <ol>
+      <li>Đặt chậu cây cạnh cửa sổ (ánh sáng chỉ đến từ một phía).</li>
+      <li>Sau vài ngày, quan sát: ngọn và lá cây <b>nghiêng về phía cửa sổ</b>.</li>
+      <li>Xoay chậu ngược lại, vài ngày sau cây lại quay về phía sáng. Đó là <b>cảm ứng</b> — một dấu hiệu của cơ thể sống!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cứ chuyển động được là vật sống."</div>
+      <div class="right"><b>Đúng:</b> Xe, robot cũng chuyển động nhưng <b>không phải vật sống</b>. Vật sống phải có đủ dấu hiệu: trao đổi chất, lớn lên, sinh sản, cảm ứng.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cơ thể đơn bào thì không làm được nhiều việc."</div>
+      <div class="right"><b>Đúng:</b> Chỉ một tế bào nhưng cơ thể đơn bào vẫn <b>làm đủ mọi hoạt động sống</b> — ăn, di chuyển, sinh sản.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Đâu KHÔNG phải là dấu hiệu của cơ thể sống?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Lớn lên</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sinh sản</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Được sản xuất trong nhà máy</button>
+      <div class="exp-a">Sản xuất trong nhà máy là đặc điểm của máy móc.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Cây nghiêng về phía ánh sáng thể hiện dấu hiệu sống nào?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cảm ứng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sinh sản</button>
+      <button class="opt" onclick="answer(this,this,'0')">Trao đổi chất</button>
+      <div class="exp-a">Phản ứng với môi trường là cảm ứng.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Trùng giày là ví dụ của?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cơ thể đơn bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cơ thể đa bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vật không sống</button>
+      <div class="exp-a">Trùng giày chỉ gồm một tế bào → đơn bào.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Cơ thể đa bào khác đơn bào ở chỗ?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Có nhiều tế bào được phân công nhiệm vụ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có tế bào nào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Chỉ có đúng một tế bào</button>
+      <div class="exp-a">Đa bào gồm nhiều tế bào chuyên hóa, phối hợp.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Việc cơ thể lấy thức ăn, nước và thải chất thải gọi là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Trao đổi chất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cảm ứng</button>
+      <button class="opt" onclick="answer(this,this,'0')">Sinh sản</button>
+      <div class="exp-a">Lấy vào – thải ra là trao đổi chất.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Làm sao phân biệt một vật sống với một cái máy?"</b></p>
+    <textarea placeholder="Vật sống thì biết tự ăn, lớn lên..., còn máy móc thì..."></textarea>
+    <label class="chk"><input type="checkbox">Kể được ít nhất 3 dấu hiệu sống</label>
+    <label class="chk"><input type="checkbox">Giải thích vì sao robot không phải vật sống</label>
+    <label class="chk"><input type="checkbox">Phân biệt cơ thể đơn bào và đa bào</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Vật sống có những dấu hiệu mà máy móc không có: nó tự lấy thức ăn và thải chất thải (trao đổi chất), tự lớn lên, tự sinh sản ra con và biết phản ứng với môi trường (cảm ứng), như cây hướng về ánh sáng. Robot chạy được nhưng không tự lớn lên hay đẻ ra robot con, nên không phải vật sống. Cơ thể đơn bào chỉ một tế bào làm mọi việc, còn đa bào có nhiều tế bào phân công nhau."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">CƠ THỂ SINH VẬT</div>
+    <div class="branches">
+      <div class="br"><b>🍽️ Trao đổi chất</b><br>Lấy vào – thải ra</div>
+      <div class="br"><b>📈👶 Lớn lên & sinh sản</b><br>Phát triển, tạo thế hệ mới</div>
+      <div class="br"><b>👀 Cảm ứng</b><br>Phản ứng môi trường</div>
+      <div class="br"><b>🦠🐘 Đơn bào / đa bào</b><br>1 tế bào / nhiều tế bào</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="1" onclick="setDone(1)">✔ Đánh dấu hoàn thành Bài 22</button>
+  <div class="navbtns"><button disabled>← Bài trước</button><button onclick="show(2)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 23 ============ -->
+<section class="lesson" id="lesson-2">
+  <div class="lhead">
+    <div class="big-emo">🏗️</div>
+    <div class="eyebrow">CHẶNG 6 · BÀI 23</div>
+    <h1>Tổ chức cơ thể đa bào</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Nhiều viên gạch xếp thành bức tường, nhiều bức tường thành căn phòng, nhiều phòng thành ngôi nhà. Cơ thể em cũng được "xây" theo từng cấp như vậy. Bắt đầu từ đâu?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Bắt đầu từ <b>tế bào</b>! Nhiều tế bào giống nhau họp thành <b>mô</b>, nhiều mô thành <b>cơ quan</b>, nhiều cơ quan thành <b>hệ cơ quan</b>, và các hệ hợp thành <b>cơ thể</b>. Năm cấp bậc, từ nhỏ đến lớn.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Bản chất: Năm cấp tổ chức</h2>
+    <p>Cơ thể đa bào được tổ chức theo <b>5 cấp từ nhỏ đến lớn</b>:</p>
+    <ul>
+      <li>🔴 <span class="term">Tế bào:</span> đơn vị nhỏ nhất.</li>
+      <li>🟠 <span class="term">Mô:</span> nhóm <b>nhiều tế bào giống nhau</b> cùng làm một nhiệm vụ (mô cơ, mô biểu bì).</li>
+      <li>🟡 <span class="term">Cơ quan:</span> <b>nhiều mô</b> hợp lại làm một nhiệm vụ nhất định (tim, dạ dày, lá cây).</li>
+      <li>🟢 <span class="term">Hệ cơ quan:</span> <b>nhiều cơ quan</b> phối hợp thực hiện một chức năng lớn (hệ tiêu hóa, hệ tuần hoàn).</li>
+      <li>🔵 <span class="term">Cơ thể:</span> tất cả các hệ cơ quan cùng hoạt động nhịp nhàng tạo nên một sinh vật hoàn chỉnh.</li>
+    </ul>
+    <p><b>Ví dụ ở người:</b> tế bào cơ tim → mô cơ tim → tim (cơ quan) → hệ tuần hoàn → cơ thể.</p>
+    <p><b>Ví dụ ở cây:</b> tế bào → mô → lá (cơ quan) → hệ chồi (thân, lá) → cây.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Các cấp tổ chức giống như <b>xây từ chữ đến cả cuốn sách</b>: chữ cái (tế bào) → ghép thành từ (mô) → thành câu (cơ quan) → thành đoạn văn (hệ cơ quan) → thành cả cuốn sách (cơ thể). Mỗi cấp lớn hơn được tạo từ nhiều đơn vị của cấp nhỏ.</p>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Leo thang tổ chức cơ thể</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm "Lên cấp tiếp theo" để đi từ tế bào đến cơ thể.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div id="lad23" style="display:flex;flex-direction:column-reverse;gap:6px;max-width:340px;margin:0 auto"></div>
+      <div class="readout" id="lad23txt" style="margin-top:12px;min-height:24px"></div>
+      <div style="margin-top:8px">
+        <button onclick="lad23next()" style="font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer;margin:4px">⬆️ Lên cấp tiếp theo</button>
+        <button onclick="lad23reset()" style="font-family:'Baloo 2';font-weight:700;background:#eee;color:#555;border:none;padding:10px 20px;border-radius:12px;cursor:pointer;margin:4px">↺ Làm lại</button>
+      </div>
+    </div>
+    <script>
+    (function(){
+      const steps=[
+        {n:'🔴 Tế bào',d:'Ví dụ: tế bào cơ tim. Đơn vị nhỏ nhất.',c:'#e2574f'},
+        {n:'🟠 Mô',d:'Nhiều tế bào cơ tim giống nhau → mô cơ tim.',c:'#e58a3c'},
+        {n:'🟡 Cơ quan',d:'Các mô hợp thành tim.',c:'#e0b93c'},
+        {n:'🟢 Hệ cơ quan',d:'Tim + mạch máu → hệ tuần hoàn.',c:'#5aa35a'},
+        {n:'🔵 Cơ thể',d:'Các hệ phối hợp → cơ thể con người hoàn chỉnh!',c:'#3f6fbf'}
+      ];
+      let i=0;const lad=document.getElementById('lad23'),tx=document.getElementById('lad23txt');
+      function render(){lad.innerHTML='';for(let k=0;k<i;k++){const s=steps[k];
+        const div=document.createElement('div');
+        div.style.cssText='background:'+s.c+';color:#fff;font-family:Baloo 2;font-weight:700;padding:8px;border-radius:10px';
+        div.textContent=(k+1)+'. '+s.n;lad.appendChild(div);}
+        if(i>0)tx.innerHTML='<b>'+steps[i-1].n+':</b> '+steps[i-1].d;
+        else tx.textContent='Bấm nút để bắt đầu từ tế bào.';
+      }
+      window.lad23next=function(){if(i<steps.length){i++;render();}else{tx.textContent='🎉 Đã lên tới cơ thể hoàn chỉnh! Bấm Làm lại để thử lần nữa.';}};
+      window.lad23reset=function(){i=0;render();};
+      render();
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ cuộc sống</h2>
+    <ul>
+      <li>Khi em <b>chạy nhảy</b>: tế bào cơ → mô cơ → bắp chân (cơ quan) → hệ vận động phối hợp.</li>
+      <li>Khi ăn cơm: miệng, dạ dày, ruột (các cơ quan) cùng thuộc <b>hệ tiêu hóa</b>.</li>
+      <li>Chiếc <b>lá cây</b> là một cơ quan, gồm nhiều mô khác nhau.</li>
+      <li>Bác sĩ khám bệnh thường theo <b>từng hệ cơ quan</b> (hệ hô hấp, hệ tiêu hóa...).</li>
+    </ul>
+  </div>
+
+  <div class="exp">
+    <h3>🧪 Khám phá tại nhà: Tìm các cấp tổ chức trên bàn tay em</h3>
+    <p class="need">Cần: chính bàn tay của em!</p>
+    <ol>
+      <li>Nhìn da tay: da được tạo từ vô số <b>tế bào</b> da, họp thành <b>mô</b> biểu bì.</li>
+      <li>Cả bàn tay là một bộ phận có da, cơ, xương — nhiều <b>mô</b> hợp lại.</li>
+      <li>Bàn tay cử động được nhờ phối hợp cơ – xương – thần kinh, tức nhiều <b>cơ quan/hệ</b> làm việc cùng nhau trong <b>cơ thể</b> em. Từ tế bào đến cơ thể ngay trên tay mình!</li>
+    </ol>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Bẫy hiểu lầm</h3>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Mô và cơ quan là một."</div>
+      <div class="right"><b>Đúng:</b> <b>Mô</b> là nhóm tế bào giống nhau; <b>cơ quan</b> gồm nhiều mô khác nhau hợp lại (tim gồm mô cơ, mô liên kết...).</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Hiểu sai:</b> "Cơ thể đơn bào cũng có đủ 5 cấp tổ chức."</div>
+      <div class="right"><b>Đúng:</b> 5 cấp tổ chức là của <b>cơ thể đa bào</b>. Đơn bào chỉ có một tế bào nên không chia thành mô, cơ quan.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Thứ tự đúng từ nhỏ đến lớn là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cơ thể → Tế bào → Mô → Cơ quan</button>
+      <button class="opt" onclick="answer(this,this,'0')">Mô → Tế bào → Cơ thể</button>
+      <div class="exp-a">Đi từ tế bào nhỏ nhất lên đến cơ thể.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. "Mô" là gì?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nhóm nhiều tế bào giống nhau cùng làm một nhiệm vụ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một tế bào duy nhất</button>
+      <button class="opt" onclick="answer(this,this,'0')">Toàn bộ cơ thể</button>
+      <div class="exp-a">Mô = nhiều tế bào giống nhau, chung nhiệm vụ.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Tim thuộc cấp tổ chức nào?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Mô</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cơ quan</button>
+      <button class="opt" onclick="answer(this,this,'0')">Tế bào</button>
+      <div class="exp-a">Tim là một cơ quan (gồm nhiều mô).</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Tim và mạch máu cùng thuộc?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Hệ tuần hoàn</button>
+      <button class="opt" onclick="answer(this,this,'0')">Hệ tiêu hóa</button>
+      <button class="opt" onclick="answer(this,this,'0')">Một tế bào</button>
+      <div class="exp-a">Tim + mạch máu → hệ tuần hoàn.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Cấp tổ chức lớn nhất trong cơ thể đa bào là?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Tế bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Cơ quan</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Cơ thể</button>
+      <div class="exp-a">Cơ thể là cấp lớn nhất, gồm các hệ cơ quan.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Giải thích: <b>"Cơ thể được xây dựng từ tế bào lên đến cơ thể qua những cấp nào?"</b> (lấy ví dụ trái tim).</p>
+    <textarea placeholder="Nhỏ nhất là tế bào, nhiều tế bào giống nhau thành mô..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu đúng thứ tự 5 cấp tổ chức</label>
+    <label class="chk"><input type="checkbox">Phân biệt được mô và cơ quan</label>
+    <label class="chk"><input type="checkbox">Cho được ví dụ chuỗi (tim/lá)</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Cơ thể được xây theo năm cấp. Nhỏ nhất là tế bào. Nhiều tế bào cơ tim giống nhau họp thành mô cơ tim. Nhiều mô hợp lại thành trái tim — đó là cơ quan. Tim cùng mạch máu tạo thành hệ tuần hoàn. Cuối cùng, tất cả các hệ phối hợp thành cơ thể hoàn chỉnh. Ở cây cũng vậy: tế bào → mô → lá → hệ chồi → cây."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">TỔ CHỨC CƠ THỂ ĐA BÀO</div>
+    <div class="branches">
+      <div class="br"><b>🔴 Tế bào</b><br>Đơn vị nhỏ nhất</div>
+      <div class="br"><b>🟠 Mô</b><br>Tế bào giống nhau</div>
+      <div class="br"><b>🟡 Cơ quan</b><br>Nhiều mô hợp lại</div>
+      <div class="br"><b>🟢🔵 Hệ → Cơ thể</b><br>Các cơ quan phối hợp</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="2" onclick="setDone(2)">✔ Đánh dấu hoàn thành Bài 23</button>
+  <div class="navbtns"><button onclick="show(1)">← Bài trước</button><button onclick="show(3)">Bài tiếp →</button></div>
+</section>
+
+<!-- ============ BÀI 24 ============ -->
+<section class="lesson" id="lesson-3">
+  <div class="lhead">
+    <div class="big-emo">🦠</div>
+    <div class="eyebrow">CHẶNG 6 · BÀI 24</div>
+    <h1>Thực hành: Quan sát cơ thể đơn bào và đa bào</h1>
+  </div>
+
+  <div class="hook">
+    <div class="q">🎯 Chỉ một giọt nước ao tù trông có vẻ trong veo, nhưng dưới kính hiển vi lại là cả một "thế giới" nhộn nhịp. Trong đó có gì?</div>
+    <div class="reveal"><details><summary>Bấm để hé lộ</summary>
+      <p>Vô số <b>sinh vật đơn bào</b> đang bơi lội — như <b>trùng giày, trùng roi</b>! Chúng là cơ thể chỉ gồm một tế bào nhưng biết di chuyển, kiếm ăn. Một giọt nước là cả một đại dương tí hon.</p>
+    </details></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Mục tiêu & mẫu vật</h2>
+    <p><b>Mục tiêu:</b> quan sát được <b>cơ thể đơn bào</b> (trùng giày, trùng roi) và <b>cơ thể đa bào</b> để thấy sự khác nhau về số lượng tế bào.</p>
+    <p><b>Chuẩn bị mẫu đơn bào:</b> lấy <b>nước ao, hồ</b> chỗ có váng xanh, hoặc <b>ngâm rơm/cỏ khô trong nước vài ngày</b> — nước sẽ có nhiều trùng giày.</p>
+    <p><b>Mẫu đa bào:</b> có thể quan sát một sinh vật nhỏ nhìn thấy được bằng mắt (con giun, cây rêu, con bọ), hoặc tiêu bản lát mỏng.</p>
+    <p><b>Dụng cụ:</b> kính hiển vi, lam kính, lamen, ống nhỏ giọt.</p>
+  </div>
+
+  <div class="analogy">
+    <h3>🏆 Phép so sánh vàng</h3>
+    <p class="eq">Quan sát giọt nước ao giống như <b>dùng ống nhòm nhìn xuống một sân chơi từ trên cao</b>: thoạt nhìn chẳng thấy gì, nhưng khi "phóng to" (kính hiển vi) mới thấy vô số "người" tí hon đang chạy nhảy — chính là các sinh vật đơn bào.</p>
+  </div>
+
+  <div class="card">
+    <h2>📋 Các bước tiến hành</h2>
+    <ol>
+      <li>Dùng ống nhỏ giọt hút <b>một giọt nước ao</b> (chỗ có cặn/váng dễ có nhiều trùng).</li>
+      <li>Nhỏ giọt nước lên <b>lam kính</b>, đậy <b>lamen</b> nhẹ nhàng (nghiêng, tránh bọt khí).</li>
+      <li>Đặt lên kính hiển vi, soi từ <b>vật kính nhỏ</b>, lấy nét.</li>
+      <li>Tìm những <b>chấm nhỏ di chuyển</b> — đó là trùng giày, trùng roi (cơ thể đơn bào).</li>
+      <li>So sánh với mẫu <b>đa bào</b>: sinh vật lớn hơn, gồm nhiều tế bào.</li>
+    </ol>
+  </div>
+
+  <div class="play">
+    <h3>🎮 Kính hiển vi ảo: bắt trùng giày đang bơi</h3>
+    <p style="font-size:.92rem;color:var(--ink-soft)">Bấm "Soi" để xem các trùng giày di chuyển trong giọt nước.</p>
+    <div style="text-align:center;margin-top:14px">
+      <div style="width:220px;height:220px;border-radius:50%;margin:0 auto;overflow:hidden;border:8px solid #333;background:#eef8f0;position:relative">
+        <svg id="mic24" viewBox="0 0 220 220" style="width:100%;height:100%"></svg>
+      </div>
+      <div style="margin-top:10px">
+        <button id="mic24btn" onclick="mic24go()" style="font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;border:none;padding:10px 20px;border-radius:12px;cursor:pointer">🔬 Soi kính</button>
+      </div>
+      <div class="readout" id="mic24txt" style="margin-top:8px;min-height:22px"></div>
+    </div>
+    <script>
+    (function(){
+      const svg=document.getElementById('mic24'),tx=document.getElementById('mic24txt'),btn=document.getElementById('mic24btn');
+      let timer=null,critters=[];
+      function make(){critters=[];let s='';
+        for(let i=0;i<5;i++){const x=30+Math.random()*160,y=30+Math.random()*160;
+          critters.push({x,y,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,id:i});}
+        return s;}
+      function render(){let s='';critters.forEach(c=>{
+        s+=`<g transform="translate(${c.x},${c.y})"><ellipse cx="0" cy="0" rx="14" ry="8" fill="#a7d8b0" stroke="#4a9d5b" stroke-width="1.5"/><circle cx="0" cy="0" r="3" fill="#3f6fbf"/></g>`;});
+        svg.innerHTML=s;}
+      function step(){critters.forEach(c=>{c.x+=c.vx;c.y+=c.vy;
+        if(c.x<20||c.x>200)c.vx*=-1;if(c.y<20||c.y>200)c.vy*=-1;});render();}
+      window.mic24go=function(){if(timer){clearInterval(timer);timer=null;btn.textContent='🔬 Soi kính';tx.textContent='';svg.innerHTML='';return;}
+        make();render();tx.innerHTML='👀 Thấy <b>5 trùng giày</b> đang bơi! Mỗi con là <b>một cơ thể đơn bào</b>.';
+        btn.textContent='⏸ Dừng';timer=setInterval(step,60);};
+    })();
+    </script>
+  </div>
+
+  <div class="card life">
+    <h2>🏠 Liên hệ & mở rộng</h2>
+    <ul>
+      <li>Nước ao, ruộng có rất nhiều sinh vật đơn bào — là <b>thức ăn cho tôm, cá</b> con.</li>
+      <li>Ngâm rơm vài ngày rồi soi là cách <b>nuôi trùng giày</b> quen thuộc trong phòng thí nghiệm.</li>
+      <li>Nhắc lại: trùng giày dù nhỏ vẫn <b>di chuyển, kiếm ăn, sinh sản</b> — đủ dấu hiệu sống.</li>
+    </ul>
+  </div>
+
+  <div class="trap">
+    <h3>⚠️ Lưu ý khi thực hành</h3>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Lấy nước máy trong veo để tìm trùng giày.</div>
+      <div class="right"><b>Đúng:</b> Nên lấy <b>nước ao/nước ngâm rơm</b> có cặn — nơi trùng giày sinh sống nhiều.</div>
+    </div>
+    <div class="row">
+      <div class="wrong"><b>Sai:</b> Nhỏ quá nhiều nước làm lamen trôi và tràn.</div>
+      <div class="right"><b>Đúng:</b> Chỉ nhỏ <b>một giọt nhỏ</b> vừa đủ, đậy lamen nhẹ nhàng.</div>
+    </div>
+  </div>
+
+  <div class="card quiz">
+    <h2>✅ Kiểm tra nhanh</h2>
+    <div class="qitem">
+      <div class="qq">1. Để có nhiều trùng giày quan sát, nên lấy mẫu từ?</div>
+      <button class="opt" onclick="answer(this,this,'0')">Nước lọc tinh khiết</button>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Nước ao hoặc nước ngâm rơm</button>
+      <button class="opt" onclick="answer(this,this,'0')">Nước sôi để nguội</button>
+      <div class="exp-a">Nước ao, nước ngâm rơm có nhiều sinh vật đơn bào.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">2. Trùng giày, trùng roi là ví dụ của cơ thể?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đơn bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đa bào</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không sống</button>
+      <div class="exp-a">Chúng chỉ gồm một tế bào → cơ thể đơn bào.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">3. Vì sao mắt thường khó thấy trùng giày?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Vì chúng quá nhỏ, cần kính hiển vi</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì chúng trong suốt như không khí</button>
+      <button class="opt" onclick="answer(this,this,'0')">Vì chúng phát sáng chói</button>
+      <div class="exp-a">Cơ thể đơn bào rất nhỏ nên cần kính hiển vi.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">4. Khi đậy lamen nên làm gì để tránh bọt khí?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Đặt nghiêng và hạ từ từ</button>
+      <button class="opt" onclick="answer(this,this,'0')">Ấn mạnh xuống</button>
+      <button class="opt" onclick="answer(this,this,'0')">Thả rơi tự do</button>
+      <div class="exp-a">Hạ nghiêng từ từ giúp không tạo bọt khí.</div>
+    </div>
+    <div class="qitem">
+      <div class="qq">5. Điểm khác nhau chính giữa cơ thể đơn bào và đa bào là?</div>
+      <button class="opt" data-correct="1" onclick="answer(this,this,'1')">Số lượng tế bào (một so với nhiều)</button>
+      <button class="opt" onclick="answer(this,this,'0')">Đơn bào không sống, đa bào mới sống</button>
+      <button class="opt" onclick="answer(this,this,'0')">Không có gì khác nhau</button>
+      <div class="exp-a">Đơn bào: 1 tế bào; đa bào: rất nhiều tế bào.</div>
+    </div>
+    <div class="score"></div>
+  </div>
+
+  <div class="feyn">
+    <h3>🗣️ Góc Feynman</h3>
+    <p>Kể lại: <b>"Làm sao quan sát được sinh vật đơn bào trong nước ao?"</b></p>
+    <textarea placeholder="Mình hút một giọt nước ao có cặn, nhỏ lên lam kính..."></textarea>
+    <label class="chk"><input type="checkbox">Nêu được nguồn mẫu (nước ao/ngâm rơm)</label>
+    <label class="chk"><input type="checkbox">Kể được các bước làm tiêu bản giọt nước</label>
+    <label class="chk"><input type="checkbox">Phân biệt kết quả đơn bào và đa bào</label>
+    <details class="sample"><summary>Xem lời giải thích mẫu</summary>
+      <p>"Mình hút một giọt nước ao chỗ có cặn hoặc nước ngâm rơm, nhỏ lên lam kính rồi đậy lamen nghiêng từ từ để tránh bọt khí. Đặt lên kính hiển vi, soi từ vật kính nhỏ và lấy nét, mình sẽ thấy những chấm nhỏ di chuyển — đó là trùng giày, trùng roi, mỗi con là một cơ thể đơn bào. So với cơ thể đa bào như con giun thì đơn bào chỉ có một tế bào, còn đa bào có rất nhiều tế bào."</p>
+    </details>
+  </div>
+
+  <div class="card mind">
+    <h2 style="justify-content:center">📌 Sơ đồ tổng kết</h2>
+    <div class="center">QUAN SÁT ĐƠN BÀO & ĐA BÀO</div>
+    <div class="branches">
+      <div class="br"><b>💧 Mẫu đơn bào</b><br>Nước ao, ngâm rơm</div>
+      <div class="br"><b>🔬 Cách làm</b><br>Nhỏ giọt, đậy lamen, soi kính</div>
+      <div class="br"><b>🦠 Đơn bào</b><br>Trùng giày, trùng roi — 1 tế bào</div>
+      <div class="br"><b>🐛 Đa bào</b><br>Nhiều tế bào</div>
+    </div>
+  </div>
+
+  <button class="done-btn" data-b="3" onclick="setDone(3)">✔ Đánh dấu hoàn thành Bài 24</button>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--c-soft),#fff6df);border-color:var(--c);text-align:center;margin-top:30px">
+    <h2 style="justify-content:center">🎉 Hoàn thành Chặng 6!</h2>
+    <p>Em đã hiểu <b>cơ thể sinh vật</b> với các dấu hiệu sống; biết cơ thể đa bào được tổ chức qua <b>5 cấp</b> từ tế bào đến cơ thể; và quan sát được cả cơ thể <b>đơn bào và đa bào</b>. Vậy là em đã đi được <b>24/55 bài</b> — gần nửa chặng đường rồi!</p>
+    <a href="index.html" style="display:inline-block;margin-top:12px;font-family:'Baloo 2';font-weight:700;background:var(--c);color:#fff;text-decoration:none;padding:12px 24px;border-radius:14px">← Về bản đồ chọn chặng tiếp theo</a>
+  </div>
+
+  <div class="navbtns"><button onclick="show(2)">← Bài trước</button><button disabled>Bài tiếp →</button></div>
+</section>
+
+</div>
+
+<script>
+const CH=6, NB=3;
+const titles=["Bài 22","Bài 23","Bài 24"];
+function P(){try{return JSON.parse(localStorage.getItem('khtn6_progress')||'{}')}catch(e){return{}}}
+function savP(p){localStorage.setItem('khtn6_progress',JSON.stringify(p))}
+function key(b){return 'c'+CH+'b'+b}
+function isDone(b){const p=P();return p[key(b)]&&p[key(b)].done}
+function setDone(b){const p=P();p[key(b)]={done:true};savP(p);refresh()}
+
+let cur=1;
+function show(b){
+  cur=b;
+  document.querySelectorAll('.lesson').forEach(l=>l.classList.remove('show'));
+  const el=document.getElementById('lesson-'+b);
+  if(el)el.classList.add('show');
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('active',i+1===b));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){
+  let d=0;for(let i=1;i<=NB;i++)if(isDone(i))d++;
+  document.getElementById('cprog').style.width=(d/NB*100)+'%';
+  document.getElementById('cpt').textContent=d+'/'+NB+' bài';
+  document.querySelectorAll('#lnav button').forEach((btn,i)=>btn.classList.toggle('done',isDone(i+1)));
+  document.querySelectorAll('.done-btn').forEach(btn=>{
+    const b=+btn.dataset.b;
+    if(isDone(b)){btn.classList.add('is-done');btn.textContent='✅ Đã hoàn thành bài này!';}
+  });
+}
+function buildNav(){
+  const nav=document.getElementById('lnav');
+  for(let i=1;i<=NB;i++){
+    const b=document.createElement('button');
+    b.textContent=titles[i-1];b.onclick=()=>show(i);
+    nav.appendChild(b);
+  }
+}
+// QUIZ engine
+function answer(qbox,optEl,correct){
+  const item=optEl.closest('.qitem');
+  if(item.dataset.answered)return;
+  item.dataset.answered="1";
+  item.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.dataset.correct==="1")o.classList.add('correct');
+  });
+  if(correct!=="1")optEl.classList.add('wrong');
+  item.dataset.got = correct==="1" ? "1" : "0";
+  item.querySelector('.exp-a').classList.add('show');
+  // Tính điểm khi đã trả lời hết các câu trong quiz
+  const box=item.closest('.quiz');
+  const items=box.querySelectorAll('.qitem');
+  let ans=0,cor=0;
+  items.forEach(it=>{if(it.dataset.answered){ans++;if(it.dataset.got==="1")cor++;}});
+  if(ans===items.length){
+    const s=box.querySelector('.score');
+    s.classList.add('show');
+    let msg = cor===items.length?`🌟 Tuyệt vời! Đúng cả ${cor}/${items.length} câu!`:
+              cor>=items.length*0.6?`👍 Khá lắm! Đúng ${cor}/${items.length} câu. Xem lại vài chỗ nhé.`:
+              `💪 Đúng ${cor}/${items.length}. Đọc lại bài rồi thử lại nào!`;
+    s.textContent=msg;
+  }
+}
+window.addEventListener('DOMContentLoaded',()=>{buildNav();refresh();show(1);});
+</script>
+</body>
+</html>
